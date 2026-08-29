@@ -12,7 +12,7 @@ test("stays within the foundation navigation and layout-shift budgets", async ({
   });
 
   const startedAt = Date.now();
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/en", { waitUntil: "networkidle" });
   const navigationDuration = Date.now() - startedAt;
   const layoutShiftScore = await page.evaluate(() => window.__layoutShiftScore);
 

@@ -1,6 +1,6 @@
 # Design-system contract
 
-The approved visual direction is P-001 Concept 07 — System Atelier: a restrained workspace frame, editorial display typography, quiet IDE/folder vocabulary, structural borders, real project proof, and no ambient technology spectacle. Phase 1 implements only the global shell and palette foundation; later sections still require their own illustration approval.
+The approved visual direction is P-001 Concept 07 — System Atelier: a restrained workspace frame, editorial display typography, quiet IDE/folder vocabulary, structural borders, real project proof, and no ambient technology spectacle. Later sections follow the user's scoped direction directly unless the user explicitly requests an illustration workflow.
 
 ## Approved foundation
 
@@ -23,7 +23,7 @@ The five approved swatches are functional palettes. `atelier` is the default and
 | `amber`   | warm terminal         | `#0d0c09` | `#15120d`  | `#1d1810` | `#f4efe5`  | `#e0b454` | `#91c3ba` |
 | `slate`   | cool graphite         | `#0b1015` | `#121920`  | `#19222b` | `#eef1f2`  | `#afc0cc` | `#84b9c0` |
 
-`src/app/globals.css` is the canonical complete token map. Tailwind exposes only semantic utilities: canvas, background, surface, surface-raised, foreground, muted, quiet, accent, accent-secondary, line, line-strong, and focus. Components must not couple themselves to a palette ID or repeat palette hex values.
+`src/app/globals.css` is the canonical complete token map. Tailwind exposes only semantic utilities: canvas, background, surface, surface-raised, foreground, muted, quiet, accent, accent-secondary, menu-item, line, line-strong, and focus. Components must not couple themselves to a palette ID or repeat palette hex values. The workspace `menu-item` token uses the fixed Atelier yellow `#d4a84b` in every dark palette and Paper's blue accent in the light palette.
 
 The switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. Reduced motion makes palette changes effectively instant.
 
@@ -34,9 +34,9 @@ The switcher writes `data-palette` to the root element, persists an allowlisted 
 - Dark palettes use the optimized light-logo source; Paper uses the optimized dark-logo source.
 - One oversized decorative leopard watermark sits behind global page content at palette-specific opacity between 2.8% and 4%. It is noninteractive, motionless, absent from the accessibility tree, and hidden in forced-colors and print.
 
-## Illustration-first workflow
+## Optional illustration workflow
 
-New pages, components, elements, and substantial visual states are explored in the local `illustrations/` workspace before code is written. Each item receives a stable ID and progresses through `brief`, `draft`, `review`, and `approved` in `illustrations/index.json`. Only approved work may be implemented. The workspace is intentionally Git-ignored; approved code and production-ready assets are promoted into `src/` and `public/`.
+Create work in the local `illustrations/` workspace only when the user explicitly requests an illustration, mockup, concept board, or visual review artifact. Each requested item receives a stable ID and progresses through `brief`, `draft`, `review`, and `approved` in `illustrations/index.json`. If implementation is later requested from that artifact, use only its approved direction. The workspace remains intentionally Git-ignored; ordinary visual/frontend tasks do not depend on it.
 
 ## Design brief output
 

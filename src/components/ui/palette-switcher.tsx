@@ -10,6 +10,18 @@ import {
   type PaletteId,
 } from "@/lib/palettes";
 
+export type PaletteSwitcherMessages = {
+  legend: string;
+  palettes: Record<
+    PaletteId,
+    {
+      label: string;
+      useLabel: string;
+      activeLabel: string;
+    }
+  >;
+};
+
 function getPaletteSnapshot(): PaletteId {
   const currentPalette = document.documentElement.dataset.palette;
 
@@ -55,7 +67,7 @@ function applyPalette(palette: PaletteId, persist: boolean) {
   window.dispatchEvent(new Event(paletteChangeEvent));
 }
 
-export function PaletteSwitcher() {
+export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessages }) {
   const activePalette = useSyncExternalStore(
     subscribeToPalette,
     getPaletteSnapshot,
@@ -79,18 +91,19 @@ export function PaletteSwitcher() {
 
   return (
     <fieldset className="m-0 flex min-w-0 items-center gap-1.5 border-0 p-0">
-      <legend className="sr-only">Color theme</legend>
+      <legend className="sr-only">{messages.legend}</legend>
       {palettes.map((palette) => {
         const isActive = activePalette === palette.id;
+        const paletteMessages = messages.palettes[palette.id];
 
         return (
           <button
             key={palette.id}
             type="button"
             className="group border-line-strong bg-surface text-foreground hover:border-accent focus-visible:outline-focus aria-pressed:border-focus aria-pressed:bg-surface-raised grid size-11 shrink-0 place-items-center rounded-full border transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-3"
-            aria-label={`Use ${palette.label} palette`}
+            aria-label={paletteMessages.useLabel}
             aria-pressed={isActive}
-            title={palette.label}
+            title={paletteMessages.label}
             onClick={() => applyPalette(palette.id, true)}
           >
             <span
@@ -102,7 +115,7 @@ export function PaletteSwitcher() {
         );
       })}
       <span className="sr-only" aria-live="polite">
-        {palettes.find(({ id }) => id === activePalette)?.label} palette active
+        {messages.palettes[activePalette].activeLabel}
       </span>
     </fieldset>
   );

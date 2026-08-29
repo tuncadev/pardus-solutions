@@ -1,8 +1,23 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { defaultPalette, palettes, paletteStorageKey } from "@/lib/palettes";
 import { PaletteSwitcher } from "./palette-switcher";
+
+const messages = {
+  legend: "Color theme",
+  palettes: Object.fromEntries(
+    palettes.map((palette) => [
+      palette.id,
+      {
+        label: palette.label,
+        useLabel: `Use ${palette.label} palette`,
+        activeLabel: `${palette.label} palette active`,
+      },
+    ]),
+  ) as ComponentProps<typeof PaletteSwitcher>["messages"]["palettes"],
+} satisfies ComponentProps<typeof PaletteSwitcher>["messages"];
 
 describe("PaletteSwitcher", () => {
   beforeEach(() => {
@@ -11,7 +26,7 @@ describe("PaletteSwitcher", () => {
   });
 
   it("exposes every palette with an accessible pressed state", () => {
-    render(<PaletteSwitcher />);
+    render(<PaletteSwitcher messages={messages} />);
 
     for (const palette of palettes) {
       expect(screen.getByRole("button", { name: `Use ${palette.label} palette` })).toHaveAttribute(
@@ -23,7 +38,7 @@ describe("PaletteSwitcher", () => {
 
   it("updates the document palette and persists the choice", async () => {
     const user = userEvent.setup();
-    render(<PaletteSwitcher />);
+    render(<PaletteSwitcher messages={messages} />);
 
     const amberPalette = screen.getByRole("button", { name: "Use Amber palette" });
     await user.click(amberPalette);
@@ -37,7 +52,7 @@ describe("PaletteSwitcher", () => {
     window.localStorage.setItem(paletteStorageKey, "unknown");
     document.documentElement.dataset.palette = "unknown";
 
-    render(<PaletteSwitcher />);
+    render(<PaletteSwitcher messages={messages} />);
 
     await waitFor(() => {
       expect(document.documentElement).toHaveAttribute("data-palette", defaultPalette);
@@ -47,7 +62,7 @@ describe("PaletteSwitcher", () => {
 
   it("supports native keyboard activation", async () => {
     const user = userEvent.setup();
-    render(<PaletteSwitcher />);
+    render(<PaletteSwitcher messages={messages} />);
 
     await user.tab();
     const nightPalette = screen.getByRole("button", { name: "Use Night palette" });

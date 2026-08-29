@@ -36,9 +36,9 @@ npm run workspace:validate
 
 `quality` validates tracked application content, media, lint, types, formatting, unit tests, a production build, browser smoke tests, and automated accessibility. `quality:full` adds the automated browser performance budget. `workspace:validate` separately checks local illustration and agent-support files, which intentionally remain outside Git.
 
-## Design-stage starting point
+## Optional illustration workspace
 
-P-001 Concept 07 — System Atelier is the approved global direction. New pages, components, elements, and substantial visual states still begin in `illustrations/`, move through review, and may enter `src/` only when their manifest status is `approved`. Before design work, read `illustrations/README.md`, `AGENTS.md`, `docs/design-system.md`, and `.agents/skills/pardus-illustration-first/SKILL.md`.
+P-001 Concept 07 — System Atelier remains the approved global direction. Create new work under `illustrations/` only when an illustration, mockup, concept board, or visual review artifact is explicitly requested. Ordinary frontend implementation proceeds directly; requested illustration work follows the review and approval lifecycle documented in `illustrations/README.md`.
 
 ## Framework references
 
