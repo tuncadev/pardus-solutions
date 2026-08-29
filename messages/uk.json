@@ -60,6 +60,7 @@
     }
   },
   "HomepageHero": {
+    "windowTitle": "Головна",
     "eyebrow": "Full-stack · WordPress · ШІ-системи",
     "titleLead": "Складні системи —",
     "titleAccent": "зрозуміло.",
@@ -86,6 +87,7 @@
     }
   },
   "HomepageCaseStudies": {
+    "windowTitle": "Вибрані роботи",
     "eyebrow": "Індекс кейсів",
     "title": "Вибрані системи та зони відповідальності",
     "description": "Фільтри змінюють індекс за напрямом практики, не приховуючи роль і технологічний стек.",
@@ -150,6 +152,16 @@
       "paper": "Папір",
       "amber": "Бурштин",
       "slate": "Сланець"
+    }
+  },
+  "SystemThemeSwitcher": {
+    "legend": "Стиль інтерфейсу",
+    "activeLabel": "Активний стиль інтерфейсу: {system}",
+    "unavailableLabel": "Стиль інтерфейсу {system} поки недоступний",
+    "systems": {
+      "apple": "Apple",
+      "ubuntu": "Ubuntu",
+      "windows": "Windows 11"
     }
   }
 }

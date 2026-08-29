@@ -1,0 +1,87 @@
+import type { ReactNode } from "react";
+import { WindowControls } from "@/components/ui/window-controls";
+import { cn } from "@/lib/cn";
+
+type FinderWindowProps = {
+  title: string;
+  children: ReactNode;
+  sidebar?: ReactNode;
+  toolbar?: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+};
+
+export function FinderWindow({
+  title,
+  children,
+  sidebar,
+  toolbar,
+  footer,
+  className,
+}: FinderWindowProps) {
+  return (
+    <div
+      data-finder-window
+      className={cn(
+        "rounded-finder border-line bg-background shadow-finder overflow-hidden border",
+        className,
+      )}
+    >
+      <div className="border-line bg-surface-raised grid min-h-13 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center border-b px-3 sm:grid-cols-[10.5rem_minmax(0,1fr)_10.5rem] sm:px-4">
+        <div className="flex items-center gap-5">
+          <WindowControls />
+          <span className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
+            <span className="border-line text-muted grid size-8 place-items-center rounded-lg border text-sm">
+              ‹
+            </span>
+            <span className="border-line text-muted grid size-8 place-items-center rounded-lg border text-sm">
+              ›
+            </span>
+          </span>
+        </div>
+
+        <p className="flex min-w-0 items-center justify-center gap-2 text-center font-sans text-xs font-semibold">
+          <span
+            aria-hidden="true"
+            className="grid h-3.5 w-4.5 shrink-0 place-items-center rounded-[0.2rem] bg-[#6da9d0] text-[0.4rem] text-white"
+          >
+            ◆
+          </span>
+          <span className="truncate">{title}</span>
+        </p>
+
+        <div className="flex justify-end gap-1.5">
+          {toolbar ?? (
+            <>
+              <span
+                className="border-line text-muted hidden size-8 place-items-center rounded-lg border text-xs sm:grid"
+                aria-hidden="true"
+              >
+                ▦
+              </span>
+              <span
+                className="border-line text-muted grid size-8 place-items-center rounded-lg border text-xs tracking-[0.1em]"
+                aria-hidden="true"
+              >
+                •••
+              </span>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className={cn("min-w-0", sidebar && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]")}>
+        {sidebar ? (
+          <aside className="border-line bg-surface hidden border-r lg:block">{sidebar}</aside>
+        ) : null}
+        <div className="min-w-0">{children}</div>
+      </div>
+
+      {footer ? (
+        <div className="border-line bg-surface text-quiet flex min-h-8 items-center justify-between gap-4 border-t px-4 font-mono text-[0.625rem] leading-4 tracking-[0.04em]">
+          {footer}
+        </div>
+      ) : null}
+    </div>
+  );
+}

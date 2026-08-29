@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useMemo, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type {
   HomepageCaseStudyCategoryId,
   HomepageCaseStudyId,
@@ -45,6 +45,7 @@ type CaseStudySliderProps = {
   };
 };
 
+const desktopCardsQuery = "(min-width: 1024px)";
 const initialSlideIndexes: Record<HomepageCaseStudyCategoryId, number> = {
   all: 0,
   web: 0,
@@ -52,13 +53,33 @@ const initialSlideIndexes: Record<HomepageCaseStudyCategoryId, number> = {
   ai: 0,
 };
 
-function formatPosition(pattern: string, current: number, total: number) {
+function subscribeToVisibleCards(onStoreChange: () => void) {
+  const query = window.matchMedia(desktopCardsQuery);
+  query.addEventListener("change", onStoreChange);
+
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+function getVisibleCardsSnapshot() {
+  return window.matchMedia(desktopCardsQuery).matches ? 2 : 1;
+}
+
+function getVisibleCardsServerSnapshot() {
+  return 1;
+}
+
+function formatPosition(pattern: string, current: number | string, total: number) {
   return pattern.replace("{current}", String(current)).replace("{total}", String(total));
 }
 
 export function CaseStudySlider({ categories, cases, messages }: CaseStudySliderProps) {
   const [activeCategory, setActiveCategory] = useState<HomepageCaseStudyCategoryId>("all");
   const [slideIndexes, setSlideIndexes] = useState(initialSlideIndexes);
+  const visibleCards = useSyncExternalStore(
+    subscribeToVisibleCards,
+    getVisibleCardsSnapshot,
+    getVisibleCardsServerSnapshot,
+  );
   const caseById = useMemo(
     () => new Map(cases.map((caseStudy) => [caseStudy.id, caseStudy])),
     [cases],
@@ -73,19 +94,30 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
     slideCount: number,
     direction: -1 | 1,
   ) => {
-    if (slideCount < 2) return;
+    const maximumStart = Math.max(0, slideCount - Math.min(visibleCards, slideCount));
+    if (maximumStart === 0) return;
 
-    setSlideIndexes((current) => ({
-      ...current,
-      [categoryId]: (current[categoryId] + direction + slideCount) % slideCount,
-    }));
+    setSlideIndexes((current) => {
+      const currentStart = Math.min(current[categoryId], maximumStart);
+      const nextStart =
+        direction === 1
+          ? currentStart >= maximumStart
+            ? 0
+            : currentStart + 1
+          : currentStart <= 0
+            ? maximumStart
+            : currentStart - 1;
+
+      return { ...current, [categoryId]: nextStart };
+    });
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, categoryIndex: number) => {
     let nextIndex = categoryIndex;
 
-    if (event.key === "ArrowRight") nextIndex = (categoryIndex + 1) % categories.length;
-    else if (event.key === "ArrowLeft")
+    if (event.key === "ArrowDown" || event.key === "ArrowRight")
+      nextIndex = (categoryIndex + 1) % categories.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
       nextIndex = (categoryIndex - 1 + categories.length) % categories.length;
     else if (event.key === "Home") nextIndex = 0;
     else if (event.key === "End") nextIndex = categories.length - 1;
@@ -101,8 +133,13 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
   };
 
   return (
-    <div>
-      <div role="tablist" aria-label={messages.tabsLabel} className="mb-6 flex flex-wrap gap-2">
+    <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <div
+        role="tablist"
+        aria-label={messages.tabsLabel}
+        aria-orientation="vertical"
+        className="border-line bg-surface flex gap-1 overflow-x-auto border-b p-3 lg:block lg:min-h-full lg:overflow-visible lg:border-r lg:border-b-0"
+      >
         {categories.map((category, categoryIndex) => {
           const isActive = category.id === activeCategory;
 
@@ -118,132 +155,157 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
               onClick={() => selectCategory(category.id)}
               onKeyDown={(event) => handleTabKeyDown(event, categoryIndex)}
               className={cn(
-                "border-line-strong text-muted hover:border-accent hover:text-foreground focus-visible:outline-focus inline-flex min-h-11 items-center rounded-sm border px-4 font-sans text-xs font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 motion-reduce:transition-none",
-                isActive && "border-accent bg-accent text-background hover:text-background",
+                "text-muted hover:bg-surface-raised hover:text-foreground focus-visible:outline-focus relative flex min-h-11 min-w-max items-center gap-2 rounded-lg px-3 text-left font-sans text-xs font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none lg:mb-1 lg:w-full lg:min-w-0",
+                isActive && "bg-surface-raised text-foreground",
               )}
             >
-              {category.label}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-1.5 rounded-full bg-[#6da9d0]",
+                  isActive && "ring-2 ring-[#6da9d0]/20",
+                )}
+              />
+              <span className="min-w-0 truncate">{category.label}</span>
+              <span className="text-quiet ml-auto font-mono text-[0.625rem]">
+                {category.caseIds.length}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {categories.map((category) => {
-        const categoryCases = category.caseIds.flatMap((caseId) => {
-          const caseStudy = caseById.get(caseId);
-          return caseStudy ? [caseStudy] : [];
-        });
-        const activeSlide = slideIndexes[category.id] % categoryCases.length;
-        const hasMultipleSlides = categoryCases.length > 1;
+      <div className="min-w-0">
+        {categories.map((category) => {
+          const categoryCases = category.caseIds.flatMap((caseId) => {
+            const caseStudy = caseById.get(caseId);
+            return caseStudy ? [caseStudy] : [];
+          });
+          const cardsInView = Math.min(visibleCards, categoryCases.length);
+          const maximumStart = Math.max(0, categoryCases.length - cardsInView);
+          const activeStart = Math.min(slideIndexes[category.id], maximumStart);
+          const visibleEnd = Math.min(activeStart + cardsInView, categoryCases.length);
+          const visibleRange =
+            visibleEnd > activeStart + 1 ? `${activeStart + 1}–${visibleEnd}` : activeStart + 1;
+          const canNavigate = maximumStart > 0;
 
-        return (
-          <div
-            key={category.id}
-            id={`case-panel-${category.id}`}
-            role="tabpanel"
-            aria-labelledby={`case-category-${category.id}`}
-            hidden={category.id !== activeCategory}
-          >
+          return (
             <div
-              role="region"
-              aria-roledescription="carousel"
-              aria-label={messages.carouselLabel}
-              className="border-line overflow-hidden border-y"
+              key={category.id}
+              id={`case-panel-${category.id}`}
+              role="tabpanel"
+              aria-labelledby={`case-category-${category.id}`}
+              hidden={category.id !== activeCategory}
             >
-              <div
-                data-case-study-track
-                className="flex transition-transform duration-300 ease-out motion-reduce:transition-none"
-                style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-              >
-                {categoryCases.map((caseStudy, slideIndex) => (
-                  <div
-                    key={caseStudy.id}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={formatPosition(
-                      messages.slideLabelPattern,
-                      slideIndex + 1,
-                      categoryCases.length,
-                    )}
-                    aria-hidden={slideIndex !== activeSlide}
-                    className="w-full shrink-0"
+              <div className="border-line flex min-h-11 items-center justify-between gap-3 border-b pl-4 sm:pl-5">
+                <p
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="text-quiet truncate font-mono text-[0.625rem] tracking-[0.08em] uppercase"
+                >
+                  {formatPosition(messages.slideStatusPattern, visibleRange, categoryCases.length)}
+                </p>
+                <div className="flex self-stretch">
+                  <button
+                    type="button"
+                    disabled={!canNavigate}
+                    aria-label={messages.previous}
+                    onClick={() => moveSlide(category.id, categoryCases.length, -1)}
+                    className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-11 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
                   >
-                    <article className="grid grid-cols-1 lg:grid-cols-[minmax(20rem,0.95fr)_minmax(0,1.05fr)]">
-                      <div className="bg-surface relative min-h-64 overflow-hidden sm:min-h-80 lg:min-h-[23rem]">
-                        <Image
-                          src={caseStudy.image.src}
-                          alt={caseStudy.image.alt}
-                          fill
-                          sizes="(min-width: 1024px) 43vw, 100vw"
-                          className="object-cover object-top"
-                        />
-                      </div>
-
-                      <div className="border-line flex min-w-0 flex-col justify-center border-t px-5 py-8 sm:px-8 sm:py-10 lg:border-t-0 lg:border-l lg:px-10">
-                        <p className="text-accent font-mono text-[0.6875rem] leading-4 font-medium tracking-[0.1em] uppercase">
-                          {caseStudy.tag}
-                        </p>
-                        <h3 className="mt-2 font-sans text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance">
-                          {caseStudy.title}
-                        </h3>
-                        <p className="text-muted mt-4 max-w-[42rem] text-sm leading-6 sm:text-[0.9375rem] sm:leading-7">
-                          {caseStudy.summary}
-                        </p>
-
-                        <dl className="border-line mt-6 grid grid-cols-1 border-t sm:grid-cols-3">
-                          {caseStudy.facts.map((fact) => (
-                            <div key={fact.label} className="min-w-0 pt-4 sm:pr-4">
-                              <dt className="text-quiet font-mono text-[0.625rem] leading-4 font-medium tracking-[0.09em] uppercase">
-                                {fact.label}
-                              </dt>
-                              <dd
-                                translate={fact.translate}
-                                className="mt-1.5 text-xs leading-5 font-semibold break-words"
-                              >
-                                {fact.value}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-                    </article>
-                  </div>
-                ))}
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!canNavigate}
+                    aria-label={messages.next}
+                    onClick={() => moveSlide(category.id, categoryCases.length, 1)}
+                    className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-11 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className="border-line flex min-h-14 items-center justify-between gap-4 border-b">
-              <p
-                aria-live="polite"
-                aria-atomic="true"
-                className="text-quiet font-mono text-[0.6875rem] tracking-[0.1em] uppercase"
+              <div
+                role="region"
+                aria-roledescription="carousel"
+                aria-label={messages.carouselLabel}
+                className="overflow-hidden p-4 sm:p-5"
+                data-visible-case-count={cardsInView}
               >
-                {formatPosition(messages.slideStatusPattern, activeSlide + 1, categoryCases.length)}
-              </p>
-              <div className="flex self-stretch">
-                <button
-                  type="button"
-                  disabled={!hasMultipleSlides}
-                  aria-label={messages.previous}
-                  onClick={() => moveSlide(category.id, categoryCases.length, -1)}
-                  className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-14 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
+                <div
+                  data-case-study-track
+                  className="-mx-2 flex transition-transform duration-300 ease-out motion-reduce:transition-none"
+                  style={{ transform: `translateX(-${activeStart * (100 / cardsInView)}%)` }}
                 >
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={!hasMultipleSlides}
-                  aria-label={messages.next}
-                  onClick={() => moveSlide(category.id, categoryCases.length, 1)}
-                  className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-14 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
+                  {categoryCases.map((caseStudy, slideIndex) => {
+                    const isVisible =
+                      slideIndex >= activeStart && slideIndex < activeStart + cardsInView;
+
+                    return (
+                      <div
+                        key={caseStudy.id}
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label={formatPosition(
+                          messages.slideLabelPattern,
+                          slideIndex + 1,
+                          categoryCases.length,
+                        )}
+                        aria-hidden={!isVisible}
+                        data-case-study-card={caseStudy.id}
+                        className="w-full shrink-0 px-2 lg:w-1/2"
+                      >
+                        <article className="border-line bg-surface flex h-full min-w-0 flex-col overflow-hidden rounded-xl border shadow-[0_0.625rem_1.5rem_rgb(0_0_0/18%)]">
+                          <div className="bg-surface-raised border-line relative aspect-[1.55] overflow-hidden border-b">
+                            <Image
+                              src={caseStudy.image.src}
+                              alt={caseStudy.image.alt}
+                              fill
+                              sizes="(min-width: 1024px) 34vw, 100vw"
+                              className="object-cover object-top"
+                            />
+                          </div>
+
+                          <div className="flex flex-1 flex-col p-5 sm:p-6">
+                            <p className="text-accent font-mono text-[0.6875rem] leading-4 font-medium tracking-[0.1em] uppercase">
+                              {caseStudy.tag}
+                            </p>
+                            <h3 className="mt-2 font-sans text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance">
+                              {caseStudy.title}
+                            </h3>
+                            <p className="text-muted mt-3 text-sm leading-6">{caseStudy.summary}</p>
+
+                            <dl className="border-line mt-5 grid grid-cols-1 border-t sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                              {caseStudy.facts.map((fact) => (
+                                <div
+                                  key={fact.label}
+                                  className="min-w-0 pt-4 sm:pr-3 lg:pr-0 xl:pr-3"
+                                >
+                                  <dt className="text-quiet font-mono text-[0.625rem] leading-4 font-medium tracking-[0.07em] uppercase">
+                                    {fact.label}
+                                  </dt>
+                                  <dd
+                                    translate={fact.translate}
+                                    className="mt-1 text-xs leading-5 font-semibold break-words"
+                                  >
+                                    {fact.value}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
+                        </article>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }

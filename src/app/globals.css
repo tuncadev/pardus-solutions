@@ -15,6 +15,12 @@
   --palette-line: #27313c;
   --palette-line-strong: #3a4652;
   --palette-focus: #f2c15b;
+  --system-chrome: #d8dde1;
+  --system-chrome-soft: #e4e7ea;
+  --system-chrome-raised: rgb(255 255 255 / 58%);
+  --system-address: rgb(255 255 255 / 68%);
+  --system-chrome-text: #262b2f;
+  --system-chrome-muted: #596169;
   --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
   --brand-logo-blend: screen;
   --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.78);
@@ -161,13 +167,21 @@
   --color-line: var(--palette-line);
   --color-line-strong: var(--palette-line-strong);
   --color-focus: var(--palette-focus);
+  --color-system-chrome: var(--system-chrome);
+  --color-system-chrome-soft: var(--system-chrome-soft);
+  --color-system-chrome-raised: var(--system-chrome-raised);
+  --color-system-address: var(--system-address);
   --font-display: var(--font-newsreader);
   --font-sans: var(--font-ibm-plex-sans);
   --font-mono: var(--font-ibm-plex-mono);
   --container-shell: 83.75rem;
   --spacing-page-gutter: clamp(1rem, 4vw, 4rem);
   --radius-shell: 0.875rem;
+  --radius-browser: 1.375rem;
+  --radius-finder: 1rem;
   --shadow-shell: 0 1.875rem 6.25rem rgb(0 0 0 / 22%);
+  --shadow-browser: 0 2.625rem 5.625rem rgb(0 0 0 / 46%), 0 0.75rem 1.75rem rgb(0 0 0 / 24%);
+  --shadow-finder: 0 1.375rem 3.5rem rgb(0 0 0 / 30%), 0 0.125rem 0.3125rem rgb(0 0 0 / 22%);
 }
 
 [data-palette-swatch="night"] {
@@ -256,6 +270,16 @@ a {
 button {
   cursor: pointer;
   font: inherit;
+}
+
+.safari-tab-strip,
+.safari-appearance-controls {
+  scrollbar-width: none;
+}
+
+.safari-tab-strip::-webkit-scrollbar,
+.safari-appearance-controls::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {

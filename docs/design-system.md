@@ -1,15 +1,16 @@
 # Design-system contract
 
-The approved visual direction is P-001 Concept 07 — System Atelier: a restrained workspace frame, editorial display typography, quiet IDE/folder vocabulary, structural borders, real project proof, and no ambient technology spectacle. Later sections follow the user's scoped direction directly unless the user explicitly requests an illustration workflow.
+The approved foundation is P-001 Concept 07 — System Atelier, extended by approved P-003 R2 into the first system-level theme: a modern Apple Safari browser containing independent Finder-style content windows. Editorial typography, structural borders, real project proof, and the five functional palettes remain intact.
 
 ## Approved foundation
 
 - Display: Newsreader 500/600, including restrained italic emphasis.
 - Body and UI: IBM Plex Sans 400/500/600.
 - Utility and data: IBM Plex Mono 400/500, with production metadata no smaller than 12px.
-- Shell: 1340px maximum, responsive gutter `clamp(1rem, 4vw, 4rem)`, 14px outer radius, 1px structural borders, and shadow only on the outer frame.
-- Signature: a folder-style workspace strip that communicates technical fluency through information structure rather than decorative terminal effects.
-- Homepage introduction: a quiet editorial masthead above the workspace frame. Its utility kicker names the portfolio, `System Atelier` carries the visual direction, concise real copy defines the practice, and the functional palette controls occupy the right-hand position from approved Concept 07.
+- Shell: 1340px maximum, responsive gutter `clamp(1rem, 4vw, 4rem)`, a Safari-style outer radius and shadow, and one-pixel structural borders.
+- Signature: the complete `main` is a Safari browser window; each page section is an independent Finder window with its own traffic lights, title bar, optional sidebar, content area, and status bar.
+- Navigation: all eight workspace routes remain visible as horizontally scrollable Safari tabs at every width. The Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches; Apple is active while the other two are visibly unavailable.
+- Selected Work: project files appear in a navigable carousel with no more than two cards visible on desktop and one on smaller screens. The visible range and previous/next controls remain exposed without autoplay.
 
 ## Functional palettes
 
@@ -23,9 +24,9 @@ The five approved swatches are functional palettes. `atelier` is the default and
 | `amber`   | warm terminal         | `#0d0c09` | `#15120d`  | `#1d1810` | `#f4efe5`  | `#e0b454` | `#91c3ba` |
 | `slate`   | cool graphite         | `#0b1015` | `#121920`  | `#19222b` | `#eef1f2`  | `#afc0cc` | `#84b9c0` |
 
-`src/app/globals.css` is the canonical complete token map. Tailwind exposes only semantic utilities: canvas, background, surface, surface-raised, foreground, muted, quiet, accent, accent-secondary, menu-item, line, line-strong, and focus. Components must not couple themselves to a palette ID or repeat palette hex values. The workspace `menu-item` token uses the fixed Atelier yellow `#d4a84b` in every dark palette and Paper's blue accent in the light palette.
+`src/app/globals.css` is the canonical complete token map. Tailwind exposes semantic content utilities plus the system-chrome, address-bar, browser/finder radius, and browser/finder shadow decisions used by the Apple shell. Components must not couple themselves to a functional palette ID or duplicate the shared chrome geometry.
 
-The switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. Reduced motion makes palette changes effectively instant.
+The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Reduced motion makes palette changes effectively instant.
 
 ## Brand identity
 

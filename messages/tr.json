@@ -60,6 +60,7 @@
     }
   },
   "HomepageHero": {
+    "windowTitle": "Ana sayfa",
     "eyebrow": "Full-stack · WordPress · Yapay zekâ sistemleri",
     "titleLead": "Karmaşık sistemler,",
     "titleAccent": "anlaşılır kılındı.",
@@ -86,6 +87,7 @@
     }
   },
   "HomepageCaseStudies": {
+    "windowTitle": "Seçilmiş çalışmalar",
     "eyebrow": "Vaka çalışması dizini",
     "title": "Seçili sistemler ve sorumluluklar",
     "description": "Filtreler, temel rolü ve teknoloji yığınını gizlemeden dizini çalışma alanına göre değiştirir.",
@@ -150,6 +152,16 @@
       "paper": "Kâğıt",
       "amber": "Kehribar",
       "slate": "Arduvaz"
+    }
+  },
+  "SystemThemeSwitcher": {
+    "legend": "Arayüz stili",
+    "activeLabel": "{system} arayüz stili etkin",
+    "unavailableLabel": "{system} arayüz stili henüz kullanılamıyor",
+    "systems": {
+      "apple": "Apple",
+      "ubuntu": "Ubuntu",
+      "windows": "Windows 11"
     }
   }
 }

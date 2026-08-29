@@ -90,7 +90,7 @@ export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessage
   }, []);
 
   return (
-    <fieldset className="m-0 flex min-w-0 items-center gap-1.5 border-0 p-0">
+    <fieldset className="m-0 flex min-w-max items-center gap-0.5 border-0 p-0">
       <legend className="sr-only">{messages.legend}</legend>
       {palettes.map((palette) => {
         const isActive = activePalette === palette.id;
@@ -100,7 +100,7 @@ export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessage
           <button
             key={palette.id}
             type="button"
-            className="group border-line-strong bg-surface text-foreground hover:border-accent focus-visible:outline-focus aria-pressed:border-focus aria-pressed:bg-surface-raised grid size-11 shrink-0 place-items-center rounded-full border transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-3"
+            className="group focus-visible:outline-focus grid size-11 shrink-0 place-items-center rounded-xl border border-transparent bg-white/25 transition-colors duration-150 hover:bg-white/60 focus-visible:outline-3 focus-visible:outline-offset-1 aria-pressed:border-[#0a84ff] aria-pressed:bg-white/80"
             aria-label={paletteMessages.useLabel}
             aria-pressed={isActive}
             title={paletteMessages.label}
@@ -109,7 +109,7 @@ export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessage
             <span
               aria-hidden="true"
               data-palette-swatch={palette.id}
-              className="border-line-strong group-aria-pressed:ring-focus group-aria-pressed:ring-offset-surface-raised size-5 rounded-full border bg-[var(--palette-swatch)] transition-transform duration-150 group-aria-pressed:scale-75 group-aria-pressed:ring-2 group-aria-pressed:ring-offset-2"
+              className="size-5 rounded-full border border-black/25 bg-[var(--palette-swatch)] transition-transform duration-150 group-aria-pressed:scale-75 group-aria-pressed:ring-2 group-aria-pressed:ring-[#0a84ff] group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-white/80"
             />
           </button>
         );

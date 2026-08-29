@@ -75,7 +75,7 @@ function LocaleFlag({ locale }: { locale: AppLocale }) {
 
 export function LocaleSwitcher({ currentLocale, href, messages }: LocaleSwitcherProps) {
   return (
-    <nav className="flex items-center gap-1.5" aria-label={messages.label}>
+    <nav className="flex items-center gap-0.5" aria-label={messages.label}>
       {routing.locales
         .filter((locale) => locale !== currentLocale)
         .map((locale) => {
@@ -88,7 +88,7 @@ export function LocaleSwitcher({ currentLocale, href, messages }: LocaleSwitcher
               hrefLang={localeLanguageTags[locale]}
               aria-label={messages.switchLabels[locale]}
               title={messages.switchLabels[locale]}
-              className="hover:bg-surface active:bg-surface-raised focus-visible:outline-focus grid size-11 place-items-center rounded-full transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 motion-reduce:transition-none"
+              className="focus-visible:outline-focus grid size-11 place-items-center rounded-xl border border-transparent transition-colors duration-150 hover:border-black/10 hover:bg-white/60 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none"
             >
               <LocaleFlag locale={locale} />
             </a>

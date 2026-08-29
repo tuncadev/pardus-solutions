@@ -60,6 +60,7 @@
     }
   },
   "HomepageHero": {
+    "windowTitle": "Главная",
     "eyebrow": "Full-stack · WordPress · ИИ-системы",
     "titleLead": "Сложные системы —",
     "titleAccent": "понятно.",
@@ -86,6 +87,7 @@
     }
   },
   "HomepageCaseStudies": {
+    "windowTitle": "Избранные работы",
     "eyebrow": "Индекс кейсов",
     "title": "Выбранные системы и зоны ответственности",
     "description": "Фильтры меняют индекс по направлению практики, не скрывая роль и технологический стек.",
@@ -150,6 +152,16 @@
       "paper": "Бумага",
       "amber": "Янтарь",
       "slate": "Сланец"
+    }
+  },
+  "SystemThemeSwitcher": {
+    "legend": "Стиль интерфейса",
+    "activeLabel": "Активный стиль интерфейса: {system}",
+    "unavailableLabel": "Стиль интерфейса {system} пока недоступен",
+    "systems": {
+      "apple": "Apple",
+      "ubuntu": "Ubuntu",
+      "windows": "Windows 11"
     }
   }
 }

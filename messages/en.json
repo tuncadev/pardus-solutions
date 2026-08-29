@@ -60,6 +60,7 @@
     }
   },
   "HomepageHero": {
+    "windowTitle": "Home",
     "eyebrow": "Full-stack · WordPress · AI systems",
     "titleLead": "Complex systems,",
     "titleAccent": "made legible.",
@@ -86,6 +87,7 @@
     }
   },
   "HomepageCaseStudies": {
+    "windowTitle": "Selected Work",
     "eyebrow": "Case-study index",
     "title": "Selected systems and responsibilities",
     "description": "Filtering changes the index by practice area without hiding the underlying role and stack.",
@@ -150,6 +152,16 @@
       "paper": "Paper",
       "amber": "Amber",
       "slate": "Slate"
+    }
+  },
+  "SystemThemeSwitcher": {
+    "legend": "Interface style",
+    "activeLabel": "{system} interface style active",
+    "unavailableLabel": "{system} interface style is not available yet",
+    "systems": {
+      "apple": "Apple",
+      "ubuntu": "Ubuntu",
+      "windows": "Windows 11"
     }
   }
 }

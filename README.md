@@ -38,7 +38,7 @@ npm run workspace:validate
 
 ## Optional illustration workspace
 
-P-001 Concept 07 — System Atelier remains the approved global direction. Create new work under `illustrations/` only when an illustration, mockup, concept board, or visual review artifact is explicitly requested. Ordinary frontend implementation proceeds directly; requested illustration work follows the review and approval lifecycle documented in `illustrations/README.md`.
+P-001 Concept 07 — System Atelier remains the foundation, with P-003 R2 approved as its Apple Safari/Finder system-theme extension. Create new work under `illustrations/` only when an illustration, mockup, concept board, or visual review artifact is explicitly requested. Ordinary frontend implementation proceeds directly; requested illustration work follows the review and approval lifecycle documented in `illustrations/README.md`.
 
 ## Framework references
 
