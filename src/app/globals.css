@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+:root {
+  --palette-canvas: #0c1016;
+  --palette-background: #11161d;
+  --palette-surface: #171e27;
+  --palette-surface-raised: #1d2530;
+  --palette-foreground: #f1efe9;
+  --palette-muted: #a1abb1;
+  --palette-quiet: #929da5;
+  --palette-accent: #92c8bf;
+  --palette-accent-secondary: #d4a84b;
+  --palette-line: #27313c;
+  --palette-line-strong: #3a4652;
+  --palette-focus: #f2c15b;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
+  --brand-logo-blend: screen;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.78);
+  --brand-watermark-opacity: 0.04;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(146 200 191 / 8%), transparent 34%),
+    linear-gradient(rgb(58 70 82 / 10%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(58 70 82 / 8%) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+:root[data-palette="night"] {
+  --palette-canvas: #070a0e;
+  --palette-background: #0b0f14;
+  --palette-surface: #121820;
+  --palette-surface-raised: #18212a;
+  --palette-foreground: #f2f0eb;
+  --palette-muted: #a9b0b5;
+  --palette-quiet: #8c969e;
+  --palette-accent: #d8ddd9;
+  --palette-accent-secondary: #849fb0;
+  --palette-line: #222b34;
+  --palette-line-strong: #3a4652;
+  --palette-focus: #f0c55c;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
+  --brand-logo-blend: screen;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.68);
+  --brand-watermark-opacity: 0.032;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(216 221 217 / 5%), transparent 34%),
+    linear-gradient(rgb(58 70 82 / 9%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(58 70 82 / 7%) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+:root[data-palette="atelier"] {
+  --palette-canvas: #0c1016;
+  --palette-background: #11161d;
+  --palette-surface: #171e27;
+  --palette-surface-raised: #1d2530;
+  --palette-foreground: #f1efe9;
+  --palette-muted: #a1abb1;
+  --palette-quiet: #929da5;
+  --palette-accent: #92c8bf;
+  --palette-accent-secondary: #d4a84b;
+  --palette-line: #27313c;
+  --palette-line-strong: #3a4652;
+  --palette-focus: #f2c15b;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
+  --brand-logo-blend: screen;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.78);
+  --brand-watermark-opacity: 0.04;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(146 200 191 / 8%), transparent 34%),
+    linear-gradient(rgb(58 70 82 / 10%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(58 70 82 / 8%) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+:root[data-palette="paper"] {
+  --palette-canvas: #e8ecef;
+  --palette-background: #f4f6f7;
+  --palette-surface: #ffffff;
+  --palette-surface-raised: #e9eef1;
+  --palette-foreground: #172235;
+  --palette-muted: #556271;
+  --palette-quiet: #536773;
+  --palette-accent: #19738d;
+  --palette-accent-secondary: #8a6300;
+  --palette-line: #d3dbe1;
+  --palette-line-strong: #aebbc5;
+  --palette-focus: #a95035;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-dark.webp");
+  --brand-logo-blend: multiply;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.72);
+  --brand-watermark-opacity: 0.04;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(25 115 141 / 8%), transparent 34%),
+    linear-gradient(rgb(174 187 197 / 14%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(174 187 197 / 11%) 1px, transparent 1px);
+  color-scheme: light;
+}
+
+:root[data-palette="amber"] {
+  --palette-canvas: #0d0c09;
+  --palette-background: #15120d;
+  --palette-surface: #1d1810;
+  --palette-surface-raised: #282014;
+  --palette-foreground: #f4efe5;
+  --palette-muted: #b8aa94;
+  --palette-quiet: #a09179;
+  --palette-accent: #e0b454;
+  --palette-accent-secondary: #91c3ba;
+  --palette-line: #332a1c;
+  --palette-line-strong: #51422c;
+  --palette-focus: #f2c15b;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
+  --brand-logo-blend: screen;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.35);
+  --brand-watermark-opacity: 0.028;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(224 180 84 / 9%), transparent 34%),
+    linear-gradient(rgb(81 66 44 / 12%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(81 66 44 / 9%) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+:root[data-palette="slate"] {
+  --palette-canvas: #0b1015;
+  --palette-background: #121920;
+  --palette-surface: #19222b;
+  --palette-surface-raised: #222e38;
+  --palette-foreground: #eef1f2;
+  --palette-muted: #a9b3bb;
+  --palette-quiet: #8d9aa4;
+  --palette-accent: #afc0cc;
+  --palette-accent-secondary: #84b9c0;
+  --palette-line: #2b3742;
+  --palette-line-strong: #435260;
+  --palette-focus: #d9b75b;
+  --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
+  --brand-logo-blend: screen;
+  --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --brand-watermark-opacity: 0.034;
+  --workspace-background:
+    radial-gradient(circle at 18% 12%, rgb(175 192 204 / 8%), transparent 34%),
+    linear-gradient(rgb(67 82 96 / 12%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(67 82 96 / 9%) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--palette-canvas);
+  --color-background: var(--palette-background);
+  --color-surface: var(--palette-surface);
+  --color-surface-raised: var(--palette-surface-raised);
+  --color-foreground: var(--palette-foreground);
+  --color-muted: var(--palette-muted);
+  --color-quiet: var(--palette-quiet);
+  --color-accent: var(--palette-accent);
+  --color-accent-secondary: var(--palette-accent-secondary);
+  --color-line: var(--palette-line);
+  --color-line-strong: var(--palette-line-strong);
+  --color-focus: var(--palette-focus);
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+  --container-shell: 83.75rem;
+  --spacing-page-gutter: clamp(1rem, 4vw, 4rem);
+  --radius-shell: 0.875rem;
+  --shadow-shell: 0 1.875rem 6.25rem rgb(0 0 0 / 22%);
+}
+
+[data-palette-swatch="night"] {
+  --palette-swatch: #11161d;
+}
+
+[data-palette-swatch="atelier"] {
+  --palette-swatch: #92c8bf;
+}
+
+[data-palette-swatch="paper"] {
+  --palette-swatch: #f1efe9;
+}
+
+[data-palette-swatch="amber"] {
+  --palette-swatch: #d4a84b;
+}
+
+[data-palette-swatch="slate"] {
+  --palette-swatch: #27313c;
+}
+
+.brand-header-mark,
+.brand-watermark-image {
+  background-image: var(--brand-logo-image);
+  background-repeat: no-repeat;
+  filter: var(--brand-logo-filter);
+  mix-blend-mode: var(--brand-logo-blend);
+}
+
+.brand-header-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  background-position: center top;
+  background-size: 140% auto;
+  mask-image: radial-gradient(circle, black 48%, transparent 75%);
+}
+
+.brand-watermark {
+  top: 50%;
+  left: 57%;
+  width: min(56vw, 47.5rem);
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  transform: translate(-50%, -48%);
+  opacity: var(--brand-watermark-opacity);
+  user-select: none;
+}
+
+.brand-watermark-image {
+  background-position: center top;
+  background-size: 100% auto;
+  mask-image: linear-gradient(to bottom, black 0 92%, transparent 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--palette-canvas);
+  color: var(--palette-foreground);
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--palette-canvas);
+  background-image: radial-gradient(
+    circle at 72% -10%,
+    color-mix(in srgb, var(--palette-accent) 8%, transparent),
+    transparent 34rem
+  );
+  color: var(--palette-foreground);
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--palette-accent) 24%, transparent);
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+::selection {
+  background: var(--palette-accent);
+  color: var(--palette-background);
+}
+
+:focus-visible {
+  outline-color: var(--palette-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-header-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .brand-watermark {
+    top: 46%;
+    left: 50%;
+    width: 35rem;
+    transform: translate(-50%, -50%);
+    opacity: calc(var(--brand-watermark-opacity) * 0.875);
+  }
+}
+
+@media (forced-colors: active), print {
+  .brand-header-mark,
+  .brand-watermark {
+    display: none;
+  }
+}

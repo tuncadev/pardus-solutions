@@ -1,0 +1,11 @@
+.next
+coverage
+node_modules
+playwright-report
+test-results
+.agents/logs/*.jsonl
+.agents/skills/agent-browser
+.agents/skills/composition-patterns
+.agents/skills/frontend-design
+.agents/skills/react-best-practices
+.agents/skills/web-design-guidelines

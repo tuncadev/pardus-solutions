@@ -1,0 +1,62 @@
+# Design-system contract
+
+The approved visual direction is P-001 Concept 07 — System Atelier: a restrained workspace frame, editorial display typography, quiet IDE/folder vocabulary, structural borders, real project proof, and no ambient technology spectacle. Phase 1 implements only the global shell and palette foundation; later sections still require their own illustration approval.
+
+## Approved foundation
+
+- Display: Newsreader 500/600, including restrained italic emphasis.
+- Body and UI: IBM Plex Sans 400/500/600.
+- Utility and data: IBM Plex Mono 400/500, with production metadata no smaller than 12px.
+- Shell: 1340px maximum, responsive gutter `clamp(1rem, 4vw, 4rem)`, 14px outer radius, 1px structural borders, and shadow only on the outer frame.
+- Signature: a folder-style workspace strip that communicates technical fluency through information structure rather than decorative terminal effects.
+- Homepage introduction: a quiet editorial masthead above the workspace frame. Its utility kicker names the portfolio, `System Atelier` carries the visual direction, concise real copy defines the practice, and the functional palette controls occupy the right-hand position from approved Concept 07.
+
+## Functional palettes
+
+The five approved swatches are functional palettes. `atelier` is the default and preserves Concept 07 exactly. Palettes change semantic colors, `color-scheme`, and the static atmospheric background; geometry, typography, hierarchy, media, and interaction behavior remain stable.
+
+| ID        | Character             | Canvas    | Background | Surface   | Foreground | Accent    | Secondary |
+| --------- | --------------------- | --------- | ---------- | --------- | ---------- | --------- | --------- |
+| `night`   | near-black neutral    | `#070a0e` | `#0b0f14`  | `#121820` | `#f2f0eb`  | `#d8ddd9` | `#849fb0` |
+| `atelier` | approved teal default | `#0c1016` | `#11161d`  | `#171e27` | `#f1efe9`  | `#92c8bf` | `#d4a84b` |
+| `paper`   | cool light alternate  | `#e8ecef` | `#f4f6f7`  | `#ffffff` | `#172235`  | `#19738d` | `#8a6300` |
+| `amber`   | warm terminal         | `#0d0c09` | `#15120d`  | `#1d1810` | `#f4efe5`  | `#e0b454` | `#91c3ba` |
+| `slate`   | cool graphite         | `#0b1015` | `#121920`  | `#19222b` | `#eef1f2`  | `#afc0cc` | `#84b9c0` |
+
+`src/app/globals.css` is the canonical complete token map. Tailwind exposes only semantic utilities: canvas, background, surface, surface-raised, foreground, muted, quiet, accent, accent-secondary, line, line-strong, and focus. Components must not couple themselves to a palette ID or repeat palette hex values.
+
+The switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. Reduced motion makes palette changes effectively instant.
+
+## Brand identity
+
+- Canonical public name: `PARRDUS-SOLUTIONS`.
+- The header keeps this exact text in the DOM and pairs it with a decorative leopard crop.
+- Dark palettes use the optimized light-logo source; Paper uses the optimized dark-logo source.
+- One oversized decorative leopard watermark sits behind global page content at palette-specific opacity between 2.8% and 4%. It is noninteractive, motionless, absent from the accessibility tree, and hidden in forced-colors and print.
+
+## Illustration-first workflow
+
+New pages, components, elements, and substantial visual states are explored in the local `illustrations/` workspace before code is written. Each item receives a stable ID and progresses through `brief`, `draft`, `review`, and `approved` in `illustrations/index.json`. Only approved work may be implemented. The workspace is intentionally Git-ignored; approved code and production-ready assets are promoted into `src/` and `public/`.
+
+## Design brief output
+
+The approved direction should define:
+
+- audience and the portfolio's primary job;
+- one memorable visual signature;
+- named color tokens with exact values and contrast intent;
+- display, body, and optional utility typography roles;
+- spacing, grid, container, and responsive strategy;
+- radius, border, shadow, surface, and image-treatment language;
+- motion principles and reduced-motion alternatives;
+- representative desktop and mobile wireframes.
+
+## Token rules
+
+Promote values into tokens when they represent a repeated design decision. Keep tokens centralized and semantic. Avoid arbitrary Tailwind values when an approved token exists. Global CSS contains tokens and application-wide behavior; component styling remains with component markup.
+
+## Component rules
+
+Build primitives only when they are used by a real section. Prefer explicit variants and composition. All interactive variants need hover, focus-visible, active, disabled, and relevant loading/error states. Do not import an external design system unless the user explicitly chooses it.
+
+Visual regression snapshots may begin from the approved System Atelier foundation after Phase 1 receives implementation approval.
