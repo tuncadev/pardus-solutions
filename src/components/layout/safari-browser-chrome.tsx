@@ -6,7 +6,8 @@ import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
 import { SystemThemeSwitcher } from "@/components/ui/system-theme-switcher";
 import { WindowControls } from "@/components/ui/window-controls";
-import { getWorkspacePage, siteConfig, type WorkspacePageId } from "@/content/site";
+import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
+import { siteConfig } from "@/content/site";
 import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 
@@ -27,8 +28,8 @@ export function SafariBrowserChrome({
   paletteMessages,
   systemThemeMessages,
 }: SafariBrowserChromeProps) {
-  const currentPage = getWorkspacePage(activeTab);
-  const addressPath = currentPage.href === "/" ? "" : currentPage.href;
+  const currentPage = getPageDefinition(activeTab);
+  const addressPath = currentPage.route === "/" ? "" : currentPage.route;
 
   return (
     <div className="workspace-header text-[var(--system-chrome-text)]">
@@ -88,7 +89,7 @@ export function SafariBrowserChrome({
             </Link>
             <LocaleSwitcher
               currentLocale={currentLocale}
-              href={currentPage.href}
+              href={currentPage.route}
               messages={localeMessages}
             />
           </div>

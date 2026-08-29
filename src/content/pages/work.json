@@ -1,0 +1,51 @@
+{
+  "id": "work",
+  "route": "/work",
+  "tabLabel": "work.json",
+  "locales": {
+    "en": {
+      "metadata": {
+        "title": "Work",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
+      },
+      "content": {
+        "kicker": "Selected work",
+        "title": "Work",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
+      }
+    },
+    "uk": {
+      "metadata": {
+        "title": "Роботи",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
+      },
+      "content": {
+        "kicker": "Вибрані роботи",
+        "title": "Роботи",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
+      }
+    },
+    "tr": {
+      "metadata": {
+        "title": "Çalışmalar",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
+      },
+      "content": {
+        "kicker": "Seçilmiş çalışmalar",
+        "title": "Çalışmalar",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
+      }
+    },
+    "uk-ru": {
+      "metadata": {
+        "title": "Работы",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
+      },
+      "content": {
+        "kicker": "Избранные работы",
+        "title": "Работы",
+        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
+      }
+    }
+  }
+}

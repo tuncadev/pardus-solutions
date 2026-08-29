@@ -1,0 +1,51 @@
+{
+  "id": "notes",
+  "route": "/notes",
+  "tabLabel": "notes.md",
+  "locales": {
+    "en": {
+      "metadata": {
+        "title": "Notes",
+        "description": "Drafts on local AI assistants, agent workflows, WordPress architecture, accessibility, and WooCommerce–KeyCRM integrations—clearly labeled until published."
+      },
+      "content": {
+        "kicker": "Writing queue",
+        "title": "Notes",
+        "description": "Drafts on local AI assistants, agent workflows, WordPress architecture, accessibility, and WooCommerce–KeyCRM integrations—clearly labeled until published."
+      }
+    },
+    "uk": {
+      "metadata": {
+        "title": "Нотатки",
+        "description": "Чернетки про локальних ШІ-асистентів, агентні процеси, архітектуру WordPress, доступність та інтеграції WooCommerce–KeyCRM — із чіткими позначками до публікації."
+      },
+      "content": {
+        "kicker": "План публікацій",
+        "title": "Нотатки",
+        "description": "Чернетки про локальних ШІ-асистентів, агентні процеси, архітектуру WordPress, доступність та інтеграції WooCommerce–KeyCRM — із чіткими позначками до публікації."
+      }
+    },
+    "tr": {
+      "metadata": {
+        "title": "Notlar",
+        "description": "Yerel yapay zekâ asistanları, ajan iş akışları, WordPress mimarisi, erişilebilirlik ve WooCommerce–KeyCRM entegrasyonları üzerine taslaklar; yayımlanana kadar açıkça işaretlenir."
+      },
+      "content": {
+        "kicker": "Yayın planı",
+        "title": "Notlar",
+        "description": "Yerel yapay zekâ asistanları, ajan iş akışları, WordPress mimarisi, erişilebilirlik ve WooCommerce–KeyCRM entegrasyonları üzerine taslaklar; yayımlanana kadar açıkça işaretlenir."
+      }
+    },
+    "uk-ru": {
+      "metadata": {
+        "title": "Заметки",
+        "description": "Черновики о локальных ИИ-ассистентах, агентных процессах, архитектуре WordPress, доступности и интеграциях WooCommerce–KeyCRM — с чёткой маркировкой до публикации."
+      },
+      "content": {
+        "kicker": "План публикаций",
+        "title": "Заметки",
+        "description": "Черновики о локальных ИИ-ассистентах, агентных процессах, архитектуре WordPress, доступности и интеграциях WooCommerce–KeyCRM — с чёткой маркировкой до публикации."
+      }
+    }
+  }
+}

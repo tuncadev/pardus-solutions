@@ -1,10 +1,28 @@
 # Portfolio content model
 
+## JSON ownership
+
+- Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID, locale-neutral route and Safari tab label, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
+- Every text-bearing component has one file at `src/content/components/<component-id>.json`. Its `locales` object owns all user-facing text; an optional `data` object owns editable locale-neutral structures such as links, ordering, category membership, media paths, and dimensions.
+- Pure presentation primitives that receive content through props or own only decorative marks do not receive empty JSON files. Examples include `FinderWindow` and `WindowControls`.
+- `src/content/pages/index.ts` and `src/content/components/index.ts` are the typed read boundary. React and route files consume those loaders instead of importing raw JSON or embedding reusable copy.
+- Interpolated strings use named `{variable}` placeholders. `interpolateContent()` resolves them at the component boundary.
+
+`npm run i18n:validate` validates all page and component JSON files together. It requires the four locales, matching localized structure and placeholders, non-empty strings, filename/ID alignment, unique page routes, valid internal references, and existing local case-study media.
+
+## Extension workflow
+
+To add a page, create its JSON record, register the import and ID in `src/content/pages/index.ts`, add the route pathname when needed, and compose the route from existing sections. Metadata, shell copy, and Safari navigation then resolve from the same page definition.
+
+To add a text-bearing component, create its JSON record, define the typed localized/data contract in `src/content/components/index.ts`, expose one loader, and pass the resulting serializable values into the component. Keep visual-only implementation details in React rather than JSON.
+
+Run `npm run i18n:validate` immediately after content edits and `npm run quality` before handoff.
+
+## Project records
+
 Project records live in `src/content/projects/projects.json` and conform to `ProjectRecord` in `src/content/projects/project.ts`.
 
-Shared interface and route-introduction copy lives in `messages/en.json`, `messages/uk.json`, `messages/tr.json`, and `messages/uk-ru.json`. Every catalog must preserve the English catalog's key structure and ICU interpolation variables; `npm run i18n:validate` enforces that contract. Project records remain separate from interface messages so future case-study localization can use a deliberate localized content schema instead of duplicating long-form content inside UI catalogs.
-
-The homepage case-study index is a concise navigation teaser rather than the full case-study record. `src/content/homepage-case-studies.ts` owns its stable project IDs, category membership, and local media references; the matching `HomepageCaseStudies` catalog namespace owns its four-locale labels, summaries, alt text, and compact evidence fields. Full case-study routes and long-form narratives must still use the canonical project-record model instead of expanding this teaser catalog.
+The homepage case-study index is a concise navigation teaser rather than the full case-study record. `src/content/components/homepage-case-studies.json` owns its stable teaser IDs, category membership, local media references, localized labels, summaries, alt text, and compact evidence fields. Full case-study routes and long-form narratives must still use the canonical project-record model instead of expanding this teaser record.
 
 ## Required project fields
 

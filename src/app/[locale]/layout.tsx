@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { fontVariables } from "@/app/fonts";
+import { getPageLocaleContent } from "@/content/pages";
 import { siteConfig } from "@/content/site";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { localeLanguageTags, routing } from "@/i18n/routing";
@@ -24,15 +25,15 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const metadata = getPageLocaleContent("home", locale).metadata;
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
     title: {
-      default: t("title"),
+      default: metadata.title,
       template: `%s · ${siteConfig.brandName}`,
     },
-    description: t("description"),
+    description: metadata.description,
     alternates: getLocalizedAlternates("/", locale),
   };
 }

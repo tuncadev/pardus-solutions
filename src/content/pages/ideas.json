@@ -1,0 +1,51 @@
+{
+  "id": "ideas",
+  "route": "/ideas",
+  "tabLabel": "ideas.md",
+  "locales": {
+    "en": {
+      "metadata": {
+        "title": "Ideas",
+        "description": "Early product, system, and workflow concepts kept visible while they are being tested and refined."
+      },
+      "content": {
+        "kicker": "Working concepts",
+        "title": "Ideas",
+        "description": "Early product, system, and workflow concepts kept visible while they are being tested and refined."
+      }
+    },
+    "uk": {
+      "metadata": {
+        "title": "Ідеї",
+        "description": "Ранні концепції продуктів, систем і процесів, які залишаються видимими під час перевірки та вдосконалення."
+      },
+      "content": {
+        "kicker": "Робочі концепції",
+        "title": "Ідеї",
+        "description": "Ранні концепції продуктів, систем і процесів, які залишаються видимими під час перевірки та вдосконалення."
+      }
+    },
+    "tr": {
+      "metadata": {
+        "title": "Fikirler",
+        "description": "Test edilirken ve geliştirilirken görünür tutulan erken ürün, sistem ve iş akışı kavramları."
+      },
+      "content": {
+        "kicker": "Gelişen kavramlar",
+        "title": "Fikirler",
+        "description": "Test edilirken ve geliştirilirken görünür tutulan erken ürün, sistem ve iş akışı kavramları."
+      }
+    },
+    "uk-ru": {
+      "metadata": {
+        "title": "Идеи",
+        "description": "Ранние концепции продуктов, систем и процессов, которые остаются видимыми во время проверки и доработки."
+      },
+      "content": {
+        "kicker": "Рабочие концепции",
+        "title": "Идеи",
+        "description": "Ранние концепции продуктов, систем и процессов, которые остаются видимыми во время проверки и доработки."
+      }
+    }
+  }
+}

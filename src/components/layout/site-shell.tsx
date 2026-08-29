@@ -1,58 +1,68 @@
 import type { ReactNode } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
 import { SafariBrowserChrome } from "@/components/layout/safari-browser-chrome";
 import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
 import type { PaletteSwitcherMessages } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
-import { getWorkspacePage, type WorkspacePageId } from "@/content/site";
+import {
+  getLocaleSwitcherContent,
+  getPaletteSwitcherContent,
+  getSiteShellContent,
+  getSystemThemeSwitcherContent,
+} from "@/content/components";
+import { interpolateContent } from "@/content/localization";
+import { getPageDefinition, getPageLocaleContent, type WorkspacePageId } from "@/content/pages";
 import { routing } from "@/i18n/routing";
+import type { AppLocale } from "@/i18n/routing";
 import { palettes } from "@/lib/palettes";
 
 type SiteShellProps = {
   activeTab: WorkspacePageId;
+  locale: AppLocale;
   children?: ReactNode;
 };
 
-export async function SiteShell({ activeTab, children }: SiteShellProps) {
-  const [t, currentLocale] = await Promise.all([getTranslations(), getLocale()]);
-  const currentPage = getWorkspacePage(activeTab);
+export function SiteShell({ activeTab, locale: currentLocale, children }: SiteShellProps) {
+  const currentPage = getPageDefinition(activeTab);
+  const pageContent = getPageLocaleContent(activeTab, currentLocale).content;
+  const shellContent = getSiteShellContent(currentLocale);
+  const localeSwitcherContent = getLocaleSwitcherContent(currentLocale);
+  const paletteSwitcherContent = getPaletteSwitcherContent(currentLocale);
+  const systemThemeSwitcherContent = getSystemThemeSwitcherContent(currentLocale);
   const localeMessages = {
-    label: t("LocaleSwitcher.label"),
+    label: localeSwitcherContent.label,
     switchLabels: Object.fromEntries(
       routing.locales.map((locale) => {
-        const language = t(`LocaleSwitcher.languages.${locale}`);
+        const language = localeSwitcherContent.languages[locale];
 
-        return [locale, t("LocaleSwitcher.switchTo", { language })];
+        return [locale, interpolateContent(localeSwitcherContent.switchTo, { language })];
       }),
     ),
   } as LocaleSwitcherMessages;
   const paletteMessages = {
-    legend: t("PaletteSwitcher.legend"),
+    legend: paletteSwitcherContent.legend,
     palettes: Object.fromEntries(
       palettes.map((palette) => {
-        const label = t(`PaletteSwitcher.palettes.${palette.id}`);
+        const label = paletteSwitcherContent.palettes[palette.id];
 
         return [
           palette.id,
           {
             label,
-            useLabel: t("PaletteSwitcher.usePalette", { palette: label }),
-            activeLabel: t("PaletteSwitcher.activePalette", { palette: label }),
+            useLabel: interpolateContent(paletteSwitcherContent.usePalette, { palette: label }),
+            activeLabel: interpolateContent(paletteSwitcherContent.activePalette, {
+              palette: label,
+            }),
           },
         ];
       }),
     ),
   } as PaletteSwitcherMessages;
   const systemThemeMessages = {
-    legend: t("SystemThemeSwitcher.legend"),
-    activeLabel: t.raw("SystemThemeSwitcher.activeLabel") as string,
-    unavailableLabel: t.raw("SystemThemeSwitcher.unavailableLabel") as string,
-    systems: {
-      apple: t("SystemThemeSwitcher.systems.apple"),
-      ubuntu: t("SystemThemeSwitcher.systems.ubuntu"),
-      windows: t("SystemThemeSwitcher.systems.windows"),
-    },
+    legend: systemThemeSwitcherContent.legend,
+    activeLabel: systemThemeSwitcherContent.activeLabel,
+    unavailableLabel: systemThemeSwitcherContent.unavailableLabel,
+    systems: systemThemeSwitcherContent.systems,
   } as SystemThemeSwitcherMessages;
 
   return (
@@ -61,7 +71,7 @@ export async function SiteShell({ activeTab, children }: SiteShellProps) {
         href="#page-content"
         className="bg-foreground text-background focus-visible:outline-focus fixed top-3 left-3 z-50 -translate-y-20 rounded-md px-4 py-3 font-sans text-sm font-semibold transition-transform focus:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-3 motion-reduce:transition-none"
       >
-        {t("SiteShell.skipLink")}
+        {shellContent.skipLink}
       </a>
 
       <div className="page-shell bg-canvas px-page-gutter text-foreground min-h-dvh py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6">
@@ -70,12 +80,12 @@ export async function SiteShell({ activeTab, children }: SiteShellProps) {
           tabIndex={-1}
           className="workspace-shell max-w-shell rounded-browser shadow-browser mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden border border-white/20 bg-[var(--system-chrome)] transition-colors duration-150 motion-reduce:transition-none sm:min-h-[calc(100dvh-3rem)]"
         >
-          <h1 className="sr-only">{t(`WorkspacePages.${activeTab}.title`)}</h1>
-          <p className="sr-only">{t(`WorkspacePages.${activeTab}.description`)}</p>
+          <h1 className="sr-only">{pageContent.title}</h1>
+          <p className="sr-only">{pageContent.description}</p>
 
           <SafariBrowserChrome
             activeTab={activeTab}
-            navigationLabel={t("SiteShell.workspaceNavigation")}
+            navigationLabel={shellContent.workspaceNavigation}
             currentLocale={currentLocale}
             localeMessages={localeMessages}
             paletteMessages={paletteMessages}
@@ -94,10 +104,10 @@ export async function SiteShell({ activeTab, children }: SiteShellProps) {
               {children ?? (
                 <section aria-labelledby={`workspace-${activeTab}-title`}>
                   <FinderWindow
-                    title={t(`WorkspacePages.${activeTab}.title`)}
+                    title={pageContent.title}
                     footer={
                       <>
-                        <span>{t(`WorkspacePages.${activeTab}.kicker`)}</span>
+                        <span>{pageContent.kicker}</span>
                         <span translate="no">{currentPage.tabLabel}</span>
                       </>
                     }
@@ -105,16 +115,16 @@ export async function SiteShell({ activeTab, children }: SiteShellProps) {
                     <div className="flex min-h-[24rem] items-center px-6 py-14 sm:px-12">
                       <div className="max-w-2xl">
                         <p className="text-accent font-mono text-xs font-medium tracking-[0.1em] uppercase">
-                          {t(`WorkspacePages.${activeTab}.kicker`)}
+                          {pageContent.kicker}
                         </p>
                         <h2
                           id={`workspace-${activeTab}-title`}
                           className="font-display mt-3 text-[clamp(2.5rem,7vw,5rem)] leading-none font-semibold tracking-[-0.04em]"
                         >
-                          {t(`WorkspacePages.${activeTab}.title`)}
+                          {pageContent.title}
                         </h2>
                         <p className="text-muted mt-5 max-w-xl text-base leading-7">
-                          {t(`WorkspacePages.${activeTab}.description`)}
+                          {pageContent.description}
                         </p>
                       </div>
                     </div>

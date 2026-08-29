@@ -1,0 +1,150 @@
+import homepageCaseStudiesJson from "@/content/components/homepage-case-studies.json";
+import homepageHeroJson from "@/content/components/homepage-hero.json";
+import localeSwitcherJson from "@/content/components/locale-switcher.json";
+import paletteSwitcherJson from "@/content/components/palette-switcher.json";
+import siteShellJson from "@/content/components/site-shell.json";
+import systemThemeSwitcherJson from "@/content/components/system-theme-switcher.json";
+import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
+import type { WorkspacePageId } from "@/content/pages";
+import type { AppLocale } from "@/i18n/routing";
+import type { PaletteId } from "@/lib/palettes";
+
+type LocalizedDefinition<T> = {
+  id: string;
+  locales: LocalizedContent<T>;
+};
+
+export type SiteShellContent = {
+  skipLink: string;
+  workspaceNavigation: string;
+};
+
+export type LocaleSwitcherContent = {
+  label: string;
+  switchTo: string;
+  languages: Record<AppLocale, string>;
+};
+
+export type PaletteSwitcherContent = {
+  legend: string;
+  usePalette: string;
+  activePalette: string;
+  palettes: Record<PaletteId, string>;
+};
+
+export type SystemThemeId = "apple" | "ubuntu" | "windows";
+
+export type SystemThemeSwitcherContent = {
+  legend: string;
+  activeLabel: string;
+  unavailableLabel: string;
+  systems: Record<SystemThemeId, string>;
+};
+
+export type HomepageHeroFactId = "inventory" | "domains" | "verifiedRole" | "coreStack";
+
+export type HomepageHeroContent = {
+  windowTitle: string;
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  description: string;
+  primaryAction: string;
+  secondaryAction: string;
+  taxonomy: string[];
+  facts: Record<HomepageHeroFactId, { label: string; value: string }>;
+};
+
+type HomepageHeroDefinition = LocalizedDefinition<HomepageHeroContent> & {
+  data: {
+    navigation: Array<{ pageId: WorkspacePageId; icon: "home" | "work" | "notes" }>;
+    actions: {
+      primary: { pageId: WorkspacePageId };
+      secondary: { pageId: WorkspacePageId };
+    };
+    factOrder: HomepageHeroFactId[];
+    nonTranslatableFacts: HomepageHeroFactId[];
+  };
+};
+
+export type HomepageCaseStudyCategoryId = "all" | "web" | "commerce" | "ai";
+export type HomepageCaseStudyId = "payem" | "maruderm" | "pardusDesktop";
+export type HomepageCaseStudyFactId = "primary" | "system" | "proof";
+
+export type HomepageCaseStudiesContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  tabsLabel: string;
+  carouselLabel: string;
+  previous: string;
+  next: string;
+  slideStatus: string;
+  slideLabel: string;
+  categories: Record<HomepageCaseStudyCategoryId, string>;
+  cases: Record<
+    HomepageCaseStudyId,
+    {
+      tag: string;
+      title: string;
+      summary: string;
+      imageAlt: string;
+      facts: Record<HomepageCaseStudyFactId, { label: string; value: string }>;
+    }
+  >;
+};
+
+type HomepageCaseStudiesDefinition = LocalizedDefinition<HomepageCaseStudiesContent> & {
+  data: {
+    categories: Array<{
+      id: HomepageCaseStudyCategoryId;
+      caseIds: HomepageCaseStudyId[];
+    }>;
+    cases: Array<{
+      id: HomepageCaseStudyId;
+      image: { src: string; width: number; height: number };
+    }>;
+    factOrder: HomepageCaseStudyFactId[];
+    nonTranslatableFacts: HomepageCaseStudyFactId[];
+  };
+};
+
+const siteShellDefinition = siteShellJson as LocalizedDefinition<SiteShellContent>;
+const localeSwitcherDefinition = localeSwitcherJson as LocalizedDefinition<LocaleSwitcherContent>;
+const paletteSwitcherDefinition =
+  paletteSwitcherJson as LocalizedDefinition<PaletteSwitcherContent>;
+const systemThemeSwitcherDefinition =
+  systemThemeSwitcherJson as LocalizedDefinition<SystemThemeSwitcherContent>;
+const homepageHeroDefinition = homepageHeroJson as HomepageHeroDefinition;
+const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStudiesDefinition;
+
+export function getSiteShellContent(locale: AppLocale) {
+  return getLocalizedContent(siteShellDefinition.locales, locale);
+}
+
+export function getLocaleSwitcherContent(locale: AppLocale) {
+  return getLocalizedContent(localeSwitcherDefinition.locales, locale);
+}
+
+export function getPaletteSwitcherContent(locale: AppLocale) {
+  return getLocalizedContent(paletteSwitcherDefinition.locales, locale);
+}
+
+export function getSystemThemeSwitcherContent(locale: AppLocale) {
+  return getLocalizedContent(systemThemeSwitcherDefinition.locales, locale);
+}
+
+export function getHomepageHeroContent(locale: AppLocale) {
+  return {
+    content: getLocalizedContent(homepageHeroDefinition.locales, locale),
+    data: homepageHeroDefinition.data,
+  };
+}
+
+export function getHomepageCaseStudiesContent(locale: AppLocale) {
+  return {
+    content: getLocalizedContent(homepageCaseStudiesDefinition.locales, locale),
+    data: homepageCaseStudiesDefinition.data,
+  };
+}

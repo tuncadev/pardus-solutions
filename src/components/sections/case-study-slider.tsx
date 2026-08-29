@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import type {
-  HomepageCaseStudyCategoryId,
-  HomepageCaseStudyId,
-} from "@/content/homepage-case-studies";
+import type { HomepageCaseStudyCategoryId, HomepageCaseStudyId } from "@/content/components";
 import { cn } from "@/lib/cn";
 
 export type CaseStudySliderCase = {

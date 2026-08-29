@@ -1,0 +1,97 @@
+{
+  "id": "homepage-hero",
+  "data": {
+    "navigation": [
+      { "pageId": "home", "icon": "home" },
+      { "pageId": "work", "icon": "work" },
+      { "pageId": "notes", "icon": "notes" }
+    ],
+    "actions": {
+      "primary": { "pageId": "work" },
+      "secondary": { "pageId": "notes" }
+    },
+    "factOrder": ["inventory", "domains", "verifiedRole", "coreStack"],
+    "nonTranslatableFacts": ["verifiedRole", "coreStack"]
+  },
+  "locales": {
+    "en": {
+      "windowTitle": "Home",
+      "eyebrow": "Full-stack · WordPress · AI systems",
+      "titleLead": "Complex systems,",
+      "titleAccent": "made legible.",
+      "description": "I architect and build web platforms, commerce operations, and AI tools—then document the decisions clearly enough for teams to keep moving.",
+      "primaryAction": "Review the case studies",
+      "secondaryAction": "Read the technical notes",
+      "taxonomy": ["WordPress", "Commerce", "AI products"],
+      "facts": {
+        "inventory": { "label": "Inventory", "value": "36 deduplicated project families" },
+        "domains": { "label": "Domains", "value": "Enterprise web, commerce, AI products" },
+        "verifiedRole": { "label": "Verified role", "value": "Dev Lead — PayEm" },
+        "coreStack": { "label": "Core stack", "value": "WordPress · Next.js · TypeScript · Python" }
+      }
+    },
+    "uk": {
+      "windowTitle": "Головна",
+      "eyebrow": "Full-stack · WordPress · ШІ-системи",
+      "titleLead": "Складні системи —",
+      "titleAccent": "зрозуміло.",
+      "description": "Я проєктую й створюю вебплатформи, комерційні операції та ШІ-інструменти, а потім документую рішення так, щоб команди могли впевнено рухатися далі.",
+      "primaryAction": "Переглянути кейси",
+      "secondaryAction": "Читати технічні нотатки",
+      "taxonomy": ["WordPress", "Комерція", "ШІ-продукти"],
+      "facts": {
+        "inventory": { "label": "Каталог", "value": "36 систематизованих сімейств проєктів" },
+        "domains": {
+          "label": "Напрями",
+          "value": "Корпоративні вебсистеми, комерція, ШІ-продукти"
+        },
+        "verifiedRole": { "label": "Підтверджена роль", "value": "Dev Lead — PayEm" },
+        "coreStack": {
+          "label": "Основний стек",
+          "value": "WordPress · Next.js · TypeScript · Python"
+        }
+      }
+    },
+    "tr": {
+      "windowTitle": "Ana sayfa",
+      "eyebrow": "Full-stack · WordPress · Yapay zekâ sistemleri",
+      "titleLead": "Karmaşık sistemler,",
+      "titleAccent": "anlaşılır kılındı.",
+      "description": "Web platformları, ticaret operasyonları ve yapay zekâ araçları tasarlayıp geliştiriyorum; ardından ekiplerin ilerleyebilmesi için kararları açıkça belgeliyorum.",
+      "primaryAction": "Vaka çalışmalarını incele",
+      "secondaryAction": "Teknik notları oku",
+      "taxonomy": ["WordPress", "E-ticaret", "Yapay zekâ ürünleri"],
+      "facts": {
+        "inventory": { "label": "Envanter", "value": "36 ayrıştırılmış proje ailesi" },
+        "domains": { "label": "Alanlar", "value": "Kurumsal web, ticaret, yapay zekâ ürünleri" },
+        "verifiedRole": { "label": "Doğrulanmış rol", "value": "Dev Lead — PayEm" },
+        "coreStack": {
+          "label": "Ana teknoloji yığını",
+          "value": "WordPress · Next.js · TypeScript · Python"
+        }
+      }
+    },
+    "uk-ru": {
+      "windowTitle": "Главная",
+      "eyebrow": "Full-stack · WordPress · ИИ-системы",
+      "titleLead": "Сложные системы —",
+      "titleAccent": "понятно.",
+      "description": "Я проектирую и создаю веб-платформы, коммерческие операции и ИИ-инструменты, а затем документирую решения так, чтобы команды могли уверенно двигаться дальше.",
+      "primaryAction": "Посмотреть кейсы",
+      "secondaryAction": "Читать технические заметки",
+      "taxonomy": ["WordPress", "Коммерция", "ИИ-продукты"],
+      "facts": {
+        "inventory": { "label": "Каталог", "value": "36 систематизированных семейств проектов" },
+        "domains": {
+          "label": "Направления",
+          "value": "Корпоративные веб-системы, коммерция, ИИ-продукты"
+        },
+        "verifiedRole": { "label": "Подтверждённая роль", "value": "Dev Lead — PayEm" },
+        "coreStack": {
+          "label": "Основной стек",
+          "value": "WordPress · Next.js · TypeScript · Python"
+        }
+      }
+    }
+  }
+}

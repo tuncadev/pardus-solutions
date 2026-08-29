@@ -1,0 +1,248 @@
+{
+  "id": "homepage-case-studies",
+  "data": {
+    "categories": [
+      { "id": "all", "caseIds": ["payem", "maruderm", "pardusDesktop"] },
+      { "id": "web", "caseIds": ["payem"] },
+      { "id": "commerce", "caseIds": ["maruderm"] },
+      { "id": "ai", "caseIds": ["pardusDesktop"] }
+    ],
+    "cases": [
+      {
+        "id": "payem",
+        "image": { "src": "/projects/payem/homepage.png", "width": 1440, "height": 1000 }
+      },
+      {
+        "id": "maruderm",
+        "image": { "src": "/projects/maruderm/homepage.png", "width": 1440, "height": 900 }
+      },
+      {
+        "id": "pardusDesktop",
+        "image": {
+          "src": "/projects/pardus-desktop-assistant/dashboard.png",
+          "width": 1440,
+          "height": 900
+        }
+      }
+    ],
+    "factOrder": ["primary", "system", "proof"],
+    "nonTranslatableFacts": ["system"]
+  },
+  "locales": {
+    "en": {
+      "windowTitle": "Selected Work",
+      "eyebrow": "Case-study index",
+      "title": "Selected systems and responsibilities",
+      "description": "Filtering changes the index by practice area without hiding the underlying role and stack.",
+      "tabsLabel": "Project categories",
+      "carouselLabel": "Selected case studies",
+      "previous": "Previous case study",
+      "next": "Next case study",
+      "slideStatus": "Case {current} / {total}",
+      "slideLabel": "Case study {current} of {total}",
+      "categories": {
+        "all": "All selected",
+        "web": "Web platforms",
+        "commerce": "Commerce",
+        "ai": "AI products"
+      },
+      "cases": {
+        "payem": {
+          "tag": "Headless platform",
+          "title": "PayEm case study",
+          "summary": "Multilingual WordPress content administration joined to a Next.js frontend, with Hebrew/RTL, WPGraphQL, localization, content export, and accessibility work.",
+          "imageAlt": "PayEm headless website homepage",
+          "facts": {
+            "primary": { "label": "Role", "value": "Dev Lead" },
+            "system": { "label": "System", "value": "Next.js + WordPress" },
+            "proof": { "label": "Proof", "value": "EN/HE QA captures" }
+          }
+        },
+        "maruderm": {
+          "tag": "Commerce operations",
+          "title": "Maruderm case study",
+          "summary": "A full ecommerce system spanning product data, checkout, payments, inventory and pricing, shipping, feeds, media optimization, and KeyCRM synchronization.",
+          "imageAlt": "Maruderm ecommerce homepage",
+          "facts": {
+            "primary": {
+              "label": "Contribution",
+              "value": "Commerce implementation and integrations"
+            },
+            "system": { "label": "System", "value": "WooCommerce + KeyCRM" },
+            "proof": { "label": "Proof", "value": "Live local storefront" }
+          }
+        },
+        "pardusDesktop": {
+          "tag": "Local AI product",
+          "title": "Pardus Desktop Assistant case study",
+          "summary": "A native Ubuntu voice assistant with local recognition, command and workflow management, diagnostics, themes, and desktop integrations.",
+          "imageAlt": "Pardus Desktop Assistant dashboard",
+          "facts": {
+            "primary": { "label": "Project", "value": "Personal desktop AI product" },
+            "system": { "label": "System", "value": "Python + PySide6" },
+            "proof": { "label": "Proof", "value": "QA dashboard capture" }
+          }
+        }
+      }
+    },
+    "uk": {
+      "windowTitle": "Вибрані роботи",
+      "eyebrow": "Індекс кейсів",
+      "title": "Вибрані системи та зони відповідальності",
+      "description": "Фільтри змінюють індекс за напрямом практики, не приховуючи роль і технологічний стек.",
+      "tabsLabel": "Категорії проєктів",
+      "carouselLabel": "Вибрані кейси",
+      "previous": "Попередній кейс",
+      "next": "Наступний кейс",
+      "slideStatus": "Кейс {current} / {total}",
+      "slideLabel": "Кейс {current} із {total}",
+      "categories": {
+        "all": "Усі вибрані",
+        "web": "Вебплатформи",
+        "commerce": "Комерція",
+        "ai": "AI-продукти"
+      },
+      "cases": {
+        "payem": {
+          "tag": "Headless-платформа",
+          "title": "Кейс PayEm",
+          "summary": "Багатомовне адміністрування контенту у WordPress поєднане з фронтендом на Next.js, включно з Hebrew/RTL, WPGraphQL, локалізацією, експортом контенту та доступністю.",
+          "imageAlt": "Головна сторінка headless-сайту PayEm",
+          "facts": {
+            "primary": { "label": "Роль", "value": "Dev Lead" },
+            "system": { "label": "Система", "value": "Next.js + WordPress" },
+            "proof": { "label": "Підтвердження", "value": "EN/HE QA-знімки" }
+          }
+        },
+        "maruderm": {
+          "tag": "Комерційні операції",
+          "title": "Кейс Maruderm",
+          "summary": "Повна ecommerce-система, що охоплює дані товарів, оформлення замовлення, платежі, залишки й ціни, доставку, фіди, оптимізацію медіа та синхронізацію з KeyCRM.",
+          "imageAlt": "Головна сторінка інтернет-магазину Maruderm",
+          "facts": {
+            "primary": { "label": "Внесок", "value": "Реалізація комерції та інтеграцій" },
+            "system": { "label": "Система", "value": "WooCommerce + KeyCRM" },
+            "proof": { "label": "Підтвердження", "value": "Робоча локальна вітрина" }
+          }
+        },
+        "pardusDesktop": {
+          "tag": "Локальний AI-продукт",
+          "title": "Кейс Pardus Desktop Assistant",
+          "summary": "Нативний голосовий асистент для Ubuntu з локальним розпізнаванням, керуванням командами й робочими процесами, діагностикою, темами та інтеграціями з робочим столом.",
+          "imageAlt": "Панель керування Pardus Desktop Assistant",
+          "facts": {
+            "primary": { "label": "Проєкт", "value": "Персональний desktop AI-продукт" },
+            "system": { "label": "Система", "value": "Python + PySide6" },
+            "proof": { "label": "Підтвердження", "value": "QA-знімок панелі" }
+          }
+        }
+      }
+    },
+    "tr": {
+      "windowTitle": "Seçilmiş çalışmalar",
+      "eyebrow": "Vaka çalışması dizini",
+      "title": "Seçili sistemler ve sorumluluklar",
+      "description": "Filtreler, temel rolü ve teknoloji yığınını gizlemeden dizini çalışma alanına göre değiştirir.",
+      "tabsLabel": "Proje kategorileri",
+      "carouselLabel": "Seçili vaka çalışmaları",
+      "previous": "Önceki vaka çalışması",
+      "next": "Sonraki vaka çalışması",
+      "slideStatus": "Vaka {current} / {total}",
+      "slideLabel": "{total} vaka çalışmasından {current}.",
+      "categories": {
+        "all": "Tüm seçilenler",
+        "web": "Web platformları",
+        "commerce": "E-ticaret",
+        "ai": "AI ürünleri"
+      },
+      "cases": {
+        "payem": {
+          "tag": "Headless platform",
+          "title": "PayEm vaka çalışması",
+          "summary": "Çok dilli WordPress içerik yönetimi; İbranice/RTL, WPGraphQL, yerelleştirme, içerik dışa aktarımı ve erişilebilirlik çalışmalarıyla bir Next.js arayüzüne bağlandı.",
+          "imageAlt": "PayEm headless web sitesi ana sayfası",
+          "facts": {
+            "primary": { "label": "Rol", "value": "Dev Lead" },
+            "system": { "label": "Sistem", "value": "Next.js + WordPress" },
+            "proof": { "label": "Kanıt", "value": "EN/HE QA görüntüleri" }
+          }
+        },
+        "maruderm": {
+          "tag": "E-ticaret operasyonları",
+          "title": "Maruderm vaka çalışması",
+          "summary": "Ürün verileri, ödeme akışı, ödemeler, stok ve fiyatlandırma, kargo, veri akışları, medya optimizasyonu ve KeyCRM senkronizasyonunu kapsayan eksiksiz bir e-ticaret sistemi.",
+          "imageAlt": "Maruderm e-ticaret ana sayfası",
+          "facts": {
+            "primary": { "label": "Katkı", "value": "E-ticaret uygulaması ve entegrasyonlar" },
+            "system": { "label": "Sistem", "value": "WooCommerce + KeyCRM" },
+            "proof": { "label": "Kanıt", "value": "Çalışan yerel mağaza" }
+          }
+        },
+        "pardusDesktop": {
+          "tag": "Yerel AI ürünü",
+          "title": "Pardus Desktop Assistant vaka çalışması",
+          "summary": "Yerel tanıma, komut ve iş akışı yönetimi, tanılama, temalar ve masaüstü entegrasyonları sunan yerel bir Ubuntu sesli asistanı.",
+          "imageAlt": "Pardus Desktop Assistant kontrol paneli",
+          "facts": {
+            "primary": { "label": "Proje", "value": "Kişisel masaüstü AI ürünü" },
+            "system": { "label": "Sistem", "value": "Python + PySide6" },
+            "proof": { "label": "Kanıt", "value": "QA kontrol paneli görüntüsü" }
+          }
+        }
+      }
+    },
+    "uk-ru": {
+      "windowTitle": "Избранные работы",
+      "eyebrow": "Индекс кейсов",
+      "title": "Выбранные системы и зоны ответственности",
+      "description": "Фильтры меняют индекс по направлению практики, не скрывая роль и технологический стек.",
+      "tabsLabel": "Категории проектов",
+      "carouselLabel": "Выбранные кейсы",
+      "previous": "Предыдущий кейс",
+      "next": "Следующий кейс",
+      "slideStatus": "Кейс {current} / {total}",
+      "slideLabel": "Кейс {current} из {total}",
+      "categories": {
+        "all": "Все выбранные",
+        "web": "Веб-платформы",
+        "commerce": "Коммерция",
+        "ai": "AI-продукты"
+      },
+      "cases": {
+        "payem": {
+          "tag": "Headless-платформа",
+          "title": "Кейс PayEm",
+          "summary": "Многоязычное администрирование контента в WordPress соединено с фронтендом на Next.js, включая Hebrew/RTL, WPGraphQL, локализацию, экспорт контента и работу над доступностью.",
+          "imageAlt": "Главная страница headless-сайта PayEm",
+          "facts": {
+            "primary": { "label": "Роль", "value": "Dev Lead" },
+            "system": { "label": "Система", "value": "Next.js + WordPress" },
+            "proof": { "label": "Подтверждение", "value": "EN/HE QA-снимки" }
+          }
+        },
+        "maruderm": {
+          "tag": "Коммерческие операции",
+          "title": "Кейс Maruderm",
+          "summary": "Полная ecommerce-система, охватывающая данные товаров, оформление заказа, платежи, остатки и цены, доставку, фиды, оптимизацию медиа и синхронизацию с KeyCRM.",
+          "imageAlt": "Главная страница интернет-магазина Maruderm",
+          "facts": {
+            "primary": { "label": "Вклад", "value": "Реализация коммерции и интеграций" },
+            "system": { "label": "Система", "value": "WooCommerce + KeyCRM" },
+            "proof": { "label": "Подтверждение", "value": "Рабочая локальная витрина" }
+          }
+        },
+        "pardusDesktop": {
+          "tag": "Локальный AI-продукт",
+          "title": "Кейс Pardus Desktop Assistant",
+          "summary": "Нативный голосовой ассистент для Ubuntu с локальным распознаванием, управлением командами и рабочими процессами, диагностикой, темами и интеграциями с рабочим столом.",
+          "imageAlt": "Панель управления Pardus Desktop Assistant",
+          "facts": {
+            "primary": { "label": "Проект", "value": "Персональный desktop AI-продукт" },
+            "system": { "label": "Система", "value": "Python + PySide6" },
+            "proof": { "label": "Подтверждение", "value": "QA-снимок панели" }
+          }
+        }
+      }
+    }
+  }
+}

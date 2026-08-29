@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { SiteShell } from "@/components/layout/site-shell";
+import { getPageDefinition, getPageLocaleContent } from "@/content/pages";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 
@@ -15,16 +15,21 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const t = await getTranslations({ locale, namespace: "WorkspacePages.work" });
+  const page = getPageDefinition("work");
+  const metadata = getPageLocaleContent("work", locale).metadata;
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title: metadata.title,
+    description: metadata.description,
     robots: { index: false, follow: true },
-    alternates: getLocalizedAlternates("/work", locale),
+    alternates: getLocalizedAlternates(page.route, locale),
   };
 }
 
-export default function WorkPage() {
-  return <SiteShell activeTab="work" />;
+export default async function WorkPage({ params }: WorkPageProps) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  return <SiteShell activeTab="work" locale={locale} />;
 }

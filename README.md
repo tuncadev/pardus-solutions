@@ -17,7 +17,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - `src/app/` — routes, layouts, metadata, and route-level composition
 - `src/components/` — UI primitives, layout, reusable sections, and work presentation
-- `src/content/` — typed site and project content
+- `src/content/pages/` — one four-locale JSON source per page for metadata and page-global copy
+- `src/content/components/` — one four-locale JSON source per text-bearing component and its editable data
+- `src/content/projects/` — typed full project records
 - `src/lib/` — reusable non-visual utilities
 - `public/projects/` — locally owned project media
 - `tests/` — browser, accessibility, and future visual-regression coverage

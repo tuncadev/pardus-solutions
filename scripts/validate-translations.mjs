@@ -1,77 +1,235 @@
-import { readFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
 
-const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const messagesDirectory = resolve(projectRoot, "messages");
+const projectRoot = path.resolve(import.meta.dirname, "..");
+const contentRoot = path.join(projectRoot, "src/content");
+const publicRoot = path.join(projectRoot, "public");
 const locales = ["en", "uk", "tr", "uk-ru"];
-
-function flattenMessages(value, prefix = "", result = new Map()) {
-  for (const [key, child] of Object.entries(value)) {
-    const path = prefix ? `${prefix}.${key}` : key;
-
-    if (typeof child === "string") {
-      result.set(path, child);
-      continue;
-    }
-
-    if (!child || typeof child !== "object" || Array.isArray(child)) {
-      throw new Error(`${path} must be a message string or a nested message object.`);
-    }
-
-    flattenMessages(child, path, result);
-  }
-
-  return result;
-}
-
-function variablesFor(message) {
-  return [...message.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)/g)].map((match) => match[1]).sort();
-}
-
-const catalogs = new Map();
-
-for (const locale of locales) {
-  const path = resolve(messagesDirectory, `${locale}.json`);
-  const contents = await readFile(path, "utf8");
-  catalogs.set(locale, flattenMessages(JSON.parse(contents)));
-}
-
-const reference = catalogs.get("en");
-const referenceKeys = [...reference.keys()].sort();
+const contentGroups = ["pages", "components"];
 const errors = [];
 
-for (const [locale, messages] of catalogs) {
-  const keys = [...messages.keys()].sort();
-  const missing = referenceKeys.filter((key) => !messages.has(key));
-  const extra = keys.filter((key) => !reference.has(key));
+function variablesFor(message) {
+  return [...message.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)].map((match) => match[1]).sort();
+}
 
-  if (missing.length) errors.push(`${locale}: missing ${missing.join(", ")}`);
-  if (extra.length) errors.push(`${locale}: unexpected ${extra.join(", ")}`);
+function describeType(value) {
+  if (Array.isArray(value)) return "array";
+  if (value === null) return "null";
+  return typeof value;
+}
 
-  for (const key of referenceKeys) {
-    const message = messages.get(key);
+function compareLocalizedShape(reference, candidate, location, locale) {
+  const referenceType = describeType(reference);
+  const candidateType = describeType(candidate);
 
-    if (typeof message !== "string") continue;
-    if (!message.trim()) errors.push(`${locale}: ${key} is empty`);
+  if (referenceType !== candidateType) {
+    errors.push(`${location}.${locale} must be ${referenceType}, received ${candidateType}`);
+    return;
+  }
 
-    const expectedVariables = variablesFor(reference.get(key));
-    const actualVariables = variablesFor(message);
+  if (referenceType === "string") {
+    if (!candidate.trim()) errors.push(`${location}.${locale} must not be empty`);
 
+    const expectedVariables = variablesFor(reference);
+    const actualVariables = variablesFor(candidate);
     if (expectedVariables.join("|") !== actualVariables.join("|")) {
       errors.push(
-        `${locale}: ${key} variables differ (expected ${expectedVariables.join(", ") || "none"})`,
+        `${location}.${locale} variables differ (expected ${expectedVariables.join(", ") || "none"})`,
+      );
+    }
+    return;
+  }
+
+  if (referenceType === "array") {
+    if (reference.length !== candidate.length) {
+      errors.push(`${location}.${locale} must contain ${reference.length} item(s)`);
+      return;
+    }
+    reference.forEach((value, index) =>
+      compareLocalizedShape(value, candidate[index], `${location}[${index}]`, locale),
+    );
+    return;
+  }
+
+  if (referenceType !== "object") return;
+
+  const referenceKeys = Object.keys(reference).sort();
+  const candidateKeys = Object.keys(candidate).sort();
+  const missing = referenceKeys.filter((key) => !Object.hasOwn(candidate, key));
+  const extra = candidateKeys.filter((key) => !Object.hasOwn(reference, key));
+
+  if (missing.length) errors.push(`${location}.${locale} is missing: ${missing.join(", ")}`);
+  if (extra.length) errors.push(`${location}.${locale} has unexpected keys: ${extra.join(", ")}`);
+
+  for (const key of referenceKeys) {
+    if (!Object.hasOwn(candidate, key)) continue;
+    compareLocalizedShape(reference[key], candidate[key], `${location}.${key}`, locale);
+  }
+}
+
+function requireNonEmptyString(value, location) {
+  if (typeof value !== "string" || !value.trim())
+    errors.push(`${location} must be a non-empty string`);
+}
+
+async function readContentGroup(group) {
+  const directory = path.join(contentRoot, group);
+  const fileNames = (await readdir(directory))
+    .filter((fileName) => fileName.endsWith(".json"))
+    .sort();
+
+  return Promise.all(
+    fileNames.map(async (fileName) => {
+      const source = JSON.parse(await readFile(path.join(directory, fileName), "utf8"));
+      return { group, fileName, source, location: `${group}/${fileName}` };
+    }),
+  );
+}
+
+const records = (await Promise.all(contentGroups.map(readContentGroup))).flat();
+const pageRecords = records.filter(({ group }) => group === "pages");
+const componentRecords = records.filter(({ group }) => group === "components");
+const pageIds = new Set();
+const pageRoutes = new Set();
+let localizedFieldCount = 0;
+
+for (const { group, fileName, source, location } of records) {
+  if (!source || typeof source !== "object" || Array.isArray(source)) {
+    errors.push(`${location} must contain an object`);
+    continue;
+  }
+
+  const expectedId = fileName.slice(0, -".json".length);
+  requireNonEmptyString(source.id, `${location}.id`);
+  if (source.id !== expectedId)
+    errors.push(`${location}.id must match its filename (${expectedId})`);
+
+  if (!source.locales || typeof source.locales !== "object" || Array.isArray(source.locales)) {
+    errors.push(`${location}.locales must be an object`);
+    continue;
+  }
+
+  const localeKeys = Object.keys(source.locales).sort();
+  const missingLocales = locales.filter((locale) => !Object.hasOwn(source.locales, locale));
+  const extraLocales = localeKeys.filter((locale) => !locales.includes(locale));
+  if (missingLocales.length)
+    errors.push(`${location} is missing locales: ${missingLocales.join(", ")}`);
+  if (extraLocales.length)
+    errors.push(`${location} has unsupported locales: ${extraLocales.join(", ")}`);
+
+  const reference = source.locales.en;
+  if (!reference || typeof reference !== "object" || Array.isArray(reference)) {
+    errors.push(`${location}.locales.en must be an object`);
+    continue;
+  }
+
+  for (const locale of locales) {
+    if (!source.locales[locale]) continue;
+    compareLocalizedShape(reference, source.locales[locale], location, locale);
+  }
+
+  const countStrings = (value) => {
+    if (typeof value === "string") return 1;
+    if (Array.isArray(value)) return value.reduce((total, child) => total + countStrings(child), 0);
+    if (value && typeof value === "object") {
+      return Object.values(value).reduce((total, child) => total + countStrings(child), 0);
+    }
+    return 0;
+  };
+  localizedFieldCount += countStrings(reference);
+
+  if (group === "pages") {
+    requireNonEmptyString(source.route, `${location}.route`);
+    requireNonEmptyString(source.tabLabel, `${location}.tabLabel`);
+    if (!source.route.startsWith("/")) errors.push(`${location}.route must start with /`);
+    if (pageIds.has(source.id)) errors.push(`duplicate page id: ${source.id}`);
+    if (pageRoutes.has(source.route)) errors.push(`duplicate page route: ${source.route}`);
+    pageIds.add(source.id);
+    pageRoutes.add(source.route);
+
+    for (const locale of locales) {
+      const localized = source.locales[locale];
+      if (!localized) continue;
+      for (const section of ["metadata", "content"]) {
+        if (!localized[section] || typeof localized[section] !== "object") {
+          errors.push(`${location}.locales.${locale}.${section} must be an object`);
+        }
+      }
+    }
+  }
+}
+
+const hero = componentRecords.find(({ source }) => source.id === "homepage-hero")?.source;
+if (hero?.data) {
+  for (const [index, item] of (hero.data.navigation ?? []).entries()) {
+    if (!pageIds.has(item.pageId))
+      errors.push(`homepage-hero navigation[${index}] references ${item.pageId}`);
+  }
+  for (const [key, action] of Object.entries(hero.data.actions ?? {})) {
+    if (!pageIds.has(action.pageId))
+      errors.push(`homepage-hero action ${key} references ${action.pageId}`);
+  }
+}
+
+const caseStudies = componentRecords.find(
+  ({ source }) => source.id === "homepage-case-studies",
+)?.source;
+if (caseStudies?.data) {
+  const caseIds = new Set((caseStudies.data.cases ?? []).map(({ id }) => id));
+  const categoryIds = new Set((caseStudies.data.categories ?? []).map(({ id }) => id));
+
+  for (const category of caseStudies.data.categories ?? []) {
+    for (const caseId of category.caseIds ?? []) {
+      if (!caseIds.has(caseId))
+        errors.push(`homepage-case-studies category ${category.id} references ${caseId}`);
+    }
+  }
+
+  for (const caseStudy of caseStudies.data.cases ?? []) {
+    const { src, width, height } = caseStudy.image ?? {};
+    if (typeof src !== "string" || !src.startsWith("/projects/") || src.includes("..")) {
+      errors.push(
+        `homepage-case-studies case ${caseStudy.id} image must be local under /projects/`,
+      );
+    } else if (!(await stat(path.join(publicRoot, src.slice(1))).catch(() => null))?.isFile()) {
+      errors.push(`homepage-case-studies case ${caseStudy.id} image does not exist: ${src}`);
+    }
+    if (!Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0) {
+      errors.push(
+        `homepage-case-studies case ${caseStudy.id} image dimensions must be positive integers`,
       );
     }
   }
+
+  for (const locale of locales) {
+    const localized = caseStudies.locales?.[locale];
+    if (!localized) continue;
+    const localizedCategoryIds = Object.keys(localized.categories ?? {});
+    const localizedCaseIds = Object.keys(localized.cases ?? {});
+    if (
+      localizedCategoryIds.some((id) => !categoryIds.has(id)) ||
+      localizedCategoryIds.length !== categoryIds.size
+    ) {
+      errors.push(`homepage-case-studies.${locale}.categories must match data.categories`);
+    }
+    if (
+      localizedCaseIds.some((id) => !caseIds.has(id)) ||
+      localizedCaseIds.length !== caseIds.size
+    ) {
+      errors.push(`homepage-case-studies.${locale}.cases must match data.cases`);
+    }
+  }
 }
 
+if (pageRecords.length !== 8)
+  errors.push(`expected 8 page JSON files, found ${pageRecords.length}`);
+
 if (errors.length) {
-  console.error("Translation validation failed:");
+  console.error("Localized content validation failed:");
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
   console.log(
-    `Validated ${locales.length} translation catalogs with ${referenceKeys.length} messages.`,
+    `Validated ${records.length} JSON content records across ${locales.length} locales (${localizedFieldCount} localized fields).`,
   );
 }

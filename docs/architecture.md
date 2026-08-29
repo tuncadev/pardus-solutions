@@ -9,10 +9,12 @@ Pardus uses the Next.js App Router with React, strict TypeScript, and Tailwind C
 - `src/components/layout/` owns the application shell, navigation, and footer.
 - `src/components/sections/` owns reusable page sections.
 - `src/components/work/` owns work grids, project cards, case-study sections, and project-media presentation.
-- `src/content/` owns structured site and project content.
+- `src/content/pages/` owns one JSON file per route with route metadata and page-global copy in all four locales.
+- `src/content/components/` owns one JSON file per text-bearing component with all four locales and any editable component data.
+- `src/content/localization.ts` and the page/component indexes provide the typed read boundary between JSON and React.
+- `src/content/projects/` remains the canonical full project-record source.
 - `src/lib/` owns non-visual utilities.
 - `src/i18n/` owns supported locales, locale-aware navigation, and per-request message loading.
-- `messages/` owns one ICU-compatible JSON catalog per supported locale.
 - `public/projects/<slug>/` owns project media.
 
 The production asset naming and ownership contract lives in `docs/assets.md`. Review captures remain under `illustrations/` until a later approved component needs them in production.
@@ -28,12 +30,12 @@ Routes compose shared sections instead of duplicating their markup. Shared compo
 - Public routes always include one of the supported locale prefixes: `/en`, `/uk`, `/tr`, or `/uk-ru`. The `/uk-ru` route serves Russian content but correctly declares `lang="ru"`; stable path segments such as `/work` and `/notes` remain language-neutral in this foundation.
 - `src/proxy.ts` negotiates an unprefixed first request using the saved `NEXT_LOCALE` cookie, then the browser `Accept-Language` header, then English. The cookie persists an explicit locale choice for one year.
 - `src/i18n/routing.ts` is the single source of truth for locales, the English fallback, pathnames, cookie behavior, and locale detection.
-- `src/i18n/request.ts` loads only the catalog selected for the current request. `src/i18n/navigation.ts` provides locale-aware links and navigation helpers.
+- `src/i18n/request.ts` resolves the active locale without loading a monolithic message catalog. `src/i18n/navigation.ts` provides locale-aware links and navigation helpers.
 - The locale switcher shows only the three alternate languages, keeps the current workspace pathname, and uses localized document links so the middleware persists the chosen locale while the root language and pre-paint script are replaced cleanly. Its small circular flags sit above the palette controls with 44px link targets.
-- `src/types/next-intl.d.ts` derives locale and message-key types from the routing registry and English catalog, so unsupported locales and misspelled translation keys fail TypeScript checks.
+- `src/types/next-intl.d.ts` derives the locale type from the routing registry. Typed JSON loaders constrain page and component consumers, while runtime validation checks every JSON record.
 - `src/app/[locale]/layout.tsx` validates the route locale, sets the document language, supplies translations to the existing client boundary, and generates localized metadata plus language alternates.
-- Interface copy belongs in `messages/<locale>.json` and uses ICU message syntax. Structural configuration and non-translatable identifiers remain in `src/content/site.ts`.
-- `npm run i18n:validate` rejects missing, extra, empty, or interpolation-incompatible translations before build and is part of `quality:static`.
+- Page metadata and page-global copy belong in `src/content/pages/<page>.json`. Localized component copy and editable component data belong in `src/content/components/<component>.json`; decorative primitives that own no content do not receive empty JSON placeholders.
+- Each localized JSON record uses one `locales` object with exactly `en`, `uk`, `tr`, and `uk-ru`. `npm run i18n:validate` rejects missing/extra locales, structural drift, empty values, interpolation mismatches, broken page/component references, invalid local case-study media, duplicate page routes, and filename/ID mismatches.
 
 ## Apple workspace shell boundary
 
@@ -43,11 +45,11 @@ Routes compose shared sections instead of duplicating their markup. Shared compo
 - `src/components/layout/safari-browser-chrome.tsx` composes the decorative browser controls, route-aware address, Safari tab strip, brand/language row, Apple-first interface-style selector, and functional palette switcher. Apple is active; Ubuntu and Windows 11 are visible but explicitly unavailable until their themes are implemented.
 - The rendered shell hierarchy is `div.page-shell > main#page-content.workspace-shell > div.workspace-header + div.workspace-content`. The browser chrome remains inside the main visual window, while `div.workspace-content` owns the decorative workspace background, watermark, and page-specific Finder windows.
 - The same shell owns the canonical `PARRDUS-SOLUTIONS` header identity and exactly one palette-aware decorative watermark, so every route inherits the brand treatment without duplication.
-- Workspace tabs are semantic locale-aware links registered in `src/content/site.ts`. The five additional tabs map `about.tsx`, `ideas.md`, `blog.md`, `contact.tsx`, and `playground.tsx` to matching locale-aware routes.
+- Workspace tabs are semantic locale-aware links registered by the page JSON index. Each page JSON owns its route and tab label, so metadata, shell content, navigation, and route presentation share one definition.
 - `src/components/layout/workspace-tabs.tsx` is a Server Component that renders all eight locale-aware routes as horizontally scrollable Safari tabs at every viewport width. The semantic `aria-current` state is stable, and no automatic attention animation or mobile hamburger duplicates the route model.
 - `src/components/ui/finder-window.tsx` is the shared composition primitive for independently framed sections. It owns the title bar and decorative traffic lights, with explicit sidebar, toolbar, content, and footer slots rather than section-specific chrome duplication.
 - `src/components/sections/homepage-case-studies.tsx` server-loads the localized case-study index and passes only serializable category, case, and control data into `case-study-slider.tsx`. That narrow Client Component implements four semantic category tabs; each tab remembers its own position, shows at most two cards on desktop and one on smaller screens, and provides keyboard tab navigation, previous/next controls, a live visible range, and reduced-motion-safe transforms.
-- `src/content/homepage-case-studies.ts` owns stable teaser IDs, category membership, and project-media references. The supplied Concept 8 captures are production-owned under `public/projects/<slug>/`; localized teaser narratives remain in the four message catalogs while full project records continue to use the canonical project-content model.
+- `src/content/components/homepage-case-studies.json` owns stable teaser IDs, category membership, project-media references, control patterns, and all four localized teaser narratives. The supplied captures remain production-owned under `public/projects/<slug>/`; full case-study routes and narratives continue to use the canonical project-record model.
 - `src/lib/palettes.ts` owns the allowlisted palette registry and persistence contract; CSS owns all color values.
 
 ## Parallel ownership

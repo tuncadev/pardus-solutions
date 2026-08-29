@@ -1,0 +1,51 @@
+{
+  "id": "playground",
+  "route": "/playground",
+  "tabLabel": "playground.tsx",
+  "locales": {
+    "en": {
+      "metadata": {
+        "title": "Playground",
+        "description": "Small prototypes, interface studies, and technical experiments that are useful before they become full projects."
+      },
+      "content": {
+        "kicker": "Experiments",
+        "title": "Playground",
+        "description": "Small prototypes, interface studies, and technical experiments that are useful before they become full projects."
+      }
+    },
+    "uk": {
+      "metadata": {
+        "title": "Лабораторія",
+        "description": "Невеликі прототипи, дослідження інтерфейсів і технічні експерименти до їх перетворення на повноцінні проєкти."
+      },
+      "content": {
+        "kicker": "Експерименти",
+        "title": "Лабораторія",
+        "description": "Невеликі прототипи, дослідження інтерфейсів і технічні експерименти до їх перетворення на повноцінні проєкти."
+      }
+    },
+    "tr": {
+      "metadata": {
+        "title": "Oyun Alanı",
+        "description": "Tam projelere dönüşmeden önce yararlı olan küçük prototipler, arayüz çalışmaları ve teknik deneyler."
+      },
+      "content": {
+        "kicker": "Deneyler",
+        "title": "Oyun Alanı",
+        "description": "Tam projelere dönüşmeden önce yararlı olan küçük prototipler, arayüz çalışmaları ve teknik deneyler."
+      }
+    },
+    "uk-ru": {
+      "metadata": {
+        "title": "Лаборатория",
+        "description": "Небольшие прототипы, исследования интерфейсов и технические эксперименты до их превращения в полноценные проекты."
+      },
+      "content": {
+        "kicker": "Эксперименты",
+        "title": "Лаборатория",
+        "description": "Небольшие прототипы, исследования интерфейсов и технические эксперименты до их превращения в полноценные проекты."
+      }
+    }
+  }
+}

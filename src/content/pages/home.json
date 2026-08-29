@@ -1,0 +1,51 @@
+{
+  "id": "home",
+  "route": "/",
+  "tabLabel": "home.tsx",
+  "locales": {
+    "en": {
+      "metadata": {
+        "title": "PARRDUS-SOLUTIONS — Systems portfolio",
+        "description": "Selected web platforms, commerce systems, AI products, and technical notes."
+      },
+      "content": {
+        "kicker": "Systems portfolio",
+        "title": "System Atelier",
+        "description": "A working portfolio of enterprise WordPress platforms, commerce systems, local AI products, and the technical notes behind them."
+      }
+    },
+    "uk": {
+      "metadata": {
+        "title": "PARRDUS-SOLUTIONS — Портфоліо систем",
+        "description": "Вибрані вебплатформи, комерційні системи, ШІ-продукти й технічні нотатки."
+      },
+      "content": {
+        "kicker": "Портфоліо систем",
+        "title": "Системне ательє",
+        "description": "Робоче портфоліо корпоративних платформ на WordPress, комерційних систем, локальних ШІ-продуктів і технічних нотаток про їх створення."
+      }
+    },
+    "tr": {
+      "metadata": {
+        "title": "PARRDUS-SOLUTIONS — Sistem portföyü",
+        "description": "Seçilmiş web platformları, ticaret sistemleri, yapay zekâ ürünleri ve teknik notlar."
+      },
+      "content": {
+        "kicker": "Sistem portföyü",
+        "title": "Sistem Atölyesi",
+        "description": "Kurumsal WordPress platformları, ticaret sistemleri, yerel yapay zekâ ürünleri ve bunların arkasındaki teknik notlardan oluşan güncel bir portföy."
+      }
+    },
+    "uk-ru": {
+      "metadata": {
+        "title": "PARRDUS-SOLUTIONS — Портфолио систем",
+        "description": "Избранные веб-платформы, коммерческие системы, ИИ-продукты и технические заметки."
+      },
+      "content": {
+        "kicker": "Портфолио систем",
+        "title": "Системное ателье",
+        "description": "Рабочее портфолио корпоративных платформ на WordPress, коммерческих систем, локальных ИИ-продуктов и технических заметок об их создании."
+      }
+    }
+  }
+}

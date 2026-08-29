@@ -1,4 +1,4 @@
-import { siteConfig, type WorkspacePageId } from "@/content/site";
+import { workspacePages, type WorkspacePageId } from "@/content/pages";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -21,13 +21,13 @@ export function WorkspaceTabs({ activeTab, label }: WorkspaceTabsProps) {
       data-workspace-navigation="safari"
       className="safari-tab-strip bg-system-chrome flex min-h-11 gap-1 overflow-x-auto border-t border-black/10 px-2 py-1.5"
     >
-      {siteConfig.workspacePages.map((tab) => {
+      {workspacePages.map((tab) => {
         const isActive = tab.id === activeTab;
 
         return (
           <Link
             key={tab.id}
-            href={tab.href}
+            href={tab.route}
             data-workspace-tab={tab.id}
             aria-current={isActive ? "page" : undefined}
             className={cn(

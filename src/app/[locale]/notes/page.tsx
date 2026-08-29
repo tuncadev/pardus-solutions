@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { SiteShell } from "@/components/layout/site-shell";
+import { getPageDefinition, getPageLocaleContent } from "@/content/pages";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 
@@ -15,16 +15,21 @@ export async function generateMetadata({ params }: NotesPageProps): Promise<Meta
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const t = await getTranslations({ locale, namespace: "WorkspacePages.notes" });
+  const page = getPageDefinition("notes");
+  const metadata = getPageLocaleContent("notes", locale).metadata;
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title: metadata.title,
+    description: metadata.description,
     robots: { index: false, follow: true },
-    alternates: getLocalizedAlternates("/notes", locale),
+    alternates: getLocalizedAlternates(page.route, locale),
   };
 }
 
-export default function NotesPage() {
-  return <SiteShell activeTab="notes" />;
+export default async function NotesPage({ params }: NotesPageProps) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  return <SiteShell activeTab="notes" locale={locale} />;
 }

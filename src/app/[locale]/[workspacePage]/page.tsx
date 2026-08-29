@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { SiteShell } from "@/components/layout/site-shell";
 import {
   additionalWorkspacePageIds,
-  getWorkspacePage,
+  getPageDefinition,
+  getPageLocaleContent,
   isAdditionalWorkspacePageId,
-} from "@/content/site";
+} from "@/content/pages";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 
@@ -26,21 +26,22 @@ export async function generateMetadata({ params }: AdditionalWorkspacePageProps)
   if (!hasLocale(routing.locales, locale)) notFound();
   if (!isAdditionalWorkspacePageId(workspacePage)) notFound();
 
-  const t = await getTranslations({ locale });
-  const page = getWorkspacePage(workspacePage);
+  const page = getPageDefinition(workspacePage);
+  const metadata = getPageLocaleContent(workspacePage, locale).metadata;
 
   return {
-    title: t(`WorkspacePages.${workspacePage}.title`),
-    description: t(`WorkspacePages.${workspacePage}.description`),
+    title: metadata.title,
+    description: metadata.description,
     robots: { index: false, follow: true },
-    alternates: getLocalizedAlternates(page.href, locale),
+    alternates: getLocalizedAlternates(page.route, locale),
   };
 }
 
 export default async function AdditionalWorkspacePage({ params }: AdditionalWorkspacePageProps) {
-  const { workspacePage } = await params;
+  const { locale, workspacePage } = await params;
 
+  if (!hasLocale(routing.locales, locale)) notFound();
   if (!isAdditionalWorkspacePageId(workspacePage)) notFound();
 
-  return <SiteShell activeTab={workspacePage} />;
+  return <SiteShell activeTab={workspacePage} locale={locale} />;
 }
