@@ -1,11 +1,6 @@
 {
   "id": "homepage-hero",
   "data": {
-    "navigation": [
-      { "pageId": "home", "icon": "home" },
-      { "pageId": "work", "icon": "work" },
-      { "pageId": "notes", "icon": "notes" }
-    ],
     "actions": {
       "primary": { "pageId": "work" },
       "secondary": { "pageId": "notes" }

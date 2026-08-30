@@ -176,6 +176,7 @@
   --font-mono: var(--font-ibm-plex-mono);
   --container-shell: 83.75rem;
   --spacing-page-gutter: clamp(1rem, 4vw, 4rem);
+  --spacing-section: 1.875rem;
   --radius-shell: 0.875rem;
   --radius-browser: 1.375rem;
   --radius-finder: 1rem;

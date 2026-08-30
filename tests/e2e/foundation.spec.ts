@@ -43,6 +43,11 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
     "aria-current",
     "page",
   );
+  const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
+  await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
+  await expect(
+    pageMenu.getByRole("link", { name: "home.tsx", includeHidden: true }),
+  ).toHaveAttribute("aria-current", "page");
 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
   await expect(interfaceStyle).toBeVisible();
@@ -59,6 +64,7 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(page.getByRole("navigation", { name: "Language" }).getByRole("link")).toHaveCount(3);
 
   await expect(page.locator("[data-finder-window]")).toHaveCount(2);
+  await expect(page.locator("[data-page-sections]")).toHaveCSS("gap", "30px");
   await expect(page.locator("[data-window-controls]")).toHaveCount(3);
   await expect(
     page.getByRole("heading", { level: 2, name: "Complex systems, made legible." }),
@@ -148,6 +154,22 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await expect(homeTab).toHaveAttribute("aria-current", "page");
 });
 
+test("navigates every page from the desktop Finder sidebar", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en/about");
+
+  const pageMenu = page.getByRole("navigation", { name: "Page menu" });
+  const workLink = pageMenu.getByRole("link", { name: "work.json" });
+
+  await workLink.focus();
+  await expect(workLink).toBeFocused();
+  await workLink.press("Enter");
+  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(
+    page.getByRole("navigation", { name: "Page menu" }).getByRole("link", { name: "work.json" }),
+  ).toHaveAttribute("aria-current", "page");
+});
+
 test("disables carousel movement for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
@@ -175,6 +197,12 @@ test("renders additional workspace pages inside a Finder window", async ({ page 
     await expect(page).toHaveTitle(new RegExp(`${title} · PARRDUS-SOLUTIONS`));
     await expect(page.getByRole("heading", { level: 1, name: title })).toHaveCount(1);
     await expect(page.locator("[data-finder-window]")).toHaveCount(1);
+    const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
+    await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
+    await expect(pageMenu.getByRole("link", { name: tab, includeHidden: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await expect(
       page.getByRole("navigation", { name: "Workspace pages" }).getByRole("link", { name: tab }),
     ).toHaveAttribute("aria-current", "page");

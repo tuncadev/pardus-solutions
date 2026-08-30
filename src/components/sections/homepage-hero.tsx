@@ -1,17 +1,13 @@
+import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
 import { FinderWindow } from "@/components/ui/finder-window";
-import { getHomepageHeroContent } from "@/content/components";
+import { getHomepageHeroContent, getSiteShellContent } from "@/content/components";
 import { getPageDefinition } from "@/content/pages";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 
-const navigationIcons = {
-  home: "⌂",
-  work: "▣",
-  notes: "✎",
-} as const;
-
 export function HomepageHero({ locale }: { locale: AppLocale }) {
   const { content, data } = getHomepageHeroContent(locale);
+  const shellContent = getSiteShellContent(locale);
   const primaryPage = getPageDefinition(data.actions.primary.pageId);
   const secondaryPage = getPageDefinition(data.actions.secondary.pageId);
 
@@ -20,39 +16,11 @@ export function HomepageHero({ locale }: { locale: AppLocale }) {
       <FinderWindow
         title={content.windowTitle}
         sidebar={
-          <nav aria-label={content.windowTitle} className="p-3 font-sans text-xs">
-            <div className="grid gap-1">
-              {data.navigation.map(({ pageId, icon }) => {
-                const page = getPageDefinition(pageId);
-                const isCurrent = pageId === "home";
-
-                return (
-                  <Link
-                    key={pageId}
-                    href={page.route}
-                    aria-current={isCurrent ? "page" : undefined}
-                    className={
-                      isCurrent
-                        ? "bg-surface-raised text-foreground flex min-h-9 items-center gap-2 rounded-lg px-3"
-                        : "text-muted hover:bg-surface-raised focus-visible:outline-focus flex min-h-9 items-center gap-2 rounded-lg px-3 focus-visible:outline-3 focus-visible:outline-offset-1"
-                    }
-                  >
-                    <span className="text-[#6da9d0]" aria-hidden="true">
-                      {navigationIcons[icon]}
-                    </span>
-                    <span translate="no">{page.tabLabel}</span>
-                  </Link>
-                );
-              })}
-            </div>
-            <div className="border-line text-quiet mt-5 grid gap-1 border-t pt-4 font-mono text-[0.625rem] tracking-[0.05em] uppercase">
-              {content.taxonomy.map((label) => (
-                <span key={label} className="px-3">
-                  {label}
-                </span>
-              ))}
-            </div>
-          </nav>
+          <WorkspaceSidebar
+            activePage="home"
+            label={shellContent.pageMenu}
+            details={content.taxonomy}
+          />
         }
         footer={
           <>

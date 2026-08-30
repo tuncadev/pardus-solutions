@@ -17,6 +17,7 @@ type LocalizedDefinition<T> = {
 export type SiteShellContent = {
   skipLink: string;
   workspaceNavigation: string;
+  pageMenu: string;
 };
 
 export type LocaleSwitcherContent = {
@@ -57,7 +58,6 @@ export type HomepageHeroContent = {
 
 type HomepageHeroDefinition = LocalizedDefinition<HomepageHeroContent> & {
   data: {
-    navigation: Array<{ pageId: WorkspacePageId; icon: "home" | "work" | "notes" }>;
     actions: {
       primary: { pageId: WorkspacePageId };
       secondary: { pageId: WorkspacePageId };

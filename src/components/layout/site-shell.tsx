@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SafariBrowserChrome } from "@/components/layout/safari-browser-chrome";
+import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
 import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
 import type { PaletteSwitcherMessages } from "@/components/ui/palette-switcher";
@@ -100,11 +101,17 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
             <div aria-hidden="true" className="brand-watermark pointer-events-none absolute -z-10">
               <span className="brand-watermark-image block size-full" />
             </div>
-            <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 lg:p-8">
+            <div
+              data-page-sections
+              className="gap-section relative z-10 flex min-w-0 flex-1 flex-col p-3 sm:p-6 lg:p-8"
+            >
               {children ?? (
                 <section aria-labelledby={`workspace-${activeTab}-title`}>
                   <FinderWindow
                     title={pageContent.title}
+                    sidebar={
+                      <WorkspaceSidebar activePage={activeTab} label={shellContent.pageMenu} />
+                    }
                     footer={
                       <>
                         <span>{pageContent.kicker}</span>

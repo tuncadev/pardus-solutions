@@ -16,10 +16,10 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <SiteShell activeTab="home" locale={locale}>
-      <div className="w-full">
+      <>
         <HomepageHero locale={locale} />
         <HomepageCaseStudies locale={locale} />
-      </div>
+      </>
     </SiteShell>
   );
 }

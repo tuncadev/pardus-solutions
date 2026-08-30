@@ -1,12 +1,25 @@
 {
   "id": "site-shell",
   "locales": {
-    "en": { "skipLink": "Skip to content", "workspaceNavigation": "Workspace pages" },
-    "uk": { "skipLink": "Перейти до вмісту", "workspaceNavigation": "Сторінки робочого простору" },
-    "tr": { "skipLink": "İçeriğe geç", "workspaceNavigation": "Çalışma alanı sayfaları" },
+    "en": {
+      "skipLink": "Skip to content",
+      "workspaceNavigation": "Workspace pages",
+      "pageMenu": "Page menu"
+    },
+    "uk": {
+      "skipLink": "Перейти до вмісту",
+      "workspaceNavigation": "Сторінки робочого простору",
+      "pageMenu": "Меню сторінок"
+    },
+    "tr": {
+      "skipLink": "İçeriğe geç",
+      "workspaceNavigation": "Çalışma alanı sayfaları",
+      "pageMenu": "Sayfa menüsü"
+    },
     "uk-ru": {
       "skipLink": "Перейти к содержимому",
-      "workspaceNavigation": "Страницы рабочего пространства"
+      "workspaceNavigation": "Страницы рабочего пространства",
+      "pageMenu": "Меню страниц"
     }
   }
 }
