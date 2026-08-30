@@ -66,11 +66,7 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
     "aria-current",
     "page",
   );
-  const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
-  await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
-  await expect(
-    pageMenu.getByRole("link", { name: homeLabel, includeHidden: true }),
-  ).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
   await expect(interfaceStyle).toBeVisible();
@@ -88,9 +84,9 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(page.getByRole("group", { name: "Color theme" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Language" }).getByRole("link")).toHaveCount(3);
 
-  await expect(page.locator("[data-finder-window]")).toHaveCount(2);
+  await expect(page.locator("[data-finder-window]")).toHaveCount(1);
   await expect(page.locator("[data-page-sections]")).toHaveCSS("gap", "30px");
-  await expect(page.locator("[data-window-controls]")).toHaveCount(3);
+  await expect(page.locator("[data-window-controls]")).toHaveCount(2);
   await expect(
     page.getByRole("heading", {
       level: 2,
@@ -108,6 +104,17 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(page.getByText(hero.facts.born.value)).toBeVisible();
   await expect(page.getByText(hero.facts.aiOfChoice.value)).toBeVisible();
   await expect(page.getByText(hero.facts.passion.value)).toBeVisible();
+  const heroStory = page.getByRole("region", { name: hero.story.carouselLabel });
+  await expect(heroStory.getByText(hero.story.slides[0]!)).toBeVisible();
+  await expect(heroStory.getByText("Part 1 / 3")).toBeVisible();
+  await heroStory.getByRole("button", { name: hero.story.continueReading }).click();
+  await expect(heroStory.getByText(hero.story.slides[1]!)).toBeVisible();
+  await expect(heroStory.getByText("Part 2 / 3")).toBeVisible();
+  await heroStory.getByRole("button", { name: hero.story.previous }).click();
+  await expect(heroStory.getByText(hero.story.slides[0]!)).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Selected systems and responsibilities" }),
+  ).toHaveCount(0);
   await expect(page.locator(".brand-watermark")).toHaveCount(1);
   await expect(dock.locator("[data-safari-dock-button]")).toHaveCount(1);
   await expect(dock.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(8);
@@ -126,10 +133,13 @@ test("reveals native system wallpapers when the browser is minimized", async ({ 
   await page.goto("/en");
 
   const desktop = page.locator("[data-system-desktop]");
+  const currentFolder = page.locator('[data-ubuntu-launcher-shortcut="home"]');
   await expect(desktop).toHaveCSS("background-color", "rgb(10, 20, 49)");
   await expect(desktop).toHaveCSS("background-image", /mac-bg\.webp/);
+  await expect(currentFolder).toHaveAttribute("aria-current", "page");
   await page.getByRole("button", { name: "Minimize Safari" }).click();
   await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
+  await expect(currentFolder).not.toHaveAttribute("aria-current");
 
   await page.getByRole("button", { name: "Restore Safari" }).click();
   await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
@@ -137,18 +147,25 @@ test("reveals native system wallpapers when the browser is minimized", async ({ 
   await expect(desktop).toHaveCSS("background-image", /ubuntu-bg\.jpg/);
   await page.getByRole("button", { name: "Minimize Firefox" }).click();
   await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
+  await expect(currentFolder).not.toHaveAttribute("aria-current");
 
-  await page.getByRole("button", { name: "Restore Firefox" }).click();
+  await currentFolder.click();
+  await expect(desktop).toHaveAttribute("data-apple-desktop-state", "open");
+  await expect(currentFolder).toHaveAttribute("aria-current", "page");
   await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
   await expect(desktop).toHaveCSS("background-color", "rgb(6, 16, 36)");
   await expect(desktop).toHaveCSS("background-image", /windows-bg\.jpg/);
   await page.getByRole("button", { name: "Minimize Microsoft Edge" }).click();
   await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
+  await expect(currentFolder).not.toHaveAttribute("aria-current");
+  await currentFolder.click();
+  await expect(desktop).toHaveAttribute("data-apple-desktop-state", "open");
+  await expect(currentFolder).toHaveAttribute("aria-current", "page");
 });
 
 test("shows at most two Selected Work cards on desktop and one on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/en");
+  await page.goto("/en/work");
 
   const index = page.getByRole("region", { name: "Selected systems and responsibilities" });
   const tablist = index.getByRole("tablist", { name: "Project categories" });
@@ -199,15 +216,18 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await page.goto("/en");
   const workspacePages = page.getByRole("navigation", { name: "Workspace pages" });
   const homeTab = workspacePages.getByRole("link", { name: "Who am I?" });
-  const workTab = workspacePages.getByRole("link", { name: "Work" });
+  const workTab = workspacePages.getByRole("link", { name: "Projects" });
   const notesTab = workspacePages.getByRole("link", { name: "Notes" });
 
   await expect(workspacePages.locator('[aria-current="page"]')).toHaveCount(1);
   await workTab.click();
   await expect(page).toHaveURL(/\/en\/work$/);
-  await expect(page).toHaveTitle(/Work · PARRDUS-SOLUTIONS/);
-  await expect(page.getByRole("heading", { level: 1, name: "Work" })).toHaveCount(1);
+  await expect(page).toHaveTitle(/Projects · PARRDUS-SOLUTIONS/);
+  await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toHaveCount(1);
   await expect(page.locator("[data-finder-window]")).toHaveCount(1);
+  await expect(
+    page.getByRole("region", { name: "Selected systems and responsibilities" }),
+  ).toBeVisible();
   await expect(workTab).toHaveAttribute("aria-current", "page");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
@@ -219,14 +239,14 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await expect(homeTab).toHaveAttribute("aria-current", "page");
 });
 
-test("closes workspace tabs and restores them from the hero menu", async ({ page }) => {
+test("closes workspace tabs and restores them from the Apple Dock", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/en");
 
   const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
-  const workTab = workspaceTabs.getByRole("link", { name: "Work" });
+  const workTab = workspaceTabs.getByRole("link", { name: "Projects" });
   const notesTab = workspaceTabs.getByRole("link", { name: "Notes" });
-  const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close Work tab" });
+  const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close Projects tab" });
 
   await closeWorkTab.focus();
   await closeWorkTab.press("Enter");
@@ -234,14 +254,14 @@ test("closes workspace tabs and restores them from the hero menu", async ({ page
   await expect(workTab).toHaveCount(0);
   await expect(notesTab).toBeFocused();
 
-  const workMenuItem = page
-    .getByRole("navigation", { name: "Page menu" })
-    .getByRole("link", { name: "Work" });
-  await workMenuItem.click();
+  await page
+    .getByRole("navigation", { name: "Apple Dock" })
+    .getByRole("link", { name: "Projects" })
+    .click();
 
   await expect(page).toHaveURL(/\/en\/work$/);
   await expect(workspaceTabs.getByRole("link")).toHaveCount(8);
-  await expect(workspaceTabs.getByRole("link", { name: "Work" })).toHaveAttribute(
+  await expect(workspaceTabs.getByRole("link", { name: "Projects" })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -270,10 +290,10 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
   await expect(workspaceTabs.getByRole("link", { name: "Who am I?" })).toHaveCount(1);
 
   await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
-  await workspaceTabs.getByRole("button", { name: "Close Work tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Projects tab" }).click();
   await page.locator('[data-ubuntu-launcher-shortcut="work"]').click();
   await expect(page).toHaveURL(/\/en\/work$/);
-  await expect(workspaceTabs.getByRole("link", { name: "Work" })).toHaveAttribute(
+  await expect(workspaceTabs.getByRole("link", { name: "Projects" })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -288,20 +308,13 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
   );
 });
 
-test("navigates every page from the desktop Finder sidebar", async ({ page }) => {
+test("does not duplicate browser navigation inside section windows", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/en/about");
-
-  const pageMenu = page.getByRole("navigation", { name: "Page menu" });
-  const workLink = pageMenu.getByRole("link", { name: "Work" });
-
-  await workLink.focus();
-  await expect(workLink).toBeFocused();
-  await workLink.press("Enter");
-  await expect(page).toHaveURL(/\/en\/work$/);
-  await expect(
-    page.getByRole("navigation", { name: "Page menu" }).getByRole("link", { name: "Work" }),
-  ).toHaveAttribute("aria-current", "page");
+  for (const route of ["/en", "/en/work", "/en/about"] as const) {
+    await page.goto(route);
+    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
+    await expect(page.locator("[data-finder-window]")).toHaveCount(1);
+  }
 });
 
 test("minimizes Safari into the persistent Apple Dock and restores it by keyboard", async ({
@@ -313,9 +326,11 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   const stage = page.locator("[data-safari-window-stage]");
   const main = page.getByRole("main");
   const dock = page.getByRole("navigation", { name: "Apple Dock" });
+  const homeFolder = dock.getByRole("link", { name: "Who am I?" });
   const minimize = page.getByRole("button", { name: "Minimize Safari" });
 
   await expect(dock).toBeVisible();
+  await expect(homeFolder).toHaveAttribute("aria-current", "page");
   await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
   const stageBounds = await stage.evaluate((item) => item.getBoundingClientRect().toJSON());
   const dockBounds = await dock.evaluate((item) => item.getBoundingClientRect().toJSON());
@@ -343,12 +358,13 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   expect(minimizeEffect.transforms.some((transform) => String(transform).includes("rotate"))).toBe(
     true,
   );
-  const restore = dock.getByRole("button", { name: "Restore Safari" });
-  await expect(restore).toBeFocused();
-  await restore.press("Enter");
+  await expect(dock.getByRole("button", { name: "Restore Safari" })).toBeFocused();
+  await expect(homeFolder).not.toHaveAttribute("aria-current");
+  await homeFolder.click();
 
   await expect(stage).toHaveAttribute("data-safari-window-state", "open");
   await expect(main).toBeFocused();
+  await expect(homeFolder).toHaveAttribute("aria-current", "page");
   await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
 });
 
@@ -387,37 +403,44 @@ test("returns to the exact page top from every system browser launcher", async (
   }
 });
 
-test("stacks minimized Finder sections as independently restorable Dock folders", async ({
-  page,
-}) => {
+test("minimizes each page section as its own restorable Dock folder", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/en");
 
   const dock = page.getByRole("navigation", { name: "Apple Dock" });
   const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
-  const workWindow = page.locator('[data-finder-window-id="homepage-case-studies"]');
+  const homeLauncherFolder = dock.getByRole("link", { name: "Who am I?" });
 
+  await expect(homeLauncherFolder).toHaveAttribute("aria-current", "page");
   await homeWindow.getByRole("button", { name: "Minimize Who am I?" }).focus();
   await page.keyboard.press("Enter");
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
+  await expect(homeLauncherFolder).not.toHaveAttribute("aria-current");
 
-  const homeFolder = dock.getByRole("button", { name: "Restore Who am I? from the Dock" });
-  await expect(homeFolder).toBeFocused();
+  const minimizedHomeFolder = dock.getByRole("button", {
+    name: "Restore Who am I? from the Dock",
+  });
+  await expect(minimizedHomeFolder).toBeFocused();
   await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
+  await expect(minimizedHomeFolder.getByText("Who am I?", { exact: true })).toBeVisible();
 
+  await homeLauncherFolder.click();
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
+  await expect(homeWindow).toBeFocused();
+  await expect(homeLauncherFolder).toHaveAttribute("aria-current", "page");
+  await expect(dock.locator('[data-minimized-finder-count="0"]')).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Workspace pages" })
+    .getByRole("link", { name: "Projects" })
+    .click();
+  const workWindow = page.locator('[data-finder-window-id="homepage-case-studies"]');
+  const projectsLauncherFolder = dock.getByRole("link", { name: "Projects" });
+  await expect(projectsLauncherFolder).toHaveAttribute("aria-current", "page");
   await workWindow.getByRole("button", { name: "Minimize Selected Work" }).click();
   await expect(workWindow).toHaveAttribute("data-finder-window-state", "minimized");
-  await expect(dock.locator('[data-minimized-finder-count="2"]')).toBeVisible();
-  await expect(
-    dock.getByRole("group", { name: "Minimized Finder windows" }).getByRole("button"),
-  ).toHaveCount(2);
-  await expect(homeFolder.getByText("Who am I?", { exact: true })).toBeVisible();
-  await expect(
-    dock
-      .getByRole("button", { name: "Restore Selected Work from the Dock" })
-      .getByText("Selected Work", { exact: true }),
-  ).toBeVisible();
-
+  await expect(projectsLauncherFolder).not.toHaveAttribute("aria-current");
+  await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
   const finderEffect = await workWindow.evaluate((element) => {
     const animation = element
       .getAnimations()
@@ -434,18 +457,15 @@ test("stacks minimized Finder sections as independently restorable Dock folders"
   expect(finderEffect.transforms.some((transform) => String(transform).includes("skew"))).toBe(
     true,
   );
+  const minimizedWorkFolder = dock.getByRole("button", {
+    name: "Restore Selected Work from the Dock",
+  });
+  await expect(minimizedWorkFolder.getByText("Selected Work", { exact: true })).toBeVisible();
 
-  await homeFolder.press("Enter");
-  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
-  await expect(homeWindow).toBeFocused();
-  await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
-  await expect(
-    dock.getByRole("button", { name: "Restore Selected Work from the Dock" }),
-  ).toBeVisible();
-
-  await dock.getByRole("button", { name: "Restore Selected Work from the Dock" }).press("Enter");
+  await projectsLauncherFolder.click();
   await expect(workWindow).toHaveAttribute("data-finder-window-state", "open");
   await expect(workWindow).toBeFocused();
+  await expect(projectsLauncherFolder).toHaveAttribute("aria-current", "page");
   await expect(dock.locator('[data-minimized-finder-count="0"]')).toBeVisible();
   await expect(dock.getByRole("group", { name: "Minimized Finder windows" })).toHaveCount(0);
 });
@@ -492,6 +512,17 @@ test("disables carousel movement for reduced motion", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Workspace pages" })).toBeVisible();
   expect(
     await page
+      .locator("[data-hero-story] button")
+      .last()
+      .evaluate((button) => Number.parseFloat(getComputedStyle(button).transitionDuration)),
+  ).toBeLessThanOrEqual(0.001);
+
+  await page
+    .getByRole("navigation", { name: "Workspace pages" })
+    .getByRole("link", { name: "Projects" })
+    .click();
+  expect(
+    await page
       .locator("[data-case-study-track]")
       .first()
       .evaluate((track) => Number.parseFloat(getComputedStyle(track).transitionDuration)),
@@ -512,12 +543,7 @@ test("renders additional workspace pages inside a Finder window", async ({ page 
     await expect(page).toHaveTitle(new RegExp(`${title} · PARRDUS-SOLUTIONS`));
     await expect(page.getByRole("heading", { level: 1, name: title })).toHaveCount(1);
     await expect(page.locator("[data-finder-window]")).toHaveCount(1);
-    const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
-    await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
-    await expect(pageMenu.getByRole("link", { name: tab, includeHidden: true })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
     await expect(
       page.getByRole("navigation", { name: "Workspace pages" }).getByRole("link", { name: tab }),
     ).toHaveAttribute("aria-current", "page");
@@ -531,7 +557,7 @@ test("switches and persists the selected palette", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-palette", "amber");
   await page
     .getByRole("navigation", { name: "Workspace pages" })
-    .getByRole("link", { name: "Work" })
+    .getByRole("link", { name: "Projects" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-palette", "amber");
   await page.reload();
@@ -760,7 +786,7 @@ test("switches and persists the Ubuntu desktop foundation", async ({ page }) => 
 
   await page
     .getByRole("navigation", { name: "Workspace pages" })
-    .getByRole("link", { name: "Work" })
+    .getByRole("link", { name: "Projects" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
   await page.reload();
@@ -1016,14 +1042,20 @@ test("renders every supported locale in the Apple workspace", async ({ page }) =
     await expect(
       page.getByRole("heading", { level: 2, name: heroHeading(routeLocale) }),
     ).toBeVisible();
+    const story = page.getByRole("region", { name: hero.story.carouselLabel });
+    await expect(story.getByText(hero.story.slides[0]!)).toBeVisible();
+    await expect(story.getByRole("button", { name: hero.story.continueReading })).toBeVisible();
     await expect(
       page.getByRole("region", { name: caseStudyCarouselNames[routeLocale] }),
-    ).toHaveAttribute("data-visible-case-count", "1");
+    ).toHaveCount(0);
     await page
       .getByRole("navigation", { name: workspaceNavigationNames[routeLocale] })
       .getByRole("link", { name: workLabel })
       .click();
     await expect(page).toHaveURL(new RegExp(`/${routeLocale}/work$`));
+    await expect(
+      page.getByRole("region", { name: caseStudyCarouselNames[routeLocale] }),
+    ).toHaveAttribute("data-visible-case-count", "1");
   }
 });
 
@@ -1036,7 +1068,7 @@ test("keeps Safari tabs scrollable on mobile without a hamburger", async ({ page
   await expect(tabs.getByRole("link")).toHaveCount(8);
   await expect(page.locator("[data-mobile-workspace-trigger]")).toHaveCount(0);
   expect(await tabs.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-  await tabs.getByRole("link", { name: "Work" }).click();
+  await tabs.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/\/en\/work$/);
 });
 

@@ -16,7 +16,7 @@
     "en": {
       "labels": {
         "home": "Who am I?",
-        "work": "Work",
+        "work": "Projects",
         "notes": "Notes",
         "about": "About",
         "ideas": "Ideas",
@@ -28,7 +28,7 @@
     "uk": {
       "labels": {
         "home": "Про мене",
-        "work": "Роботи",
+        "work": "Проєкти",
         "notes": "Нотатки",
         "about": "Докладніше",
         "ideas": "Ідеї",
@@ -40,7 +40,7 @@
     "tr": {
       "labels": {
         "home": "Ben Kimim?",
-        "work": "Çalışmalar",
+        "work": "Projeler",
         "notes": "Notlar",
         "about": "Hakkımda",
         "ideas": "Fikirler",
@@ -52,7 +52,7 @@
     "uk-ru": {
       "labels": {
         "home": "Обо мне",
-        "work": "Работы",
+        "work": "Проекты",
         "notes": "Заметки",
         "about": "Подробнее",
         "ideas": "Идеи",

@@ -10,6 +10,10 @@
   --palette-quiet: #929da5;
   --palette-accent: #92c8bf;
   --palette-accent-secondary: #d4a84b;
+  --hero-title-accent: var(--palette-accent);
+  --hero-eyebrow-1: var(--palette-accent);
+  --hero-eyebrow-2: var(--palette-accent);
+  --hero-eyebrow-3: var(--palette-accent);
   --palette-menu-dark: #d4a84b;
   --palette-menu-item: var(--palette-menu-dark);
   --palette-line: #27313c;
@@ -45,6 +49,10 @@
   --palette-quiet: #8c969e;
   --palette-accent: #d8ddd9;
   --palette-accent-secondary: #849fb0;
+  --hero-title-accent: #7dd3fc;
+  --hero-eyebrow-1: #bae6fd;
+  --hero-eyebrow-2: #7dd3fc;
+  --hero-eyebrow-3: #38bdf8;
   --palette-line: #222b34;
   --palette-line-strong: #3a4652;
   --palette-focus: #f0c55c;
@@ -142,6 +150,10 @@
   --palette-quiet: #8d9aa4;
   --palette-accent: #afc0cc;
   --palette-accent-secondary: #84b9c0;
+  --hero-title-accent: #7dd3fc;
+  --hero-eyebrow-1: #bae6fd;
+  --hero-eyebrow-2: #7dd3fc;
+  --hero-eyebrow-3: #38bdf8;
   --palette-line: #2b3742;
   --palette-line-strong: #435260;
   --palette-focus: #d9b75b;

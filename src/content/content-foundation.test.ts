@@ -26,7 +26,7 @@ describe("JSON content foundation", () => {
     expect(getWorkspaceNavigationPageIds()).toEqual(workspacePageIds);
     expect(getWorkspaceNavigationContent("en").map(({ label }) => label)).toEqual([
       "Who am I?",
-      "Work",
+      "Projects",
       "Notes",
       "About",
       "Ideas",
@@ -58,6 +58,14 @@ describe("JSON content foundation", () => {
     const caseStudies = getHomepageCaseStudiesContent("tr");
 
     expect(hero.content.titleAccent).toBe("системний мислитель.");
+    expect(hero.content.story.slides).toHaveLength(3);
+    expect(
+      routing.locales.every(
+        (locale) => getHomepageHeroContent(locale).content.story.slides.length === 3,
+      ),
+    ).toBe(true);
+    expect(hero.data.factOrder).toContain("overallExperience");
+    expect(hero.content.facts.overallExperience.value).toBe("20+ років");
     expect(hero.data.actions.primary.pageId).toBe("work");
     expect(caseStudies.content.categories.commerce).toBe("E-ticaret");
     expect(caseStudies.data.categories[0]?.caseIds).toHaveLength(3);

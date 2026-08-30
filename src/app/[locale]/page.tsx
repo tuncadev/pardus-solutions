@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { SiteShell } from "@/components/layout/site-shell";
-import { HomepageCaseStudies } from "@/components/sections/homepage-case-studies";
 import { HomepageHero } from "@/components/sections/homepage-hero";
 import { routing } from "@/i18n/routing";
 
@@ -16,10 +15,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <SiteShell activeTab="home" locale={locale}>
-      <>
-        <HomepageHero locale={locale} />
-        <HomepageCaseStudies locale={locale} />
-      </>
+      <HomepageHero locale={locale} />
     </SiteShell>
   );
 }

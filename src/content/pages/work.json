@@ -4,45 +4,45 @@
   "locales": {
     "en": {
       "metadata": {
-        "title": "Work",
+        "title": "Projects",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
       },
       "content": {
         "kicker": "Selected work",
-        "title": "Work",
+        "title": "Projects",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
       }
     },
     "uk": {
       "metadata": {
-        "title": "Роботи",
+        "title": "Проєкти",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
       },
       "content": {
         "kicker": "Вибрані роботи",
-        "title": "Роботи",
+        "title": "Проєкти",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
       }
     },
     "tr": {
       "metadata": {
-        "title": "Çalışmalar",
+        "title": "Projeler",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
       },
       "content": {
         "kicker": "Seçilmiş çalışmalar",
-        "title": "Çalışmalar",
+        "title": "Projeler",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
       }
     },
     "uk-ru": {
       "metadata": {
-        "title": "Работы",
+        "title": "Проекты",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
       },
       "content": {
         "kicker": "Избранные работы",
-        "title": "Работы",
+        "title": "Проекты",
         "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
       }
     }

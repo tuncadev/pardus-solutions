@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { SiteShell } from "@/components/layout/site-shell";
+import { HomepageCaseStudies } from "@/components/sections/homepage-case-studies";
 import { getPageDefinition, getPageLocaleContent } from "@/content/pages";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
@@ -31,5 +32,9 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  return <SiteShell activeTab="work" locale={locale} />;
+  return (
+    <SiteShell activeTab="work" locale={locale}>
+      <HomepageCaseStudies locale={locale} />
+    </SiteShell>
+  );
 }

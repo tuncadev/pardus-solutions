@@ -3,11 +3,12 @@
 ## JSON ownership
 
 - Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID and locale-neutral route, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
-- `src/content/components/workspace-navigation.json` is the single menu registry. Its locale-neutral `data.items` array controls navigation order, visibility, and icons; its four locale records own every item label. Tabs, hero sidebars, launchers, and initial open-tab state all consume this registry, so adding or removing an item updates every surface together.
+- `src/content/components/workspace-navigation.json` is the single navigation registry. Its locale-neutral `data.items` array controls navigation order, visibility, and icons; its four locale records own every item label. Browser tabs, system launchers, and initial open-tab state all consume this registry, so adding or removing an item updates every active navigation surface together.
 - Every text-bearing component has one file at `src/content/components/<component-id>.json`. Its `locales` object owns all user-facing text; an optional `data` object owns editable locale-neutral structures such as links, ordering, category membership, media paths, and dimensions.
 - Pure presentation primitives that receive content through props or own only decorative marks do not receive empty JSON files. Examples include `FinderWindow` and `WindowControls`.
 - `src/content/pages/index.ts` and `src/content/components/index.ts` are the typed read boundary. React and route files consume those loaders instead of importing raw JSON or embedding reusable copy.
 - Interpolated strings use named `{variable}` placeholders. `interpolateContent()` resolves them at the component boundary.
+- `homepage-hero.json` owns the personal narrative as three ordered `story.slides` in every locale. Each slide preserves several related paragraphs with line breaks; localized story controls and `{current}`/`{total}` position patterns live beside them so Studio can edit the complete experience without JSX copy.
 
 `npm run i18n:validate` validates all page and component JSON files together. It requires the four locales, matching localized structure and placeholders, non-empty strings, filename/ID alignment, unique page routes, valid internal references, and existing local case-study media.
 
@@ -29,7 +30,7 @@ Run `npm run i18n:validate` immediately after content edits and `npm run quality
 
 Project records live in `src/content/projects/projects.json` and conform to `ProjectRecord` in `src/content/projects/project.ts`.
 
-The homepage case-study index is a concise navigation teaser rather than the full case-study record. `src/content/components/homepage-case-studies.json` owns its stable teaser IDs, category membership, local media references, localized labels, summaries, alt text, and compact evidence fields. Full case-study routes and long-form narratives must still use the canonical project-record model instead of expanding this teaser record.
+The Projects page Selected Work index is a concise navigation surface rather than the full case-study record. `src/content/components/homepage-case-studies.json` owns its stable teaser IDs, category membership, local media references, localized labels, summaries, alt text, and compact evidence fields. Full case-study routes and long-form narratives must still use the canonical project-record model instead of expanding this teaser record.
 
 ## Required project fields
 

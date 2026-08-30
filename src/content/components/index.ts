@@ -106,6 +106,7 @@ export type HomepageHeroFactId =
   | "born"
   | "locatedAt"
   | "latestPositions"
+  | "overallExperience"
   | "favoriteStack"
   | "coreStack"
   | "aiOfChoice"
@@ -133,7 +134,15 @@ export type HomepageHeroContent = {
   eyebrow: string;
   titleLead: string;
   titleAccent: string;
-  description: string;
+  story: {
+    carouselLabel: string;
+    continueReading: string;
+    restart: string;
+    previous: string;
+    position: string;
+    slideLabel: string;
+    slides: string[];
+  };
   primaryAction: string;
   secondaryAction: string;
   taxonomy: string[];

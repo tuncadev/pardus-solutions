@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from "react";
+import {
+  createContext,
+  type MouseEvent,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+} from "react";
 import { FirefoxMark } from "@/components/ui/firefox-mark";
 import { EdgeMark } from "@/components/ui/edge-mark";
 import { SystemClock } from "@/components/ui/system-clock";
@@ -440,6 +448,27 @@ export function AppleDesktop({
     },
     [activePage, openTab, restoreFinder, restoreSafari],
   );
+  const activeFinderWindow = finderWindows[0];
+  const activateLauncherItem = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, item: SystemLauncherItem) => {
+      openTab(item.id);
+
+      if (!item.active || !activeFinderWindow) {
+        if (item.active && isSafariMinimized) {
+          event.preventDefault();
+          void restoreSafari().finally(focusSafari);
+        }
+
+        return;
+      }
+
+      event.preventDefault();
+      activateFinder(activeFinderWindow);
+    },
+    [activateFinder, activeFinderWindow, focusSafari, isSafariMinimized, openTab, restoreSafari],
+  );
+  const isLauncherItemActive = (item: SystemLauncherItem) =>
+    item.active && !activeFinderWindow && !isSafariMinimized;
 
   return (
     <AppleDesktopContext.Provider
@@ -491,7 +520,8 @@ export function AppleDesktop({
           <div
             data-minimized-finder-count={finderWindows.length}
             data-system-launcher-tray
-            className="border-line-strong pointer-events-auto flex min-h-18 max-w-[calc(100vw-2rem)] items-center overflow-x-auto rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl"
+            tabIndex={0}
+            className="border-line-strong focus-visible:outline-focus pointer-events-auto flex min-h-18 max-w-[calc(100vw-2rem)] items-center overflow-x-auto rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl focus-visible:outline-3 focus-visible:outline-offset-3"
           >
             <div data-system-launcher-center className="contents">
               <div data-windows-start className="relative shrink-0">
@@ -519,8 +549,8 @@ export function AppleDesktop({
                       <Link
                         key={item.id}
                         href={item.href}
-                        onClick={() => openTab(item.id)}
-                        aria-current={item.active ? "page" : undefined}
+                        onClick={(event) => activateLauncherItem(event, item)}
+                        aria-current={isLauncherItemActive(item) ? "page" : undefined}
                         className="focus-visible:outline-focus flex min-h-11 items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-[var(--windows-taskbar-hover)] focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none"
                       >
                         <WindowsFolderIcon className="h-5 w-6 shrink-0" />
@@ -586,8 +616,8 @@ export function AppleDesktop({
                   <Link
                     key={item.id}
                     href={item.href}
-                    onClick={() => openTab(item.id)}
-                    aria-current={item.active ? "page" : undefined}
+                    onClick={(event) => activateLauncherItem(event, item)}
+                    aria-current={isLauncherItemActive(item) ? "page" : undefined}
                     title={item.label}
                     data-ubuntu-launcher-shortcut={item.id}
                     className="focus-visible:outline-focus relative flex h-16 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-white transition-colors duration-150 hover:bg-white/12 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"

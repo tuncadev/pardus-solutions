@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { SafariBrowserChrome } from "@/components/layout/safari-browser-chrome";
-import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
 import { AppleDesktop } from "@/components/ui/apple-desktop";
 import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
@@ -139,13 +138,6 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
                   <FinderWindow
                     windowId={`workspace-${activeTab}`}
                     title={pageContent.title}
-                    sidebar={
-                      <WorkspaceSidebar
-                        activePage={activeTab}
-                        label={shellContent.pageMenu}
-                        items={workspaceNavigation}
-                      />
-                    }
                     footer={
                       <>
                         <span>{pageContent.kicker}</span>
