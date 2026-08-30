@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SafariBrowserChrome } from "@/components/layout/safari-browser-chrome";
 import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
+import { AppleDesktop } from "@/components/ui/apple-desktop";
 import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
 import type { PaletteSwitcherMessages } from "@/components/ui/palette-switcher";
@@ -75,11 +76,11 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
         {shellContent.skipLink}
       </a>
 
-      <div className="page-shell bg-canvas px-page-gutter text-foreground min-h-dvh py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6">
+      <AppleDesktop messages={shellContent.appleDesktop}>
         <main
           id="page-content"
           tabIndex={-1}
-          className="workspace-shell max-w-shell rounded-browser shadow-browser mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden border border-white/20 bg-[var(--system-chrome)] transition-colors duration-150 motion-reduce:transition-none sm:min-h-[calc(100dvh-3rem)]"
+          className="workspace-shell rounded-browser shadow-browser flex min-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden border border-white/20 bg-[var(--system-chrome)] transition-colors duration-150 motion-reduce:transition-none sm:min-h-[calc(100dvh-3rem)]"
         >
           <h1 className="sr-only">{pageContent.title}</h1>
           <p className="sr-only">{pageContent.description}</p>
@@ -141,7 +142,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
             </div>
           </div>
         </main>
-      </div>
+      </AppleDesktop>
     </>
   );
 }

@@ -177,6 +177,8 @@
   --container-shell: 83.75rem;
   --spacing-page-gutter: clamp(1rem, 4vw, 4rem);
   --spacing-section: 1.875rem;
+  --spacing-apple-dock-bottom: max(1rem, env(safe-area-inset-bottom));
+  --motion-window-minimize: 253.333ms;
   --radius-shell: 0.875rem;
   --radius-browser: 1.375rem;
   --radius-finder: 1rem;
@@ -211,6 +213,18 @@
   background-repeat: no-repeat;
   filter: var(--brand-logo-filter);
   mix-blend-mode: var(--brand-logo-blend);
+}
+
+.apple-dock {
+  bottom: var(--spacing-apple-dock-bottom);
+}
+
+.apple-safari-window-stage {
+  transform-origin: center;
+}
+
+.apple-safari-window-stage[data-safari-window-state="minimized"] {
+  pointer-events: none;
 }
 
 .brand-header-mark {

@@ -5,6 +5,7 @@ import type { PaletteSwitcherMessages } from "@/components/ui/palette-switcher";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
 import { SystemThemeSwitcher } from "@/components/ui/system-theme-switcher";
+import { SafariMinimizeButton } from "@/components/ui/safari-minimize-button";
 import { WindowControls } from "@/components/ui/window-controls";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import { siteConfig } from "@/content/site";
@@ -34,8 +35,8 @@ export function SafariBrowserChrome({
   return (
     <div className="workspace-header text-[var(--system-chrome-text)]">
       <div className="bg-system-chrome grid min-h-14 grid-cols-[5.25rem_minmax(0,1fr)_3rem] items-center gap-2 px-3 sm:grid-cols-[9rem_minmax(18rem,34rem)_9rem] sm:gap-4 sm:px-4">
-        <div className="flex items-center gap-5">
-          <WindowControls />
+        <div className="flex items-center gap-3">
+          <WindowControls minimizeControl={<SafariMinimizeButton />} />
           <span className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             <span className="bg-system-chrome-raised grid size-8 place-items-center rounded-lg border border-black/10 text-lg">
               ‹

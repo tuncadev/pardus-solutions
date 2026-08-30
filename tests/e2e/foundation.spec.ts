@@ -170,6 +170,74 @@ test("navigates every page from the desktop Finder sidebar", async ({ page }) =>
   ).toHaveAttribute("aria-current", "page");
 });
 
+test("minimizes Safari into the persistent Apple Dock and restores it by keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en");
+
+  const stage = page.locator("[data-safari-window-stage]");
+  const main = page.getByRole("main");
+  const dock = page.getByRole("navigation", { name: "Apple Dock" });
+  const minimize = page.getByRole("button", { name: "Minimize Safari" });
+
+  await expect(dock).toBeVisible();
+  await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
+  const stageBounds = await stage.evaluate((item) => item.getBoundingClientRect().toJSON());
+  const dockBounds = await dock.evaluate((item) => item.getBoundingClientRect().toJSON());
+  expect(stageBounds.bottom).toBeGreaterThan(dockBounds.top);
+  await expect(dock).toHaveCSS("position", "fixed");
+  await minimize.focus();
+  await expect(minimize).toBeFocused();
+  await minimize.press("Enter");
+
+  await expect(stage).toHaveAttribute("data-safari-window-state", "minimized");
+  const minimizeEffect = await stage.evaluate((element) => {
+    const animation = element.getAnimations().find(({ id }) => id === "safari-genie-minimize");
+    const keyframes =
+      animation?.effect instanceof KeyframeEffect ? animation.effect.getKeyframes() : [];
+
+    return {
+      duration: animation?.effect?.getTiming().duration,
+      transforms: keyframes.map(({ transform }) => transform),
+    };
+  });
+  expect(minimizeEffect.duration).toBeCloseTo(760 / 3, 2);
+  expect(minimizeEffect.transforms.some((transform) => String(transform).includes("skew"))).toBe(
+    true,
+  );
+  expect(minimizeEffect.transforms.some((transform) => String(transform).includes("rotate"))).toBe(
+    true,
+  );
+  const restore = dock.getByRole("button", { name: "Restore Safari" });
+  await expect(restore).toBeFocused();
+  await restore.press("Enter");
+
+  await expect(stage).toHaveAttribute("data-safari-window-state", "open");
+  await expect(main).toBeFocused();
+  await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
+});
+
+test("removes the Safari minimize transition when reduced motion is requested", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+
+  const stage = page.locator("[data-safari-window-stage]");
+  await page.getByRole("button", { name: "Minimize Safari" }).click();
+  await expect(stage).toHaveAttribute("data-safari-window-state", "minimized");
+  const animationDuration = await stage.evaluate(
+    (element) =>
+      element
+        .getAnimations()
+        .find(({ id }) => id === "safari-genie-minimize")
+        ?.effect?.getTiming().duration,
+  );
+  expect(animationDuration).toBe(1);
+  await expect(stage).toHaveCSS("opacity", "0");
+});
+
 test("disables carousel movement for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
@@ -254,10 +322,15 @@ test("keeps controls usable and the document contained at narrow widths", async 
         .getByRole("group", { name: "Interface style" })
         .getByRole("img")
         .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
+      const dockButton = page.getByRole("navigation", { name: "Apple Dock" }).getByRole("button");
+      const dockBounds = await dockButton.evaluate((item) => item.getBoundingClientRect().toJSON());
 
       expect(paletteSizes.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
       expect(localeSizes.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
       expect(systemSizes.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
+      expect(dockBounds.width).toBeGreaterThanOrEqual(44);
+      expect(dockBounds.height).toBeGreaterThanOrEqual(44);
+      expect(720 - dockBounds.bottom).toBeGreaterThanOrEqual(16);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

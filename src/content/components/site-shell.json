@@ -4,22 +4,58 @@
     "en": {
       "skipLink": "Skip to content",
       "workspaceNavigation": "Workspace pages",
-      "pageMenu": "Page menu"
+      "pageMenu": "Page menu",
+      "appleDesktop": {
+        "dockLabel": "Apple Dock",
+        "safariApp": "Safari",
+        "minimizeSafari": "Minimize Safari",
+        "restoreSafari": "Restore Safari",
+        "focusSafari": "Focus Safari",
+        "safariMinimized": "Safari minimized to the Dock",
+        "safariRestored": "Safari restored from the Dock"
+      }
     },
     "uk": {
       "skipLink": "Перейти до вмісту",
       "workspaceNavigation": "Сторінки робочого простору",
-      "pageMenu": "Меню сторінок"
+      "pageMenu": "Меню сторінок",
+      "appleDesktop": {
+        "dockLabel": "Док Apple",
+        "safariApp": "Safari",
+        "minimizeSafari": "Згорнути Safari",
+        "restoreSafari": "Відновити Safari",
+        "focusSafari": "Перейти до Safari",
+        "safariMinimized": "Safari згорнуто в Док",
+        "safariRestored": "Safari відновлено з Дока"
+      }
     },
     "tr": {
       "skipLink": "İçeriğe geç",
       "workspaceNavigation": "Çalışma alanı sayfaları",
-      "pageMenu": "Sayfa menüsü"
+      "pageMenu": "Sayfa menüsü",
+      "appleDesktop": {
+        "dockLabel": "Apple Dock",
+        "safariApp": "Safari",
+        "minimizeSafari": "Safari'yi simge durumuna küçült",
+        "restoreSafari": "Safari'yi geri yükle",
+        "focusSafari": "Safari'ye odaklan",
+        "safariMinimized": "Safari Dock'a küçültüldü",
+        "safariRestored": "Safari Dock'tan geri yüklendi"
+      }
     },
     "uk-ru": {
       "skipLink": "Перейти к содержимому",
       "workspaceNavigation": "Страницы рабочего пространства",
-      "pageMenu": "Меню страниц"
+      "pageMenu": "Меню страниц",
+      "appleDesktop": {
+        "dockLabel": "Док Apple",
+        "safariApp": "Safari",
+        "minimizeSafari": "Свернуть Safari",
+        "restoreSafari": "Восстановить Safari",
+        "focusSafari": "Перейти к Safari",
+        "safariMinimized": "Safari свернут в Док",
+        "safariRestored": "Safari восстановлен из Дока"
+      }
     }
   }
 }

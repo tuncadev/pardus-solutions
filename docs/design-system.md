@@ -12,6 +12,7 @@ The approved foundation is P-001 Concept 07 — System Atelier, extended by appr
 - Navigation: all eight workspace routes remain visible as horizontally scrollable Safari tabs at every width. The Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches; Apple is active while the other two are visibly unavailable.
 - Selected Work: project files appear in a navigable carousel with no more than two cards visible on desktop and one on smaller screens. The visible range and previous/next controls remain exposed without autoplay.
 - Section rhythm: independent Finder sections use a fixed 30px gap. Every page hero includes the shared desktop Finder sidebar menu; the Safari tabs remain the all-viewport navigation.
+- Apple Dock: while Apple is the active interface style, a compact translucent Dock floats over the full-page Safari window with safe-area-aware bottom spacing. The Safari icon indicates the running window, restores it after minimization, and focuses it when already open; the yellow Safari control uses a reversible genie-style squeeze, skew, and slight turn toward that icon. Reduced motion makes the state change effectively immediate without changing focus behavior.
 
 ## Functional palettes
 

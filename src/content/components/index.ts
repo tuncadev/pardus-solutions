@@ -18,6 +18,15 @@ export type SiteShellContent = {
   skipLink: string;
   workspaceNavigation: string;
   pageMenu: string;
+  appleDesktop: {
+    dockLabel: string;
+    safariApp: string;
+    minimizeSafari: string;
+    restoreSafari: string;
+    focusSafari: string;
+    safariMinimized: string;
+    safariRestored: string;
+  };
 };
 
 export type LocaleSwitcherContent = {
