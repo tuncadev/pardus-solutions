@@ -6,6 +6,8 @@ import { UbuntuFilesControls } from "@/components/ui/ubuntu-files-controls";
 import { UbuntuFolderIcon } from "@/components/ui/ubuntu-folder-icon";
 import { WindowMinimizeButton } from "@/components/ui/window-minimize-button";
 import { WindowControls } from "@/components/ui/window-controls";
+import { WindowsExplorerControls } from "@/components/ui/windows-explorer-controls";
+import { WindowsFolderIcon } from "@/components/ui/windows-folder-icon";
 import { cn } from "@/lib/cn";
 
 type FinderWindowProps = {
@@ -18,7 +20,7 @@ type FinderWindowProps = {
   className?: string;
 };
 
-function getUbuntuPath(windowId: string) {
+function getWorkspacePath(windowId: string) {
   const path = windowId
     .replace(/^homepage-/, "")
     .replace(/^workspace-/, "")
@@ -92,7 +94,21 @@ export function FinderWindow({
             translate="no"
             className="truncate font-mono text-[0.6875rem] font-medium text-[#c2410c]"
           >
-            {getUbuntuPath(windowId)}
+            {getWorkspacePath(windowId)}
+          </span>
+        </div>
+
+        <div data-windows-explorer-title className="min-w-0 items-center gap-2">
+          <WindowsFolderIcon className="h-5 w-6 shrink-0" />
+          <span className="shrink-0 font-sans text-xs font-semibold">{title}</span>
+          <span aria-hidden="true" className="text-[var(--system-chrome-muted)]">
+            ›
+          </span>
+          <span
+            translate="no"
+            className="truncate font-mono text-[0.6875rem] font-medium text-[var(--windows-path)]"
+          >
+            {getWorkspacePath(windowId).replace("~/", "This PC/")}
           </span>
         </div>
 
@@ -129,6 +145,11 @@ export function FinderWindow({
             )}
           </span>
           <UbuntuFilesControls
+            label={minimizeLabel}
+            onMinimize={handleMinimize}
+            target={windowId}
+          />
+          <WindowsExplorerControls
             label={minimizeLabel}
             onMinimize={handleMinimize}
             target={windowId}

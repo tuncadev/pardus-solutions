@@ -1,5 +1,5 @@
 import { FirefoxMark } from "@/components/ui/firefox-mark";
-import { UbuntuSystemClock } from "@/components/ui/ubuntu-system-clock";
+import { SystemClock } from "@/components/ui/system-clock";
 
 export type UbuntuTopPanelMessages = {
   activities: string;
@@ -22,7 +22,7 @@ export function UbuntuTopPanel({ messages }: { messages: UbuntuTopPanelMessages 
           <span className="text-[0.55rem]">▾</span>
         </span>
       </div>
-      <UbuntuSystemClock />
+      <SystemClock mode="ubuntu" />
       <div className="flex items-center gap-2.5 text-white/90">
         <svg viewBox="0 0 20 20" className="size-3.5 fill-none stroke-current">
           <path

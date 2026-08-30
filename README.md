@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [https://pardus.comp](https://pardus.comp). The local nginx route proxies to the dedicated `pardus-portfolio.service` backend on `127.0.0.1:3017`.
 
 ## Project structure
 

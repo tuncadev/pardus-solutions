@@ -13,6 +13,27 @@ const workspaceRoutes = [
   "/en/playground",
 ] as const;
 
+test.beforeEach(async ({ page }, testInfo) => {
+  if (!testInfo.title.toLowerCase().includes("welcome")) {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("pardus.system-welcome-v1", "complete");
+    });
+  }
+});
+
+test("has no automatically detectable first-visit welcome violations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+
+  expect(results.violations).toEqual([]);
+});
+
 test("has no automatically detectable accessibility violations in any palette", async ({
   page,
 }) => {
@@ -55,6 +76,19 @@ test("has no automatically detectable mobile Ubuntu-workspace violations", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+
+  expect(results.violations).toEqual([]);
+});
+
+test("has no automatically detectable mobile Windows-workspace violations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

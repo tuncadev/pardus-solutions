@@ -2,7 +2,13 @@
 
 import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from "react";
 import { FirefoxMark } from "@/components/ui/firefox-mark";
+import { EdgeMark } from "@/components/ui/edge-mark";
+import { SystemClock } from "@/components/ui/system-clock";
 import { UbuntuFolderIcon } from "@/components/ui/ubuntu-folder-icon";
+import { WindowsFolderIcon } from "@/components/ui/windows-folder-icon";
+import { WindowsStartIcon } from "@/components/ui/windows-start-icon";
+import { useWorkspaceTabs } from "@/components/ui/workspace-tabs-provider";
+import type { WorkspacePageId } from "@/content/pages";
 import { cn } from "@/lib/cn";
 import { createWindowMinimizeAnimation } from "@/lib/window-minimize-animation";
 import { UbuntuTopPanel, type UbuntuTopPanelMessages } from "@/components/ui/ubuntu-top-panel";
@@ -13,32 +19,44 @@ import type { AppPathname } from "@/i18n/metadata";
 export type AppleDesktopMessages = {
   dockLabel: string;
   ubuntuLauncherLabel: string;
+  windowsTaskbarLabel: string;
   launcherShortcuts: string;
+  windowsStart: string;
   safariApp: string;
   firefoxApp: string;
+  edgeApp: string;
   minimizeSafari: string;
   minimizeFirefox: string;
+  minimizeEdge: string;
   restoreSafari: string;
   restoreFirefox: string;
+  restoreEdge: string;
   focusSafari: string;
   focusFirefox: string;
+  focusEdge: string;
   safariMinimized: string;
   firefoxMinimized: string;
+  edgeMinimized: string;
   safariRestored: string;
   firefoxRestored: string;
+  edgeRestored: string;
   minimizeFinder: string;
   restoreFinder: string;
   restoreFiles: string;
+  restoreExplorer: string;
   finderMinimized: string;
   filesMinimized: string;
+  explorerMinimized: string;
   finderRestored: string;
   filesRestored: string;
+  explorerRestored: string;
   minimizedFinderWindows: string;
   minimizedFilesWindows: string;
+  minimizedExplorerWindows: string;
 };
 
 export type UbuntuLauncherItem = {
-  id: string;
+  id: WorkspacePageId;
   label: string;
   href: AppPathname;
   active: boolean;
@@ -155,6 +173,7 @@ function FinderFolderIcon() {
 }
 
 type AppleDesktopProps = {
+  activePage: WorkspacePageId;
   children: ReactNode;
   messages: AppleDesktopMessages;
   ubuntuTopPanelMessages: UbuntuTopPanelMessages;
@@ -162,14 +181,20 @@ type AppleDesktopProps = {
 };
 
 export function AppleDesktop({
+  activePage,
   children,
   messages,
   ubuntuTopPanelMessages,
   ubuntuLauncherItems,
 }: AppleDesktopProps) {
+  const {
+    actions: { openTab },
+  } = useWorkspaceTabs();
   const systemTheme = useSystemTheme();
   const isUbuntu = systemTheme === "ubuntu";
+  const isWindows = systemTheme === "windows";
   const [isSafariMinimized, setIsSafariMinimized] = useState(false);
+  const [isWindowsStartOpen, setIsWindowsStartOpen] = useState(false);
   const [finderWindows, setFinderWindows] = useState<FinderWindowRecord[]>([]);
   const [announcement, setAnnouncement] = useState("");
   const stageRef = useRef<HTMLDivElement>(null);
@@ -214,7 +239,14 @@ export function AppleDesktop({
         return [...current, { windowId, title, phase: "minimizing" }];
       });
       setAnnouncement(
-        formatFinderMessage(isUbuntu ? messages.filesMinimized : messages.finderMinimized, title),
+        formatFinderMessage(
+          isUbuntu
+            ? messages.filesMinimized
+            : isWindows
+              ? messages.explorerMinimized
+              : messages.finderMinimized,
+          title,
+        ),
       );
 
       afterNextPaint(() => {
@@ -242,7 +274,14 @@ export function AppleDesktop({
         target.focus();
       });
     },
-    [isUbuntu, messages.filesMinimized, messages.finderMinimized, watchFinderMinimize],
+    [
+      isUbuntu,
+      isWindows,
+      messages.explorerMinimized,
+      messages.filesMinimized,
+      messages.finderMinimized,
+      watchFinderMinimize,
+    ],
   );
 
   const minimizeSafari = useCallback(() => {
@@ -268,9 +307,21 @@ export function AppleDesktop({
     }
 
     setIsSafariMinimized(true);
-    setAnnouncement(isUbuntu ? messages.firefoxMinimized : messages.safariMinimized);
+    setAnnouncement(
+      isUbuntu
+        ? messages.firefoxMinimized
+        : isWindows
+          ? messages.edgeMinimized
+          : messages.safariMinimized,
+    );
     requestAnimationFrame(() => dockButton.focus());
-  }, [isUbuntu, messages.firefoxMinimized, messages.safariMinimized]);
+  }, [
+    isUbuntu,
+    isWindows,
+    messages.edgeMinimized,
+    messages.firefoxMinimized,
+    messages.safariMinimized,
+  ]);
 
   const restoreSafari = useCallback(async () => {
     if (!isSafariMinimized) {
@@ -278,7 +329,13 @@ export function AppleDesktop({
     }
 
     setIsSafariMinimized(false);
-    setAnnouncement(isUbuntu ? messages.firefoxRestored : messages.safariRestored);
+    setAnnouncement(
+      isUbuntu
+        ? messages.firefoxRestored
+        : isWindows
+          ? messages.edgeRestored
+          : messages.safariRestored,
+    );
 
     const animation = safariAnimationRef.current;
 
@@ -299,7 +356,14 @@ export function AppleDesktop({
       animation.cancel();
       safariAnimationRef.current = null;
     }
-  }, [isSafariMinimized, isUbuntu, messages.firefoxRestored, messages.safariRestored]);
+  }, [
+    isSafariMinimized,
+    isUbuntu,
+    isWindows,
+    messages.edgeRestored,
+    messages.firefoxRestored,
+    messages.safariRestored,
+  ]);
 
   const restoreFinder = useCallback(
     (finderWindow: FinderWindowRecord) => {
@@ -321,7 +385,14 @@ export function AppleDesktop({
           finderElementsRef.current.delete(windowId);
           setFinderWindows((current) => current.filter((item) => item.windowId !== windowId));
           setAnnouncement(
-            formatFinderMessage(isUbuntu ? messages.filesRestored : messages.finderRestored, title),
+            formatFinderMessage(
+              isUbuntu
+                ? messages.filesRestored
+                : isWindows
+                  ? messages.explorerRestored
+                  : messages.finderRestored,
+              title,
+            ),
           );
           afterNextPaint(() => element?.focus());
         };
@@ -345,25 +416,37 @@ export function AppleDesktop({
           .catch(() => undefined);
       });
     },
-    [isUbuntu, messages.filesRestored, messages.finderRestored],
+    [
+      isUbuntu,
+      isWindows,
+      messages.explorerRestored,
+      messages.filesRestored,
+      messages.finderRestored,
+    ],
   );
 
   const activateSafari = useCallback(() => {
+    openTab(activePage);
     void restoreSafari().finally(focusSafari);
-  }, [focusSafari, restoreSafari]);
+  }, [activePage, focusSafari, openTab, restoreSafari]);
 
   const activateFinder = useCallback(
     (finderWindow: FinderWindowRecord) => {
+      openTab(activePage);
       void restoreSafari().then(() => restoreFinder(finderWindow));
     },
-    [restoreFinder, restoreSafari],
+    [activePage, openTab, restoreFinder, restoreSafari],
   );
 
   return (
     <AppleDesktopContext.Provider
       value={{
         minimizeSafari,
-        minimizeSafariLabel: isUbuntu ? messages.minimizeFirefox : messages.minimizeSafari,
+        minimizeSafariLabel: isUbuntu
+          ? messages.minimizeFirefox
+          : isWindows
+            ? messages.minimizeEdge
+            : messages.minimizeSafari,
         finderWindows,
         minimizeFinder,
         minimizeFinderLabel: messages.minimizeFinder,
@@ -374,7 +457,7 @@ export function AppleDesktop({
         data-system-desktop
         data-apple-desktop-state={isSafariMinimized ? "minimized" : "open"}
         className={cn(
-          "system-desktop page-shell px-page-gutter text-foreground relative min-h-dvh overflow-x-hidden py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6",
+          "system-desktop page-shell text-foreground relative min-h-dvh overflow-x-hidden p-2 transition-colors duration-150 motion-reduce:transition-none",
           isSafariMinimized && "h-dvh overflow-hidden select-none",
         )}
       >
@@ -386,13 +469,19 @@ export function AppleDesktop({
           data-safari-window-state={isSafariMinimized ? "minimized" : "open"}
           aria-hidden={isSafariMinimized ? true : undefined}
           inert={isSafariMinimized}
-          className="apple-safari-window-stage max-w-shell mx-auto"
+          className="apple-safari-window-stage"
         >
           {children}
         </div>
 
         <nav
-          aria-label={isUbuntu ? messages.ubuntuLauncherLabel : messages.dockLabel}
+          aria-label={
+            isUbuntu
+              ? messages.ubuntuLauncherLabel
+              : isWindows
+                ? messages.windowsTaskbarLabel
+                : messages.dockLabel
+          }
           data-system-launcher
           className="apple-dock fixed inset-x-0 z-40 flex justify-center px-4"
         >
@@ -401,119 +490,203 @@ export function AppleDesktop({
             data-system-launcher-tray
             className="border-line-strong pointer-events-auto flex min-h-18 max-w-[calc(100vw-2rem)] items-center overflow-x-auto rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl"
           >
-            <button
-              ref={safariDockButtonRef}
-              type="button"
-              onClick={activateSafari}
-              aria-label={
-                isSafariMinimized
-                  ? isUbuntu
-                    ? messages.restoreFirefox
-                    : messages.restoreSafari
-                  : isUbuntu
-                    ? messages.focusFirefox
-                    : messages.focusSafari
-              }
-              title={isUbuntu ? messages.firefoxApp : messages.safariApp}
-              data-safari-dock-button
-              data-safari-state={isSafariMinimized ? "minimized" : "open"}
-              className="group/dock focus-visible:outline-focus relative grid size-14 shrink-0 place-items-center rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
-            >
-              <span data-apple-launcher-icon>
-                <SafariAppIcon />
-              </span>
-              <span
-                data-ubuntu-launcher-icon
-                aria-hidden="true"
-                className="grid size-12 place-items-center rounded-xl bg-[linear-gradient(145deg,#ffffff,#e9e5e2)] shadow-[0_5px_12px_rgb(0_0_0/30%),inset_0_1px_rgb(255_255_255)]"
-              >
-                <FirefoxMark className="size-10" />
-              </span>
-              <span
-                aria-hidden="true"
-                data-launcher-running-indicator
-                className="absolute -bottom-1 size-1 rounded-full bg-[var(--system-chrome-text)] opacity-80"
-              />
-              <span data-ubuntu-launcher-label>{messages.firefoxApp}</span>
-            </button>
-
-            <div
-              data-ubuntu-launcher-shortcuts
-              role="group"
-              aria-label={messages.launcherShortcuts}
-            >
-              {ubuntuLauncherItems.map((item) => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  aria-current={item.active ? "page" : undefined}
-                  title={item.label}
-                  data-ubuntu-launcher-shortcut={item.id}
-                  className="focus-visible:outline-focus relative flex h-16 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-white transition-colors duration-150 hover:bg-white/12 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
+            <div data-system-launcher-center className="contents">
+              <div data-windows-start className="relative shrink-0">
+                <button
+                  type="button"
+                  aria-label={messages.windowsStart}
+                  title={messages.windowsStart}
+                  aria-expanded={isWindowsStartOpen}
+                  aria-controls="windows-start-menu"
+                  onClick={() => setIsWindowsStartOpen((current) => !current)}
+                  className="focus-visible:outline-focus grid size-11 place-items-center rounded-md text-[#0a84ff] transition-colors duration-150 hover:bg-[var(--windows-taskbar-hover)] focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
                 >
-                  <UbuntuFolderIcon />
-                  <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium">
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
-            </div>
+                  <WindowsStartIcon />
+                </button>
+                <div
+                  id="windows-start-menu"
+                  hidden={!isWindowsStartOpen}
+                  className="absolute bottom-[calc(100%+0.75rem)] grid w-72 gap-1 rounded-[0.9rem] border border-[var(--windows-taskbar-line)] bg-[var(--windows-taskbar-surface)] p-3 text-[var(--system-chrome-text)] shadow-[0_1.5rem_4rem_rgb(0_0_0/35%)] backdrop-blur-2xl"
+                >
+                  <p className="px-2 py-1 font-sans text-xs font-semibold">
+                    {messages.launcherShortcuts}
+                  </p>
+                  <div className="grid grid-cols-2 gap-1">
+                    {ubuntuLauncherItems.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        onClick={() => openTab(item.id)}
+                        aria-current={item.active ? "page" : undefined}
+                        className="focus-visible:outline-focus flex min-h-11 items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-[var(--windows-taskbar-hover)] focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none"
+                      >
+                        <WindowsFolderIcon className="h-5 w-6 shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {finderWindows.length > 0 ? (
-              <>
+              <button
+                ref={safariDockButtonRef}
+                type="button"
+                onClick={activateSafari}
+                aria-label={
+                  isSafariMinimized
+                    ? isUbuntu
+                      ? messages.restoreFirefox
+                      : isWindows
+                        ? messages.restoreEdge
+                        : messages.restoreSafari
+                    : isUbuntu
+                      ? messages.focusFirefox
+                      : isWindows
+                        ? messages.focusEdge
+                        : messages.focusSafari
+                }
+                title={
+                  isUbuntu ? messages.firefoxApp : isWindows ? messages.edgeApp : messages.safariApp
+                }
+                data-safari-dock-button
+                data-safari-state={isSafariMinimized ? "minimized" : "open"}
+                className="group/dock focus-visible:outline-focus relative grid size-14 shrink-0 place-items-center rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
+              >
+                <span data-apple-launcher-icon>
+                  <SafariAppIcon />
+                </span>
+                <span
+                  data-ubuntu-launcher-icon
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-xl bg-[linear-gradient(145deg,#ffffff,#e9e5e2)] shadow-[0_5px_12px_rgb(0_0_0/30%),inset_0_1px_rgb(255_255_255)]"
+                >
+                  <FirefoxMark className="size-10" />
+                </span>
+                <span data-windows-launcher-icon aria-hidden="true">
+                  <EdgeMark className="size-9" />
+                </span>
                 <span
                   aria-hidden="true"
-                  data-launcher-separator
-                  className="mx-1.5 h-10 w-px shrink-0 bg-[color-mix(in_srgb,var(--system-chrome-text)_22%,transparent)]"
+                  data-launcher-running-indicator
+                  className="absolute -bottom-1 size-1 rounded-full bg-[var(--system-chrome-text)] opacity-80"
                 />
-                <div
-                  role="group"
-                  aria-label={
-                    isUbuntu ? messages.minimizedFilesWindows : messages.minimizedFinderWindows
-                  }
-                  data-minimized-window-group
-                  className="flex shrink-0 items-center gap-0.5"
-                >
-                  {finderWindows.map((finderWindow) => (
-                    <button
-                      key={finderWindow.windowId}
-                      ref={(element) => {
-                        if (element) {
-                          finderDockButtonsRef.current.set(finderWindow.windowId, element);
-                        } else {
-                          finderDockButtonsRef.current.delete(finderWindow.windowId);
-                        }
-                      }}
-                      type="button"
-                      onClick={() => activateFinder(finderWindow)}
-                      aria-label={formatFinderMessage(
-                        isUbuntu ? messages.restoreFiles : messages.restoreFinder,
-                        finderWindow.title,
-                      )}
-                      title={finderWindow.title}
-                      data-finder-dock-button={finderWindow.windowId}
-                      data-finder-dock-state={finderWindow.phase}
-                      className="group/folder focus-visible:outline-focus relative flex h-16 max-w-24 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
-                    >
-                      <span data-apple-launcher-icon>
-                        <FinderFolderIcon />
-                      </span>
-                      <span data-ubuntu-launcher-icon>
-                        <UbuntuFolderIcon />
-                      </span>
-                      <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium text-[var(--system-chrome-text)]">
-                        {finderWindow.title}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : null}
+                <span data-ubuntu-launcher-label>{messages.firefoxApp}</span>
+                <span data-windows-launcher-label>{messages.edgeApp}</span>
+              </button>
+
+              <div
+                data-ubuntu-launcher-shortcuts
+                role="group"
+                aria-label={messages.launcherShortcuts}
+              >
+                {ubuntuLauncherItems.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => openTab(item.id)}
+                    aria-current={item.active ? "page" : undefined}
+                    title={item.label}
+                    data-ubuntu-launcher-shortcut={item.id}
+                    className="focus-visible:outline-focus relative flex h-16 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-white transition-colors duration-150 hover:bg-white/12 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
+                  >
+                    <span data-ubuntu-launcher-icon>
+                      <UbuntuFolderIcon />
+                    </span>
+                    <span data-windows-launcher-icon>
+                      <WindowsFolderIcon />
+                    </span>
+                    <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium">
+                      {item.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              {finderWindows.length > 0 ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    data-launcher-separator
+                    className="mx-1.5 h-10 w-px shrink-0 bg-[color-mix(in_srgb,var(--system-chrome-text)_22%,transparent)]"
+                  />
+                  <div
+                    role="group"
+                    aria-label={
+                      isUbuntu
+                        ? messages.minimizedFilesWindows
+                        : isWindows
+                          ? messages.minimizedExplorerWindows
+                          : messages.minimizedFinderWindows
+                    }
+                    data-minimized-window-group
+                    className="flex shrink-0 items-center gap-0.5"
+                  >
+                    {finderWindows.map((finderWindow) => (
+                      <button
+                        key={finderWindow.windowId}
+                        ref={(element) => {
+                          if (element) {
+                            finderDockButtonsRef.current.set(finderWindow.windowId, element);
+                          } else {
+                            finderDockButtonsRef.current.delete(finderWindow.windowId);
+                          }
+                        }}
+                        type="button"
+                        onClick={() => activateFinder(finderWindow)}
+                        aria-label={formatFinderMessage(
+                          isUbuntu
+                            ? messages.restoreFiles
+                            : isWindows
+                              ? messages.restoreExplorer
+                              : messages.restoreFinder,
+                          finderWindow.title,
+                        )}
+                        title={finderWindow.title}
+                        data-finder-dock-button={finderWindow.windowId}
+                        data-finder-dock-state={finderWindow.phase}
+                        className="group/folder focus-visible:outline-focus relative flex h-16 max-w-24 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
+                      >
+                        <span data-apple-launcher-icon>
+                          <FinderFolderIcon />
+                        </span>
+                        <span data-ubuntu-launcher-icon>
+                          <UbuntuFolderIcon />
+                        </span>
+                        <span data-windows-launcher-icon>
+                          <WindowsFolderIcon />
+                        </span>
+                        <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium text-[var(--system-chrome-text)]">
+                          {finderWindow.title}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+            </div>
 
             <span data-ubuntu-launcher-apps aria-hidden="true">
               {Array.from({ length: 9 }, (_, index) => (
                 <span key={index} />
               ))}
+            </span>
+
+            <span
+              data-windows-taskbar-tray
+              aria-hidden="true"
+              className="ml-auto items-center gap-2 px-1 text-[var(--system-chrome-text)]"
+            >
+              <svg viewBox="0 0 20 20" className="size-3.5 fill-none stroke-current">
+                <path
+                  d="M3.5 8.5a9.5 9.5 0 0 1 13 0M6 11a5.8 5.8 0 0 1 8 0M8.6 13.6a2 2 0 0 1 2.8 0"
+                  strokeLinecap="round"
+                />
+                <circle cx="10" cy="16" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+              <svg viewBox="0 0 20 20" className="size-3.5 fill-current">
+                <path d="M3 8h3l4-3.5v11L6 12H3Zm9.2-.8a4 4 0 0 1 0 5.6l1 1a5.4 5.4 0 0 0 0-7.6Z" />
+              </svg>
+              <SystemClock mode="windows" />
             </span>
           </div>
         </nav>

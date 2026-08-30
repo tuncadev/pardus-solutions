@@ -13,6 +13,7 @@ const systemNames: Record<SystemThemeId, string> = {
 
 const messages = {
   legend: "Interface style",
+  prompt: "Choose your style",
   activeLabel: "{system} interface style active",
   useLabel: "Use {system} interface style",
   unavailableLabel: "{system} interface style is not available yet",
@@ -25,7 +26,7 @@ describe("SystemThemeSwitcher", () => {
     document.documentElement.dataset.systemTheme = defaultSystemTheme;
   });
 
-  it("exposes Apple and Ubuntu as controls while Windows remains unavailable", () => {
+  it("exposes Apple, Ubuntu, and Windows as available controls", () => {
     render(<SystemThemeSwitcher messages={messages} />);
 
     expect(screen.getByRole("button", { name: "Apple interface style active" })).toHaveAttribute(
@@ -36,9 +37,10 @@ describe("SystemThemeSwitcher", () => {
       "aria-pressed",
       "false",
     );
-    expect(
-      screen.getByRole("button", { name: "Windows 11 interface style is not available yet" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Use Windows 11 interface style" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
   it("updates the root system theme and persists the choice", async () => {
@@ -55,16 +57,15 @@ describe("SystemThemeSwitcher", () => {
     );
   });
 
-  it("removes an unavailable stored system theme and restores Apple", async () => {
+  it("restores a stored Windows theme", async () => {
     window.localStorage.setItem(systemThemeStorageKey, "windows");
-    document.documentElement.dataset.systemTheme = "windows";
 
     render(<SystemThemeSwitcher messages={messages} />);
 
     await waitFor(() => {
-      expect(document.documentElement).toHaveAttribute("data-system-theme", defaultSystemTheme);
+      expect(document.documentElement).toHaveAttribute("data-system-theme", "windows");
     });
-    expect(window.localStorage.getItem(systemThemeStorageKey)).toBeNull();
+    expect(window.localStorage.getItem(systemThemeStorageKey)).toBe("windows");
   });
 
   it("supports native keyboard activation", async () => {

@@ -6,7 +6,9 @@ import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
 import { SystemThemeSwitcher } from "@/components/ui/system-theme-switcher";
 import { SafariMinimizeButton } from "@/components/ui/safari-minimize-button";
+import { EdgeMark } from "@/components/ui/edge-mark";
 import { FirefoxMark } from "@/components/ui/firefox-mark";
+import { WindowsBrowserControls } from "@/components/ui/windows-browser-controls";
 import { WindowControls } from "@/components/ui/window-controls";
 import { UbuntuBrowserControls } from "@/components/ui/ubuntu-browser-controls";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
@@ -16,6 +18,7 @@ import { Link } from "@/i18n/navigation";
 
 type SafariBrowserChromeProps = {
   activeTab: WorkspacePageId;
+  closeTabLabel: string;
   navigationLabel: string;
   currentLocale: AppLocale;
   localeMessages: LocaleSwitcherMessages;
@@ -25,6 +28,7 @@ type SafariBrowserChromeProps = {
 
 export function SafariBrowserChrome({
   activeTab,
+  closeTabLabel,
   navigationLabel,
   currentLocale,
   localeMessages,
@@ -71,6 +75,25 @@ export function SafariBrowserChrome({
           </span>
         </div>
 
+        <div data-windows-browser-leading className="items-center gap-1">
+          <EdgeMark className="mr-1 size-7 shrink-0" />
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg text-lg">
+            ←
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden size-8 place-items-center rounded-lg text-lg sm:grid"
+          >
+            →
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden size-8 place-items-center rounded-lg text-sm sm:grid"
+          >
+            ↻
+          </span>
+        </div>
+
         <div className="bg-system-address mx-auto flex min-h-9 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-black/10 px-3 text-center text-xs shadow-[inset_0_1px_2px_rgb(0_0_0/4%)]">
           <svg
             viewBox="0 0 24 24"
@@ -94,9 +117,10 @@ export function SafariBrowserChrome({
         </span>
 
         <UbuntuBrowserControls />
+        <WindowsBrowserControls />
       </div>
 
-      <WorkspaceTabs activeTab={activeTab} label={navigationLabel} />
+      <WorkspaceTabs activeTab={activeTab} closeLabel={closeTabLabel} label={navigationLabel} />
 
       <div className="bg-system-chrome-soft border-t border-black/10 px-3 py-2 sm:px-4">
         <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

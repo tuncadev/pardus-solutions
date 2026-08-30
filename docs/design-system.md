@@ -31,6 +31,18 @@ The five approved swatches are functional palettes. `atelier` is the default and
 
 The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Its allowlisted Apple/Ubuntu choice persists independently before paint; Windows remains unavailable. Reduced motion makes palette and interface-style changes effectively instant.
 
+## First-visit welcome
+
+- The welcome surface uses a fixed Midnight Pardus canvas (`#07162d`) and a translucent crop of the canonical light logo as its only atmospheric element.
+- A compact Deep Panel (`#102744`) dialog keeps system choice central. Apple, Ubuntu, and Windows preserve equal geometry; logo art begins grayscale and reveals brand color on hover or keyboard focus.
+- Apple, Ubuntu, and Windows 11 are actionable, persist independently of the color palette, and expose active state without relying on color alone.
+- Language and palette controls remain the existing shared 44px-target components, embedded in the dialog footer. The required system choice cannot be dismissed with Escape.
+
+## System desktop wallpapers
+
+- Apple, Ubuntu, and Windows use the approved local desktop images in `public/assets/`; no wallpaper is hotlinked.
+- Safari sits close to the viewport edge, Ubuntu retains its top-panel and adaptive launcher clearance, and Windows keeps its taskbar overlay. Each wallpaper becomes the primary visual surface when its browser is minimized.
+
 ## Brand identity
 
 - Canonical public name: `PARRDUS-SOLUTIONS`.

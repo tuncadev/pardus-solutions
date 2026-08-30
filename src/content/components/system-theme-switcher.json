@@ -3,6 +3,7 @@
   "locales": {
     "en": {
       "legend": "Interface style",
+      "prompt": "Choose your style",
       "activeLabel": "{system} interface style active",
       "useLabel": "Use {system} interface style",
       "unavailableLabel": "{system} interface style is not available yet",
@@ -10,6 +11,7 @@
     },
     "uk": {
       "legend": "Стиль інтерфейсу",
+      "prompt": "Оберіть свій стиль",
       "activeLabel": "Активний стиль інтерфейсу: {system}",
       "useLabel": "Використовувати стиль інтерфейсу {system}",
       "unavailableLabel": "Стиль інтерфейсу {system} поки недоступний",
@@ -17,6 +19,7 @@
     },
     "tr": {
       "legend": "Arayüz stili",
+      "prompt": "Tarzınızı seçin",
       "activeLabel": "{system} arayüz stili etkin",
       "useLabel": "{system} arayüz stilini kullan",
       "unavailableLabel": "{system} arayüz stili henüz kullanılamıyor",
@@ -24,6 +27,7 @@
     },
     "uk-ru": {
       "legend": "Стиль интерфейса",
+      "prompt": "Выберите свой стиль",
       "activeLabel": "Активный стиль интерфейса: {system}",
       "useLabel": "Использовать стиль интерфейса {system}",
       "unavailableLabel": "Стиль интерфейса {system} пока недоступен",

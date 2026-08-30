@@ -4,6 +4,7 @@ import localeSwitcherJson from "@/content/components/locale-switcher.json";
 import paletteSwitcherJson from "@/content/components/palette-switcher.json";
 import siteShellJson from "@/content/components/site-shell.json";
 import systemThemeSwitcherJson from "@/content/components/system-theme-switcher.json";
+import systemWelcomeJson from "@/content/components/system-welcome.json";
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
 import type { WorkspacePageId } from "@/content/pages";
 import type { AppLocale } from "@/i18n/routing";
@@ -19,6 +20,7 @@ export type SiteShellContent = {
   skipLink: string;
   workspaceNavigation: string;
   pageMenu: string;
+  closeTab: string;
   ubuntuTopPanel: {
     activities: string;
     browserName: string;
@@ -26,28 +28,40 @@ export type SiteShellContent = {
   appleDesktop: {
     dockLabel: string;
     ubuntuLauncherLabel: string;
+    windowsTaskbarLabel: string;
     launcherShortcuts: string;
+    windowsStart: string;
     safariApp: string;
     firefoxApp: string;
+    edgeApp: string;
     minimizeSafari: string;
     minimizeFirefox: string;
+    minimizeEdge: string;
     restoreSafari: string;
     restoreFirefox: string;
+    restoreEdge: string;
     focusSafari: string;
     focusFirefox: string;
+    focusEdge: string;
     safariMinimized: string;
     firefoxMinimized: string;
+    edgeMinimized: string;
     safariRestored: string;
     firefoxRestored: string;
+    edgeRestored: string;
     minimizeFinder: string;
     restoreFinder: string;
     restoreFiles: string;
+    restoreExplorer: string;
     finderMinimized: string;
     filesMinimized: string;
+    explorerMinimized: string;
     finderRestored: string;
     filesRestored: string;
+    explorerRestored: string;
     minimizedFinderWindows: string;
     minimizedFilesWindows: string;
+    minimizedExplorerWindows: string;
   };
 };
 
@@ -66,9 +80,24 @@ export type PaletteSwitcherContent = {
 
 export type SystemThemeSwitcherContent = {
   legend: string;
+  prompt: string;
   activeLabel: string;
   useLabel: string;
   unavailableLabel: string;
+  systems: Record<SystemThemeId, string>;
+};
+
+export type SystemWelcomeContent = {
+  eyebrow: string;
+  dialogTitle: string;
+  titleBefore: string;
+  titleAfter: string;
+  description: string;
+  settingsLabel: string;
+  rememberNote: string;
+  chooseLabel: string;
+  unavailableLabel: string;
+  comingSoon: string;
   systems: Record<SystemThemeId, string>;
 };
 
@@ -146,6 +175,7 @@ const paletteSwitcherDefinition =
   paletteSwitcherJson as LocalizedDefinition<PaletteSwitcherContent>;
 const systemThemeSwitcherDefinition =
   systemThemeSwitcherJson as LocalizedDefinition<SystemThemeSwitcherContent>;
+const systemWelcomeDefinition = systemWelcomeJson as LocalizedDefinition<SystemWelcomeContent>;
 const homepageHeroDefinition = homepageHeroJson as HomepageHeroDefinition;
 const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStudiesDefinition;
 
@@ -163,6 +193,10 @@ export function getPaletteSwitcherContent(locale: AppLocale) {
 
 export function getSystemThemeSwitcherContent(locale: AppLocale) {
   return getLocalizedContent(systemThemeSwitcherDefinition.locales, locale);
+}
+
+export function getSystemWelcomeContent(locale: AppLocale) {
+  return getLocalizedContent(systemWelcomeDefinition.locales, locale);
 }
 
 export function getHomepageHeroContent(locale: AppLocale) {

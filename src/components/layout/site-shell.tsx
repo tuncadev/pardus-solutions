@@ -6,11 +6,13 @@ import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
 import type { PaletteSwitcherMessages } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
+import { SystemWelcome } from "@/components/ui/system-welcome";
 import {
   getLocaleSwitcherContent,
   getPaletteSwitcherContent,
   getSiteShellContent,
   getSystemThemeSwitcherContent,
+  getSystemWelcomeContent,
 } from "@/content/components";
 import { interpolateContent } from "@/content/localization";
 import { getPageDefinition, getPageLocaleContent, type WorkspacePageId } from "@/content/pages";
@@ -33,6 +35,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
   const localeSwitcherContent = getLocaleSwitcherContent(currentLocale);
   const paletteSwitcherContent = getPaletteSwitcherContent(currentLocale);
   const systemThemeSwitcherContent = getSystemThemeSwitcherContent(currentLocale);
+  const systemWelcomeContent = getSystemWelcomeContent(currentLocale);
   const localeMessages = {
     label: localeSwitcherContent.label,
     switchLabels: Object.fromEntries(
@@ -64,6 +67,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
   } as PaletteSwitcherMessages;
   const systemThemeMessages = {
     legend: systemThemeSwitcherContent.legend,
+    prompt: systemThemeSwitcherContent.prompt,
     activeLabel: systemThemeSwitcherContent.activeLabel,
     useLabel: systemThemeSwitcherContent.useLabel,
     unavailableLabel: systemThemeSwitcherContent.unavailableLabel,
@@ -82,6 +86,13 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
 
   return (
     <>
+      <SystemWelcome
+        currentLocale={currentLocale}
+        href={currentPage.route}
+        localeMessages={localeMessages}
+        paletteMessages={paletteMessages}
+        messages={systemWelcomeContent}
+      />
       <a
         href="#page-content"
         className="bg-foreground text-background focus-visible:outline-focus fixed top-3 left-3 z-50 -translate-y-20 rounded-md px-4 py-3 font-sans text-sm font-semibold transition-transform focus:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-3 motion-reduce:transition-none"
@@ -91,6 +102,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
 
       <AppleDesktop
         key={activeTab}
+        activePage={activeTab}
         messages={shellContent.appleDesktop}
         ubuntuTopPanelMessages={shellContent.ubuntuTopPanel}
         ubuntuLauncherItems={ubuntuLauncherItems}
@@ -98,13 +110,14 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
         <main
           id="page-content"
           tabIndex={-1}
-          className="workspace-shell rounded-browser shadow-browser flex min-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden border border-white/20 bg-[var(--system-chrome)] transition-colors duration-150 motion-reduce:transition-none sm:min-h-[calc(100dvh-3rem)]"
+          className="workspace-shell rounded-browser shadow-browser flex min-h-[calc(100dvh-1rem)] w-full flex-col overflow-hidden border border-white/20 bg-[var(--system-chrome)] transition-colors duration-150 motion-reduce:transition-none"
         >
           <h1 className="sr-only">{pageContent.title}</h1>
           <p className="sr-only">{pageContent.description}</p>
 
           <SafariBrowserChrome
             activeTab={activeTab}
+            closeTabLabel={shellContent.closeTab}
             navigationLabel={shellContent.workspaceNavigation}
             currentLocale={currentLocale}
             localeMessages={localeMessages}

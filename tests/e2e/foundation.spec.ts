@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+const testOrigin = "http://127.0.0.1:3100";
+
+test.beforeEach(async ({ page }, testInfo) => {
+  if (!testInfo.title.toLowerCase().includes("welcome")) {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("pardus.system-welcome-v1", "complete");
+    });
+  }
+});
+
 const workspaceRoutes = [
   "/en",
   "/en/work",
@@ -59,9 +69,9 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   ).toHaveAttribute("aria-pressed", "false");
   await expect(
     interfaceStyle.getByRole("button", {
-      name: "Windows 11 interface style is not available yet",
+      name: "Use Windows 11 interface style",
     }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await expect(page.getByRole("group", { name: "Color theme" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Language" }).getByRole("link")).toHaveCount(3);
 
@@ -81,6 +91,35 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   );
   await expect(page.getByText("36 deduplicated project families")).toBeVisible();
   await expect(page.locator(".brand-watermark")).toHaveCount(1);
+
+  const browserBounds = await main.evaluate((element) => element.getBoundingClientRect().toJSON());
+  expect(browserBounds.left).toBeLessThanOrEqual(8);
+  expect(1440 - browserBounds.right).toBeLessThanOrEqual(8);
+});
+
+test("reveals native system wallpapers when the browser is minimized", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/en");
+
+  const desktop = page.locator("[data-system-desktop]");
+  await expect(desktop).toHaveCSS("background-color", "rgb(10, 20, 49)");
+  await expect(desktop).toHaveCSS("background-image", /mac-bg\.webp/);
+  await page.getByRole("button", { name: "Minimize Safari" }).click();
+  await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
+
+  await page.getByRole("button", { name: "Restore Safari" }).click();
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  await expect(desktop).toHaveCSS("background-color", "rgb(44, 0, 30)");
+  await expect(desktop).toHaveCSS("background-image", /ubuntu-bg\.jpg/);
+  await page.getByRole("button", { name: "Minimize Firefox" }).click();
+  await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
+
+  await page.getByRole("button", { name: "Restore Firefox" }).click();
+  await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
+  await expect(desktop).toHaveCSS("background-color", "rgb(6, 16, 36)");
+  await expect(desktop).toHaveCSS("background-image", /windows-bg\.jpg/);
+  await page.getByRole("button", { name: "Minimize Microsoft Edge" }).click();
+  await expect(desktop).toHaveAttribute("data-apple-desktop-state", "minimized");
 });
 
 test("shows at most two Selected Work cards on desktop and one on mobile", async ({ page }) => {
@@ -154,6 +193,75 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await homeTab.click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(homeTab).toHaveAttribute("aria-current", "page");
+});
+
+test("closes workspace tabs and restores them from the hero menu", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en");
+
+  const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
+  const workTab = workspaceTabs.getByRole("link", { name: "work.json" });
+  const notesTab = workspaceTabs.getByRole("link", { name: "notes.md" });
+  const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close work.json tab" });
+
+  await closeWorkTab.focus();
+  await closeWorkTab.press("Enter");
+  await expect(workspaceTabs.getByRole("link")).toHaveCount(7);
+  await expect(workTab).toHaveCount(0);
+  await expect(notesTab).toBeFocused();
+
+  const workMenuItem = page
+    .getByRole("navigation", { name: "Page menu" })
+    .getByRole("link", { name: "work.json" });
+  await workMenuItem.click();
+
+  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(workspaceTabs.getByRole("link")).toHaveCount(8);
+  await expect(workspaceTabs.getByRole("link", { name: "work.json" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await workspaceTabs.getByRole("button", { name: "Close notes.md tab" }).click();
+  await expect(workspaceTabs.getByRole("link")).toHaveCount(7);
+  await expect(workspaceTabs.getByRole("link", { name: "notes.md" })).toHaveCount(0);
+});
+
+test("restores closed tabs from each system launcher", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en");
+
+  const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
+
+  await workspaceTabs.getByRole("button", { name: "Close home.tsx tab" }).click();
+  await page
+    .locator('[data-finder-window-id="homepage-hero"]')
+    .getByRole("button", { name: "Minimize Home" })
+    .click();
+  await page
+    .getByRole("navigation", { name: "Apple Dock" })
+    .getByRole("button", { name: "Restore Home from the Dock" })
+    .click();
+  await expect(workspaceTabs.getByRole("link", { name: "home.tsx" })).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close work.json tab" }).click();
+  await page.locator('[data-ubuntu-launcher-shortcut="work"]').click();
+  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(workspaceTabs.getByRole("link", { name: "work.json" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+
+  await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close notes.md tab" }).click();
+  await page.locator('[data-ubuntu-launcher-shortcut="notes"]').click();
+  await expect(page).toHaveURL(/\/en\/notes$/);
+  await expect(workspaceTabs.getByRole("link", { name: "notes.md" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });
 
 test("navigates every page from the desktop Finder sidebar", async ({ page }) => {
@@ -375,7 +483,210 @@ test("switches and persists the selected palette", async ({ page }) => {
   );
 });
 
-test("switches and persists the Ubuntu Yaru Paper background foundation", async ({ page }) => {
+test("welcomes first-time visitors and remembers their system choice", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.addInitScript(() => {
+    const browserWindow = window as Window & { defaultDesktopVisibleBeforeWelcome?: boolean };
+    browserWindow.defaultDesktopVisibleBeforeWelcome = false;
+
+    const sampleFirstVisit = () => {
+      const desktop = document.querySelector<HTMLElement>("[data-system-desktop]");
+      const dialog = document.querySelector<HTMLDialogElement>("[data-system-welcome-dialog]");
+
+      if (
+        desktop &&
+        getComputedStyle(desktop).visibility !== "hidden" &&
+        (!dialog || getComputedStyle(dialog).display === "none")
+      ) {
+        browserWindow.defaultDesktopVisibleBeforeWelcome = true;
+      }
+
+      if (document.readyState !== "complete") requestAnimationFrame(sampleFirstVisit);
+    };
+
+    requestAnimationFrame(sampleFirstVisit);
+  });
+  await page.goto("/en");
+
+  const welcomeDialog = page.locator("[data-system-welcome-dialog]");
+  const welcome = page.getByRole("dialog", { name: "Choose your interface style" });
+  const appleChoice = welcome.getByRole("button", {
+    name: "Continue with the Apple interface style",
+  });
+  const ubuntuChoice = welcome.getByRole("button", {
+    name: "Continue with the Ubuntu interface style",
+  });
+  const windowsChoice = welcome.getByRole("button", {
+    name: "Continue with the Windows interface style",
+  });
+
+  await expect(welcome).toBeVisible();
+  await expect(appleChoice).toBeFocused();
+  await expect(windowsChoice).toBeEnabled();
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { defaultDesktopVisibleBeforeWelcome?: boolean })
+          .defaultDesktopVisibleBeforeWelcome,
+    ),
+  ).toBe(false);
+  await expect(welcome.locator(".system-welcome-panel")).toHaveCSS(
+    "background-color",
+    "rgb(16, 39, 68)",
+  );
+  expect(
+    await welcome
+      .locator(".system-welcome-panel")
+      .evaluate((element) => getComputedStyle(element, "::before").backgroundImage),
+  ).toContain("logo-light-transparent.png");
+  await expect(welcome.getByRole("navigation", { name: "Language" })).toBeVisible();
+  await expect(welcome.getByRole("group", { name: "Color theme" })).toBeVisible();
+
+  const paperPalette = welcome.getByRole("button", { name: "Use Paper palette" });
+  await paperPalette.click();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "paper");
+  await expect(paperPalette).toHaveAttribute("aria-pressed", "true");
+  await expect(welcome.locator(".system-welcome-panel")).toHaveCSS(
+    "background-color",
+    "rgb(244, 247, 250)",
+  );
+  expect(await page.evaluate(() => window.localStorage.getItem("pardus.palette"))).toBe("paper");
+
+  await welcome.getByRole("button", { name: "Use Atelier palette" }).click();
+  await expect(welcome.locator(".system-welcome-panel")).toHaveCSS(
+    "background-color",
+    "rgb(16, 39, 68)",
+  );
+
+  await page.keyboard.press("Escape");
+  await expect(welcome).toBeVisible();
+
+  const ubuntuIcon = ubuntuChoice.locator(".system-persona-icon");
+  await expect(ubuntuIcon).toHaveCSS("filter", /grayscale\(1\)/);
+  await ubuntuChoice.hover();
+  await expect(ubuntuIcon).toHaveCSS("filter", /grayscale\(0\)/);
+
+  await ubuntuChoice.click();
+  await expect(welcome).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+  await expect(page.locator("html")).toHaveAttribute("data-system-welcome", "complete");
+  await expect(page.getByRole("main")).toBeFocused();
+  expect(
+    await page.evaluate(() => ({
+      systemTheme: window.localStorage.getItem("pardus.system-theme"),
+      welcome: window.localStorage.getItem("pardus.system-welcome-v1"),
+    })),
+  ).toEqual({ systemTheme: "ubuntu", welcome: "complete" });
+
+  expect(
+    await welcomeDialog.evaluate((dialog) => {
+      document.documentElement.dataset.systemWelcome = "pending";
+      dialog.removeAttribute("open");
+      const display = getComputedStyle(dialog).display;
+      document.documentElement.dataset.systemWelcome = "complete";
+      return display;
+    }),
+  ).toBe("block");
+
+  await page.addInitScript(() => {
+    const browserWindow = window as Window & {
+      renderGuardVisibleBeforeLoad?: boolean;
+      unguardedDesktopVisibleBeforeLoad?: boolean;
+      welcomeDialogVisibleBeforeLoad?: boolean;
+      wrongSystemDesktopVisibleBeforeLoad?: boolean;
+    };
+    browserWindow.renderGuardVisibleBeforeLoad = false;
+    browserWindow.unguardedDesktopVisibleBeforeLoad = false;
+    browserWindow.welcomeDialogVisibleBeforeLoad = false;
+    browserWindow.wrongSystemDesktopVisibleBeforeLoad = false;
+
+    const sampleReturnVisit = () => {
+      const dialog = document.querySelector<HTMLDialogElement>("[data-system-welcome-dialog]");
+      const desktop = document.querySelector<HTMLElement>("[data-system-desktop]");
+      const renderGuard = document.querySelector<HTMLElement>("[data-workspace-render-guard]");
+
+      if (renderGuard && getComputedStyle(renderGuard).display !== "none") {
+        browserWindow.renderGuardVisibleBeforeLoad = true;
+      }
+
+      if (
+        document.documentElement.dataset.workspaceHydrated !== "ready" &&
+        desktop &&
+        getComputedStyle(desktop).visibility !== "hidden"
+      ) {
+        browserWindow.unguardedDesktopVisibleBeforeLoad = true;
+      }
+
+      if (dialog && getComputedStyle(dialog).display !== "none") {
+        browserWindow.welcomeDialogVisibleBeforeLoad = true;
+      }
+
+      if (
+        desktop &&
+        getComputedStyle(desktop).visibility !== "hidden" &&
+        document.documentElement.dataset.systemTheme !== "ubuntu"
+      ) {
+        browserWindow.wrongSystemDesktopVisibleBeforeLoad = true;
+      }
+
+      if (document.readyState !== "complete") requestAnimationFrame(sampleReturnVisit);
+    };
+
+    requestAnimationFrame(sampleReturnVisit);
+  });
+  await page.reload();
+  await expect(welcome).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+  await expect(page.locator("html")).toHaveAttribute("data-workspace-hydrated", "ready");
+  await expect(page.locator("[data-workspace-render-guard]")).toBeHidden();
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { renderGuardVisibleBeforeLoad?: boolean })
+          .renderGuardVisibleBeforeLoad,
+    ),
+  ).toBe(true);
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { unguardedDesktopVisibleBeforeLoad?: boolean })
+          .unguardedDesktopVisibleBeforeLoad,
+    ),
+  ).toBe(false);
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { welcomeDialogVisibleBeforeLoad?: boolean })
+          .welcomeDialogVisibleBeforeLoad,
+    ),
+  ).toBe(false);
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { wrongSystemDesktopVisibleBeforeLoad?: boolean })
+          .wrongSystemDesktopVisibleBeforeLoad,
+    ),
+  ).toBe(false);
+});
+
+test("localizes the first-visit welcome screen in every supported language", async ({ page }) => {
+  const localizedCopy = [
+    { route: "/en", titleBefore: "I am a", settings: "Language and color" },
+    { route: "/uk", titleBefore: "Я обираю", settings: "Мова та колір" },
+    { route: "/tr", titleBefore: "Ben bir", settings: "Dil ve renk" },
+    { route: "/uk-ru", titleBefore: "Я выбираю", settings: "Язык и цвет" },
+  ] as const;
+
+  for (const locale of localizedCopy) {
+    await page.goto(locale.route);
+    const welcome = page.getByRole("dialog");
+    await expect(welcome).toBeVisible();
+    await expect(welcome).toContainText(locale.titleBefore);
+    await expect(welcome).toContainText(locale.settings);
+  }
+});
+
+test("switches and persists the Ubuntu desktop foundation", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "apple");
 
@@ -383,7 +694,7 @@ test("switches and persists the Ubuntu Yaru Paper background foundation", async 
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
   await expect(page.locator("[data-system-desktop]")).toHaveCSS(
     "background-color",
-    "rgb(244, 242, 240)",
+    "rgb(44, 0, 30)",
   );
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f4f2f0");
   await expect(page.getByRole("navigation", { name: "Ubuntu launcher" })).toBeVisible();
@@ -409,7 +720,21 @@ test("switches between Apple and Firefox Yaru foreground chrome", async ({ page 
   await expect(page.locator("[data-apple-browser-controls]")).toBeVisible();
   await expect(page.locator("[data-ubuntu-browser-controls]")).toBeHidden();
 
-  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  const styleSwitcher = page.getByRole("group", { name: "Interface style" });
+  const activeAppleIcon = styleSwitcher
+    .getByRole("button", { name: "Apple interface style active" })
+    .locator(".system-theme-icon");
+  const ubuntuButton = styleSwitcher.getByRole("button", {
+    name: "Use Ubuntu interface style",
+  });
+  const ubuntuIcon = ubuntuButton.locator(".system-theme-icon");
+  await expect(styleSwitcher).toContainText("Choose your style");
+  await expect(activeAppleIcon).toHaveCSS("filter", /grayscale\(0\)/);
+  await expect(ubuntuIcon).toHaveCSS("filter", /grayscale\(1\)/);
+  await ubuntuButton.hover();
+  await expect(ubuntuIcon).toHaveCSS("filter", /grayscale\(0\)/);
+
+  await ubuntuButton.click();
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
 
   const topPanel = page.locator("[data-ubuntu-top-panel]");
@@ -423,7 +748,7 @@ test("switches between Apple and Firefox Yaru foreground chrome", async ({ page 
   await expect(page.getByRole("button", { name: "Minimize Firefox" })).toHaveCount(1);
 
   const activeTabAccent = await page
-    .locator('[data-workspace-tab][aria-current="page"]')
+    .locator('[data-workspace-tab][data-active="true"]')
     .evaluate((tab) => getComputedStyle(tab, "::after").backgroundColor);
   expect(activeTabAccent).toBe("rgb(233, 84, 32)");
 
@@ -493,6 +818,47 @@ test("renders the complete Ubuntu launcher and Files window system", async ({ pa
   ).toBe(false);
 });
 
+test("renders and persists the adaptive Windows 11 workspace", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
+
+  const root = page.locator("html");
+  const taskbar = page.getByRole("navigation", { name: "Windows taskbar" });
+  const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
+
+  await expect(root).toHaveAttribute("data-system-theme", "windows");
+  await expect(taskbar).toBeVisible();
+  await expect(taskbar.getByRole("button", { name: "Open Start" })).toBeVisible();
+  await expect(page.locator("[data-windows-browser-leading]")).toBeVisible();
+  await expect(page.locator("[data-windows-browser-controls]")).toBeVisible();
+  await expect(page.locator("[data-apple-browser-controls]")).toBeHidden();
+  await expect(homeWindow.locator("[data-windows-explorer-title]")).toContainText(
+    "This PC/portfolio/hero",
+  );
+  await expect(homeWindow.locator("[data-windows-explorer-controls]")).toBeVisible();
+
+  await taskbar.getByRole("button", { name: "Open Start" }).click();
+  await expect(taskbar.getByText("Workspace folders")).toBeVisible();
+
+  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
+  const restore = taskbar.getByRole("button", { name: "Restore Home from the taskbar" });
+  await expect(restore).toBeFocused();
+  await restore.press("Enter");
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
+
+  await page.getByRole("button", { name: "Use Paper palette" }).click();
+  await expect(root).toHaveAttribute("data-palette", "paper");
+  await expect(page.locator("[data-browser-chrome]")).toHaveCSS("color", "rgb(23, 32, 51)");
+
+  await page.reload();
+  await expect(root).toHaveAttribute("data-system-theme", "windows");
+  await expect(
+    page.getByRole("button", { name: "Windows 11 interface style active" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
 test("uses the requested logo source for dark and light palettes", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator(".brand-header-mark")).toHaveCSS(
@@ -542,7 +908,7 @@ test("keeps controls usable and the document contained at narrow widths", async 
 test("selects the browser locale and prefers a saved choice", async ({ browser }) => {
   const ukrainian = await browser.newContext({ locale: "uk-UA" });
   const ukrainianPage = await ukrainian.newPage();
-  await ukrainianPage.goto("http://127.0.0.1:3000/");
+  await ukrainianPage.goto(`${testOrigin}/`);
   await expect(ukrainianPage).toHaveURL(/\/uk$/);
   await expect(ukrainianPage.locator("html")).toHaveAttribute("lang", "uk");
   await ukrainian.close();
@@ -550,7 +916,7 @@ test("selects the browser locale and prefers a saved choice", async ({ browser }
   const saved = await browser.newContext({ locale: "ru-RU" });
   await saved.addCookies([{ name: "NEXT_LOCALE", value: "tr", domain: "127.0.0.1", path: "/" }]);
   const savedPage = await saved.newPage();
-  await savedPage.goto("http://127.0.0.1:3000/");
+  await savedPage.goto(`${testOrigin}/`);
   await expect(savedPage).toHaveURL(/\/tr$/);
   await expect(savedPage.locator("html")).toHaveAttribute("lang", "tr");
   await saved.close();

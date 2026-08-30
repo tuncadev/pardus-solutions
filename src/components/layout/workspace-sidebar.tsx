@@ -1,4 +1,7 @@
+"use client";
+
 import { getPageDefinition, workspacePages, type WorkspacePageId } from "@/content/pages";
+import { useWorkspaceTabs } from "@/components/ui/workspace-tabs-provider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -20,6 +23,10 @@ type WorkspaceSidebarProps = {
 };
 
 export function WorkspaceSidebar({ activePage, label, details }: WorkspaceSidebarProps) {
+  const {
+    actions: { openTab },
+  } = useWorkspaceTabs();
+
   return (
     <nav aria-label={label} className="p-3 font-sans text-xs">
       <div className="grid gap-1">
@@ -30,6 +37,7 @@ export function WorkspaceSidebar({ activePage, label, details }: WorkspaceSideba
             <Link
               key={page.id}
               href={page.route}
+              onClick={() => openTab(page.id)}
               aria-current={isCurrent ? "page" : undefined}
               className={cn(
                 "text-muted hover:bg-surface-raised focus-visible:outline-focus flex min-h-9 items-center gap-2 rounded-lg px-3 focus-visible:outline-3 focus-visible:outline-offset-1",

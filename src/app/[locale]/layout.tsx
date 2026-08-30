@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { fontVariables } from "@/app/fonts";
+import { WorkspaceRenderGuard } from "@/components/ui/workspace-render-guard";
+import { WorkspaceTabsProvider } from "@/components/ui/workspace-tabs-provider";
 import { getPageLocaleContent } from "@/content/pages";
 import { siteConfig } from "@/content/site";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { localeLanguageTags, routing } from "@/i18n/routing";
 import { defaultPalette, paletteInitScript } from "@/lib/palettes";
 import { defaultSystemTheme, systemThemeInitScript } from "@/lib/system-themes";
+import { systemWelcomeInitScript } from "@/lib/system-welcome";
 import "@/app/globals.css";
+
+const workspaceBootstrapInitScript = `${paletteInitScript}
+${systemThemeInitScript}
+${systemWelcomeInitScript}
+document.documentElement.dataset.workspaceReady = "ready";`;
 
 type LocaleLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -52,19 +59,26 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       className={fontVariables}
       data-palette={defaultPalette}
       data-system-theme={defaultSystemTheme}
+      data-system-welcome="pending"
+      data-workspace-hydrated="pending"
+      data-workspace-ready="pending"
       suppressHydrationWarning
     >
       <head>
         <meta name="theme-color" content="#0c1016" />
+        <script
+          id="workspace-bootstrap-init"
+          dangerouslySetInnerHTML={{ __html: workspaceBootstrapInitScript }}
+        />
+        <noscript>
+          <style>{`:root body { visibility: visible !important; } :root [data-system-desktop] { visibility: visible !important; } :root [data-workspace-render-guard] { display: none !important; }`}</style>
+        </noscript>
       </head>
       <body>
-        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
-        <Script id="palette-init" strategy="beforeInteractive">
-          {paletteInitScript}
-        </Script>
-        <Script id="system-theme-init" strategy="beforeInteractive">
-          {systemThemeInitScript}
-        </Script>
+        <WorkspaceRenderGuard />
+        <WorkspaceTabsProvider>
+          <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
+        </WorkspaceTabsProvider>
       </body>
     </html>
   );

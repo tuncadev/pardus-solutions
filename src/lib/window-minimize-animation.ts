@@ -103,6 +103,32 @@ function createMinimizeKeyframes(source: HTMLElement, target: HTMLElement): Keyf
   ];
 }
 
+function createWindowsMinimizeKeyframes(source: HTMLElement, target: HTMLElement): Keyframe[] {
+  const sourceBounds = source.getBoundingClientRect();
+  const targetBounds = target.getBoundingClientRect();
+  const translateX =
+    targetBounds.left + targetBounds.width / 2 - (sourceBounds.left + sourceBounds.width / 2);
+  const translateY =
+    targetBounds.top + targetBounds.height / 2 - (sourceBounds.top + sourceBounds.height / 2);
+  const finalScale = Math.max(
+    0.035,
+    Math.min(targetBounds.width / sourceBounds.width, targetBounds.height / sourceBounds.height),
+  );
+
+  return [
+    { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+    {
+      offset: 0.46,
+      opacity: 0.96,
+      transform: `translate3d(${translateX * 0.25}px, ${translateY * 0.25}px, 0) scale(0.92)`,
+    },
+    {
+      opacity: 0,
+      transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${finalScale})`,
+    },
+  ];
+}
+
 export function createWindowMinimizeAnimation(
   source: HTMLElement,
   target: HTMLElement,
@@ -112,7 +138,12 @@ export function createWindowMinimizeAnimation(
     ? 1
     : parseCssDuration(getComputedStyle(source).getPropertyValue("--motion-window-minimize"));
 
-  return source.animate(createMinimizeKeyframes(source, target), {
+  const keyframes =
+    document.documentElement.dataset.systemTheme === "windows"
+      ? createWindowsMinimizeKeyframes(source, target)
+      : createMinimizeKeyframes(source, target);
+
+  return source.animate(keyframes, {
     duration,
     fill: "both",
     id,

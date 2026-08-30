@@ -1,7 +1,7 @@
 export const systemThemes = [
   { id: "apple", available: true, themeColor: null },
   { id: "ubuntu", available: true, themeColor: "#f4f2f0" },
-  { id: "windows", available: false, themeColor: null },
+  { id: "windows", available: true, themeColor: null },
 ] as const;
 
 export type SystemThemeId = (typeof systemThemes)[number]["id"];

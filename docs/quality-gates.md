@@ -12,6 +12,8 @@
 
 `npm run quality` adds unit tests, a production build, desktop/mobile browser smoke coverage against the production server, and automated WCAG checks.
 
+The isolated Playwright production server uses `127.0.0.1:3100`; it must not reuse the development port or another project's service.
+
 ## Design-milestone gate
 
 `npm run quality:full` adds browser navigation and layout-shift budgets. Agents must also run Lighthouse manually in Chrome for design milestones, inspect changed routes at representative desktop and mobile widths, use the keyboard through primary flows, and check reduced-motion behavior. Automated accessibility checks catch only a subset of issues.
@@ -24,7 +26,7 @@ Use a named `agent-browser` worktree session so parallel agents do not share bro
 
 ```bash
 browser_session=$(npx agent-browser session id --scope worktree --prefix pardus)
-npx agent-browser --session "$browser_session" --args "--no-sandbox" open http://127.0.0.1:3000
+npx agent-browser --session "$browser_session" --args "--no-sandbox" open https://pardus.comp
 npx agent-browser --session "$browser_session" snapshot -i
 npx agent-browser --session "$browser_session" close
 ```
