@@ -41,22 +41,23 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
 
   const main = page.getByRole("main");
   const workspacePages = page.getByRole("navigation", { name: "Workspace pages" });
+  const dock = page.getByRole("navigation", { name: "Apple Dock" });
 
   await expect(page).toHaveTitle(/PARRDUS-SOLUTIONS/);
   await expect(main).toHaveCount(1);
   await expect(main).toHaveClass(/workspace-shell/);
-  await expect(page.getByRole("heading", { level: 1, name: "System Atelier" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: "Who am I?" })).toHaveCount(1);
   await expect(page.getByText("pardus.solutions")).toBeVisible();
   await expect(workspacePages).toHaveAttribute("data-workspace-navigation", "safari");
   await expect(workspacePages.getByRole("link")).toHaveCount(8);
-  await expect(workspacePages.getByRole("link", { name: "home.tsx" })).toHaveAttribute(
+  await expect(workspacePages.getByRole("link", { name: "Who am I?" })).toHaveAttribute(
     "aria-current",
     "page",
   );
   const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
   await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
   await expect(
-    pageMenu.getByRole("link", { name: "home.tsx", includeHidden: true }),
+    pageMenu.getByRole("link", { name: "Who am I?", includeHidden: true }),
   ).toHaveAttribute("aria-current", "page");
 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
@@ -79,7 +80,10 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(page.locator("[data-page-sections]")).toHaveCSS("gap", "30px");
   await expect(page.locator("[data-window-controls]")).toHaveCount(3);
   await expect(
-    page.getByRole("heading", { level: 2, name: "Complex systems, made legible." }),
+    page.getByRole("heading", {
+      level: 2,
+      name: "Developer & systems thinker.",
+    }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Review the case studies" })).toHaveAttribute(
     "href",
@@ -89,8 +93,16 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
     "href",
     "/en/notes",
   );
-  await expect(page.getByText("36 deduplicated project families")).toBeVisible();
+  await expect(page.getByText("25/09/1900 · Turkey")).toBeVisible();
+  await expect(page.getByText("Codex · Claude Code")).toBeVisible();
+  await expect(page.getByText("Travel by any means · Sailing · Guitar · My family")).toBeVisible();
   await expect(page.locator(".brand-watermark")).toHaveCount(1);
+  await expect(dock.locator("[data-safari-dock-button]")).toHaveCount(1);
+  await expect(dock.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(8);
+  await expect(dock.locator('[data-ubuntu-launcher-shortcut="home"]')).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 
   const browserBounds = await main.evaluate((element) => element.getBoundingClientRect().toJSON());
   expect(browserBounds.left).toBeLessThanOrEqual(8);
@@ -174,9 +186,9 @@ test("shows at most two Selected Work cards on desktop and one on mobile", async
 test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await page.goto("/en");
   const workspacePages = page.getByRole("navigation", { name: "Workspace pages" });
-  const homeTab = workspacePages.getByRole("link", { name: "home.tsx" });
-  const workTab = workspacePages.getByRole("link", { name: "work.json" });
-  const notesTab = workspacePages.getByRole("link", { name: "notes.md" });
+  const homeTab = workspacePages.getByRole("link", { name: "Who am I?" });
+  const workTab = workspacePages.getByRole("link", { name: "Work" });
+  const notesTab = workspacePages.getByRole("link", { name: "Notes" });
 
   await expect(workspacePages.locator('[aria-current="page"]')).toHaveCount(1);
   await workTab.click();
@@ -200,9 +212,9 @@ test("closes workspace tabs and restores them from the hero menu", async ({ page
   await page.goto("/en");
 
   const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
-  const workTab = workspaceTabs.getByRole("link", { name: "work.json" });
-  const notesTab = workspaceTabs.getByRole("link", { name: "notes.md" });
-  const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close work.json tab" });
+  const workTab = workspaceTabs.getByRole("link", { name: "Work" });
+  const notesTab = workspaceTabs.getByRole("link", { name: "Notes" });
+  const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close Work tab" });
 
   await closeWorkTab.focus();
   await closeWorkTab.press("Enter");
@@ -212,20 +224,20 @@ test("closes workspace tabs and restores them from the hero menu", async ({ page
 
   const workMenuItem = page
     .getByRole("navigation", { name: "Page menu" })
-    .getByRole("link", { name: "work.json" });
+    .getByRole("link", { name: "Work" });
   await workMenuItem.click();
 
   await expect(page).toHaveURL(/\/en\/work$/);
   await expect(workspaceTabs.getByRole("link")).toHaveCount(8);
-  await expect(workspaceTabs.getByRole("link", { name: "work.json" })).toHaveAttribute(
+  await expect(workspaceTabs.getByRole("link", { name: "Work" })).toHaveAttribute(
     "aria-current",
     "page",
   );
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await workspaceTabs.getByRole("button", { name: "Close notes.md tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Notes tab" }).click();
   await expect(workspaceTabs.getByRole("link")).toHaveCount(7);
-  await expect(workspaceTabs.getByRole("link", { name: "notes.md" })).toHaveCount(0);
+  await expect(workspaceTabs.getByRole("link", { name: "Notes" })).toHaveCount(0);
 });
 
 test("restores closed tabs from each system launcher", async ({ page }) => {
@@ -234,31 +246,31 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
 
   const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
 
-  await workspaceTabs.getByRole("button", { name: "Close home.tsx tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Who am I? tab" }).click();
   await page
     .locator('[data-finder-window-id="homepage-hero"]')
-    .getByRole("button", { name: "Minimize Home" })
+    .getByRole("button", { name: "Minimize Who am I?" })
     .click();
   await page
     .getByRole("navigation", { name: "Apple Dock" })
-    .getByRole("button", { name: "Restore Home from the Dock" })
+    .getByRole("button", { name: "Restore Who am I? from the Dock" })
     .click();
-  await expect(workspaceTabs.getByRole("link", { name: "home.tsx" })).toHaveCount(1);
+  await expect(workspaceTabs.getByRole("link", { name: "Who am I?" })).toHaveCount(1);
 
   await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
-  await workspaceTabs.getByRole("button", { name: "Close work.json tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Work tab" }).click();
   await page.locator('[data-ubuntu-launcher-shortcut="work"]').click();
   await expect(page).toHaveURL(/\/en\/work$/);
-  await expect(workspaceTabs.getByRole("link", { name: "work.json" })).toHaveAttribute(
+  await expect(workspaceTabs.getByRole("link", { name: "Work" })).toHaveAttribute(
     "aria-current",
     "page",
   );
 
   await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
-  await workspaceTabs.getByRole("button", { name: "Close notes.md tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Notes tab" }).click();
   await page.locator('[data-ubuntu-launcher-shortcut="notes"]').click();
   await expect(page).toHaveURL(/\/en\/notes$/);
-  await expect(workspaceTabs.getByRole("link", { name: "notes.md" })).toHaveAttribute(
+  await expect(workspaceTabs.getByRole("link", { name: "Notes" })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -269,14 +281,14 @@ test("navigates every page from the desktop Finder sidebar", async ({ page }) =>
   await page.goto("/en/about");
 
   const pageMenu = page.getByRole("navigation", { name: "Page menu" });
-  const workLink = pageMenu.getByRole("link", { name: "work.json" });
+  const workLink = pageMenu.getByRole("link", { name: "Work" });
 
   await workLink.focus();
   await expect(workLink).toBeFocused();
   await workLink.press("Enter");
   await expect(page).toHaveURL(/\/en\/work$/);
   await expect(
-    page.getByRole("navigation", { name: "Page menu" }).getByRole("link", { name: "work.json" }),
+    page.getByRole("navigation", { name: "Page menu" }).getByRole("link", { name: "Work" }),
   ).toHaveAttribute("aria-current", "page");
 });
 
@@ -328,6 +340,41 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
 });
 
+test("returns to the exact page top from every system browser launcher", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en");
+
+  const main = page.getByRole("main");
+  const systems = [
+    { switcher: null, launcher: "Apple Dock", browser: "Focus Safari" },
+    {
+      switcher: "Use Ubuntu interface style",
+      launcher: "Ubuntu launcher",
+      browser: "Focus Firefox",
+    },
+    {
+      switcher: "Use Windows 11 interface style",
+      launcher: "Windows taskbar",
+      browser: "Focus Microsoft Edge",
+    },
+  ] as const;
+
+  for (const system of systems) {
+    if (system.switcher) await page.getByRole("button", { name: system.switcher }).click();
+
+    await page.evaluate(() => window.scrollTo(0, 700));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await page
+      .getByRole("navigation", { name: system.launcher })
+      .getByRole("button", { name: system.browser })
+      .click();
+
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(main).toBeFocused();
+  }
+});
+
 test("stacks minimized Finder sections as independently restorable Dock folders", async ({
   page,
 }) => {
@@ -338,11 +385,11 @@ test("stacks minimized Finder sections as independently restorable Dock folders"
   const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
   const workWindow = page.locator('[data-finder-window-id="homepage-case-studies"]');
 
-  await homeWindow.getByRole("button", { name: "Minimize Home" }).focus();
+  await homeWindow.getByRole("button", { name: "Minimize Who am I?" }).focus();
   await page.keyboard.press("Enter");
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
 
-  const homeFolder = dock.getByRole("button", { name: "Restore Home from the Dock" });
+  const homeFolder = dock.getByRole("button", { name: "Restore Who am I? from the Dock" });
   await expect(homeFolder).toBeFocused();
   await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
 
@@ -352,7 +399,7 @@ test("stacks minimized Finder sections as independently restorable Dock folders"
   await expect(
     dock.getByRole("group", { name: "Minimized Finder windows" }).getByRole("button"),
   ).toHaveCount(2);
-  await expect(homeFolder.getByText("Home", { exact: true })).toBeVisible();
+  await expect(homeFolder.getByText("Who am I?", { exact: true })).toBeVisible();
   await expect(
     dock
       .getByRole("button", { name: "Restore Selected Work from the Dock" })
@@ -414,7 +461,7 @@ test("removes the Safari minimize transition when reduced motion is requested", 
   await expect(stage).toHaveAttribute("data-safari-window-state", "open");
 
   const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
-  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await homeWindow.getByRole("button", { name: "Minimize Who am I?" }).click();
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
   const finderAnimationDuration = await homeWindow.evaluate(
     (element) =>
@@ -441,11 +488,11 @@ test("disables carousel movement for reduced motion", async ({ page }) => {
 
 test("renders additional workspace pages inside a Finder window", async ({ page }) => {
   const addedPages = [
-    { route: "/en/about", title: "About", tab: "about.tsx" },
-    { route: "/en/ideas", title: "Ideas", tab: "ideas.md" },
-    { route: "/en/blog", title: "Blog", tab: "blog.md" },
-    { route: "/en/contact", title: "Contact", tab: "contact.tsx" },
-    { route: "/en/playground", title: "Playground", tab: "playground.tsx" },
+    { route: "/en/about", title: "About", tab: "About" },
+    { route: "/en/ideas", title: "Ideas", tab: "Ideas" },
+    { route: "/en/blog", title: "Blog", tab: "Blog" },
+    { route: "/en/contact", title: "Contact", tab: "Contact" },
+    { route: "/en/playground", title: "Playground", tab: "Playground" },
   ] as const;
 
   for (const { route, title, tab } of addedPages) {
@@ -472,7 +519,7 @@ test("switches and persists the selected palette", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-palette", "amber");
   await page
     .getByRole("navigation", { name: "Workspace pages" })
-    .getByRole("link", { name: "work.json" })
+    .getByRole("link", { name: "Work" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-palette", "amber");
   await page.reload();
@@ -701,7 +748,7 @@ test("switches and persists the Ubuntu desktop foundation", async ({ page }) => 
 
   await page
     .getByRole("navigation", { name: "Workspace pages" })
-    .getByRole("link", { name: "work.json" })
+    .getByRole("link", { name: "Work" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
   await page.reload();
@@ -769,7 +816,8 @@ test("renders the complete Ubuntu launcher and Files window system", async ({ pa
   const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
 
   await expect(launcher).toBeVisible();
-  await expect(launcher.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(5);
+  await expect(launcher.locator("[data-safari-dock-button]")).toHaveCount(1);
+  await expect(launcher.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(8);
   await expect(launcher.locator('[data-ubuntu-launcher-shortcut="home"]')).toHaveAttribute(
     "aria-current",
     "page",
@@ -794,11 +842,20 @@ test("renders the complete Ubuntu launcher and Files window system", async ({ pa
   expect(desktopGeometry.shell.left).toBeGreaterThanOrEqual(desktopGeometry.launcher.right);
   expect(1440 - desktopGeometry.shell.right).toBeLessThanOrEqual(16);
 
-  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await page.setViewportSize({ width: 1280, height: 600 });
+  expect(
+    await launcher
+      .locator("[data-system-launcher-tray]")
+      .evaluate((element) => element.scrollHeight <= element.clientHeight),
+  ).toBe(true);
+
+  await homeWindow.getByRole("button", { name: "Minimize Who am I?" }).click();
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
-  const restore = launcher.getByRole("button", { name: "Restore Home from the launcher" });
+  const restore = launcher.getByRole("button", {
+    name: "Restore Who am I? from the launcher",
+  });
   await expect(restore).toBeFocused();
-  await expect(restore.getByText("Home", { exact: true })).toBeVisible();
+  await expect(restore.getByText("Who am I?", { exact: true })).toBeVisible();
   await restore.press("Enter");
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
   await expect(homeWindow).toBeFocused();
@@ -829,6 +886,8 @@ test("renders and persists the adaptive Windows 11 workspace", async ({ page }) 
 
   await expect(root).toHaveAttribute("data-system-theme", "windows");
   await expect(taskbar).toBeVisible();
+  await expect(taskbar.locator("[data-safari-dock-button]")).toHaveCount(1);
+  await expect(taskbar.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(8);
   await expect(taskbar.getByRole("button", { name: "Open Start" })).toBeVisible();
   await expect(page.locator("[data-windows-browser-leading]")).toBeVisible();
   await expect(page.locator("[data-windows-browser-controls]")).toBeVisible();
@@ -840,10 +899,13 @@ test("renders and persists the adaptive Windows 11 workspace", async ({ page }) 
 
   await taskbar.getByRole("button", { name: "Open Start" }).click();
   await expect(taskbar.getByText("Workspace folders")).toBeVisible();
+  await expect(taskbar.locator("#windows-start-menu").getByRole("link")).toHaveCount(8);
 
-  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await homeWindow.getByRole("button", { name: "Minimize Who am I?" }).click();
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
-  const restore = taskbar.getByRole("button", { name: "Restore Home from the taskbar" });
+  const restore = taskbar.getByRole("button", {
+    name: "Restore Who am I? from the taskbar",
+  });
   await expect(restore).toBeFocused();
   await restore.press("Enter");
   await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
@@ -925,13 +987,13 @@ test("selects the browser locale and prefers a saved choice", async ({ browser }
 test("renders every supported locale in the Apple workspace", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const locales = [
-    ["en", "en", "System Atelier", "Complex systems, made legible."],
-    ["uk", "uk", "Системне ательє", "Складні системи — зрозуміло."],
-    ["tr", "tr", "Sistem Atölyesi", "Karmaşık sistemler, anlaşılır kılındı."],
-    ["uk-ru", "ru", "Системное ателье", "Сложные системы — понятно."],
+    ["en", "en", "Who am I?", "Developer & systems thinker.", "Work"],
+    ["uk", "uk", "Про мене", "Розробник і системний мислитель.", "Роботи"],
+    ["tr", "tr", "Ben Kimim?", "Geliştirici ve sistem düşünürü.", "Çalışmalar"],
+    ["uk-ru", "ru", "Обо мне", "Разработчик и системный мыслитель.", "Работы"],
   ] as const;
 
-  for (const [routeLocale, language, heading, heroHeading] of locales) {
+  for (const [routeLocale, language, heading, heroHeading, workLabel] of locales) {
     await page.goto(`/${routeLocale}`);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toHaveCount(1);
@@ -941,7 +1003,7 @@ test("renders every supported locale in the Apple workspace", async ({ page }) =
     ).toHaveAttribute("data-visible-case-count", "1");
     await page
       .getByRole("navigation", { name: workspaceNavigationNames[routeLocale] })
-      .getByRole("link", { name: "work.json" })
+      .getByRole("link", { name: workLabel })
       .click();
     await expect(page).toHaveURL(new RegExp(`/${routeLocale}/work$`));
   }
@@ -956,7 +1018,7 @@ test("keeps Safari tabs scrollable on mobile without a hamburger", async ({ page
   await expect(tabs.getByRole("link")).toHaveCount(8);
   await expect(page.locator("[data-mobile-workspace-trigger]")).toHaveCount(0);
   expect(await tabs.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-  await tabs.getByRole("link", { name: "work.json" }).click();
+  await tabs.getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/\/en\/work$/);
 });
 

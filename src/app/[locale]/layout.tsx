@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { fontVariables } from "@/app/fonts";
 import { WorkspaceRenderGuard } from "@/components/ui/workspace-render-guard";
 import { WorkspaceTabsProvider } from "@/components/ui/workspace-tabs-provider";
+import { getWorkspaceNavigationPageIds } from "@/content/components";
 import { getPageLocaleContent } from "@/content/pages";
 import { siteConfig } from "@/content/site";
 import { getLocalizedAlternates } from "@/i18n/metadata";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
+  const workspaceNavigationPageIds = getWorkspaceNavigationPageIds();
 
   return (
     <html
@@ -76,7 +78,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       </head>
       <body>
         <WorkspaceRenderGuard />
-        <WorkspaceTabsProvider>
+        <WorkspaceTabsProvider initialPageIds={workspaceNavigationPageIds}>
           <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
         </WorkspaceTabsProvider>
       </body>

@@ -51,7 +51,6 @@ export type PageLocaleContent = {
 export type PageDefinition = {
   id: WorkspacePageId;
   route: AppPathname;
-  tabLabel: string;
   locales: LocalizedContent<PageLocaleContent>;
 };
 

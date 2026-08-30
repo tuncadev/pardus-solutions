@@ -1,7 +1,6 @@
 {
   "id": "contact",
   "route": "/contact",
-  "tabLabel": "contact.tsx",
   "locales": {
     "en": {
       "metadata": {

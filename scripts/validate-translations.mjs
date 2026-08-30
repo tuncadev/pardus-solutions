@@ -140,7 +140,6 @@ for (const { group, fileName, source, location } of records) {
 
   if (group === "pages") {
     requireNonEmptyString(source.route, `${location}.route`);
-    requireNonEmptyString(source.tabLabel, `${location}.tabLabel`);
     if (!source.route.startsWith("/")) errors.push(`${location}.route must start with /`);
     if (pageIds.has(source.id)) errors.push(`duplicate page id: ${source.id}`);
     if (pageRoutes.has(source.route)) errors.push(`duplicate page route: ${source.route}`);
@@ -154,6 +153,47 @@ for (const { group, fileName, source, location } of records) {
         if (!localized[section] || typeof localized[section] !== "object") {
           errors.push(`${location}.locales.${locale}.${section} must be an object`);
         }
+      }
+    }
+  }
+}
+
+const workspaceNavigation = componentRecords.find(
+  ({ source }) => source.id === "workspace-navigation",
+)?.source;
+if (workspaceNavigation?.data) {
+  const navigationItems = workspaceNavigation.data.items;
+
+  if (!Array.isArray(navigationItems) || navigationItems.length === 0) {
+    errors.push("workspace-navigation.data.items must be a non-empty array");
+  } else {
+    const navigationPageIds = new Set();
+
+    for (const [index, item] of navigationItems.entries()) {
+      requireNonEmptyString(item.pageId, `workspace-navigation.data.items[${index}].pageId`);
+      requireNonEmptyString(item.icon, `workspace-navigation.data.items[${index}].icon`);
+      if (!pageIds.has(item.pageId)) {
+        errors.push(`workspace-navigation item ${index} references ${item.pageId}`);
+      }
+      if (navigationPageIds.has(item.pageId)) {
+        errors.push(`workspace-navigation contains duplicate page ${item.pageId}`);
+      }
+      navigationPageIds.add(item.pageId);
+    }
+
+    for (const locale of locales) {
+      const localizedLabelIds = Object.keys(workspaceNavigation.locales?.[locale]?.labels ?? {});
+      const missingLabels = [...navigationPageIds].filter(
+        (pageId) => !localizedLabelIds.includes(pageId),
+      );
+      const extraLabels = localizedLabelIds.filter((pageId) => !navigationPageIds.has(pageId));
+
+      if (missingLabels.length || extraLabels.length) {
+        errors.push(
+          `workspace-navigation.${locale}.labels must exactly match data.items` +
+            `${missingLabels.length ? `; missing ${missingLabels.join(", ")}` : ""}` +
+            `${extraLabels.length ? `; extra ${extraLabels.join(", ")}` : ""}`,
+        );
       }
     }
   }

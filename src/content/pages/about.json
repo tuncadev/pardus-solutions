@@ -1,7 +1,6 @@
 {
   "id": "about",
   "route": "/about",
-  "tabLabel": "about.tsx",
   "locales": {
     "en": {
       "metadata": {

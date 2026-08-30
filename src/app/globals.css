@@ -212,7 +212,6 @@
 [data-ubuntu-browser-controls],
 [data-ubuntu-launcher-icon],
 [data-ubuntu-launcher-label],
-[data-ubuntu-launcher-shortcuts],
 [data-ubuntu-launcher-apps],
 [data-ubuntu-files-title],
 [data-ubuntu-files-controls],
@@ -229,6 +228,26 @@
 
 [data-system-launcher-center] {
   display: contents;
+}
+
+:root[data-system-theme="apple"] [data-ubuntu-launcher-shortcuts] {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+:root[data-system-theme="apple"] [data-ubuntu-launcher-shortcut] {
+  color: var(--system-chrome-text);
+}
+
+:root[data-system-theme="apple"] [data-ubuntu-launcher-shortcut]:hover,
+:root[data-system-theme="apple"] [data-ubuntu-launcher-shortcut]:focus-visible {
+  background: rgb(255 255 255 / 28%);
+}
+
+:root[data-system-theme="apple"] [data-ubuntu-launcher-shortcut][aria-current="page"] {
+  background: rgb(255 255 255 / 38%);
+  box-shadow: inset 0 -3px var(--system-theme-accent);
 }
 
 @theme inline {
@@ -1194,21 +1213,38 @@ button[data-system-theme][aria-pressed="true"] .system-theme-icon {
   :root[data-system-theme="ubuntu"] [data-system-launcher-tray] {
     height: 100%;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.125rem;
     overflow-x: hidden;
     overflow-y: auto;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-safari-dock-button] {
+    width: 100%;
+    height: 3.5rem;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-safari-dock-button] [data-ubuntu-launcher-icon] {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcuts],
   :root[data-system-theme="ubuntu"] [data-minimized-window-group] {
     width: 100%;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.125rem;
   }
 
   :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut],
   :root[data-system-theme="ubuntu"] [data-finder-dock-button] {
     width: 100%;
+    height: 3.25rem;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut] svg,
+  :root[data-system-theme="ubuntu"] [data-finder-dock-button] [data-ubuntu-launcher-icon] svg {
+    width: 2.5rem;
+    height: 2.125rem;
   }
 
   :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut][aria-current="page"] {

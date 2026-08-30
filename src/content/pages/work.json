@@ -1,7 +1,6 @@
 {
   "id": "work",
   "route": "/work",
-  "tabLabel": "work.json",
   "locales": {
     "en": {
       "metadata": {

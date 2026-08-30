@@ -1,7 +1,6 @@
 {
   "id": "notes",
   "route": "/notes",
-  "tabLabel": "notes.md",
   "locales": {
     "en": {
       "metadata": {

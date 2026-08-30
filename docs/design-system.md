@@ -9,7 +9,7 @@ The approved foundation is P-001 Concept 07 — System Atelier, extended by appr
 - Utility and data: IBM Plex Mono 400/500, with production metadata no smaller than 12px.
 - Shell: 1340px maximum, responsive gutter `clamp(1rem, 4vw, 4rem)`, a Safari-style outer radius and shadow, and one-pixel structural borders.
 - Signature: the complete `main` is a Safari browser window; each page section is an independent Finder window with its own traffic lights, title bar, optional sidebar, content area, and status bar.
-- Navigation: all eight workspace routes remain visible as horizontally scrollable browser tabs at every width. The Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches. Apple and Ubuntu are persistent functional choices; Windows 11 remains visibly unavailable.
+- Navigation: `workspace-navigation.json` centrally controls the ordered visible routes, icons, and labels in all four languages. The browser begins with those entries visible as horizontally scrollable tabs; the Finder menu and every system launcher mirror the same set. Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches, and all three remain persistent functional choices.
 - Selected Work: project files appear in a navigable carousel with no more than two cards visible on desktop and one on smaller screens. The visible range and previous/next controls remain exposed without autoplay.
 - Section rhythm: independent Finder sections use a fixed 30px gap. Every page hero includes the shared desktop Finder sidebar menu; the Safari tabs remain the all-viewport navigation.
 - Apple Dock: while Apple is the active interface style, a compact translucent Dock floats over the full-page Safari window with safe-area-aware bottom spacing. The Safari icon indicates the running window, restores it after minimization, and focuses it when already open. Every Finder section also has a functional yellow control; minimized sections leave the page flow and stack in Dock order as blue folder icons with compact visible titles, full tooltips, and independent restore actions. Safari and Finder windows share the reversible genie-style squeeze, skew, and slight turn. Reduced motion makes state changes effectively immediate without changing focus behavior.
@@ -29,7 +29,7 @@ The five approved swatches are functional palettes. `atelier` is the default and
 
 `src/app/globals.css` is the canonical complete token map. Tailwind exposes semantic content utilities plus the system-chrome, address-bar, browser/finder radius, and browser/finder shadow decisions used by the Apple shell. Components must not couple themselves to a functional palette ID or duplicate the shared chrome geometry.
 
-The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Its allowlisted Apple/Ubuntu choice persists independently before paint; Windows remains unavailable. Reduced motion makes palette and interface-style changes effectively instant.
+The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Its allowlisted Apple, Ubuntu, and Windows choice persists independently before paint. Reduced motion makes palette and interface-style changes effectively instant.
 
 ## First-visit welcome
 
@@ -70,6 +70,13 @@ The approved direction should define:
 ## Token rules
 
 Promote values into tokens when they represent a repeated design decision. Keep tokens centralized and semantic. Avoid arbitrary Tailwind values when an approved token exists. Global CSS contains tokens and application-wide behavior; component styling remains with component markup.
+
+## Pardus Studio
+
+- The private Studio is deliberately not another Apple, Ubuntu, or Windows simulation. It uses a restrained content-operations language: Ink `#172033`, Canvas `#EEF1F5`, Paper `#FFFFFF`, Line `#DBE0E8`, Cobalt `#2556D8`, and Success `#167451`.
+- IBM Plex Sans carries interface text, IBM Plex Mono carries content-system labels, and Newsreader appears only in the login manifest. The document-ledger login panel is the single signature device; authenticated screens stay quiet and utilitarian.
+- Desktop uses a 250px navigation rail and compact status bar. Mobile converts navigation to an icon row and keeps every control at least 42px high without horizontal document overflow.
+- Studio motion is limited to short focus, hover, and pressed feedback, with transitions removed under reduced motion. The interface remains light-only for this milestone.
 
 ## Component rules
 

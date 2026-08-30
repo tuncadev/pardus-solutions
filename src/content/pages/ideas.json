@@ -1,7 +1,6 @@
 {
   "id": "ideas",
   "route": "/ideas",
-  "tabLabel": "ideas.md",
   "locales": {
     "en": {
       "metadata": {

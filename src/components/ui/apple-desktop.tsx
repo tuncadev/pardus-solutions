@@ -55,7 +55,7 @@ export type AppleDesktopMessages = {
   minimizedExplorerWindows: string;
 };
 
-export type UbuntuLauncherItem = {
+export type SystemLauncherItem = {
   id: WorkspacePageId;
   label: string;
   href: AppPathname;
@@ -177,7 +177,7 @@ type AppleDesktopProps = {
   children: ReactNode;
   messages: AppleDesktopMessages;
   ubuntuTopPanelMessages: UbuntuTopPanelMessages;
-  ubuntuLauncherItems: UbuntuLauncherItem[];
+  launcherItems: SystemLauncherItem[];
 };
 
 export function AppleDesktop({
@@ -185,7 +185,7 @@ export function AppleDesktop({
   children,
   messages,
   ubuntuTopPanelMessages,
-  ubuntuLauncherItems,
+  launcherItems,
 }: AppleDesktopProps) {
   const {
     actions: { openTab },
@@ -206,7 +206,10 @@ export function AppleDesktop({
 
   const focusSafari = useCallback(() => {
     afterNextPaint(() => {
-      stageRef.current?.querySelector<HTMLElement>("#page-content")?.focus();
+      const pageContent = stageRef.current?.querySelector<HTMLElement>("#page-content");
+
+      window.scrollTo(0, 0);
+      pageContent?.focus({ preventScroll: true });
     });
   }, []);
 
@@ -512,7 +515,7 @@ export function AppleDesktop({
                     {messages.launcherShortcuts}
                   </p>
                   <div className="grid grid-cols-2 gap-1">
-                    {ubuntuLauncherItems.map((item) => (
+                    {launcherItems.map((item) => (
                       <Link
                         key={item.id}
                         href={item.href}
@@ -579,7 +582,7 @@ export function AppleDesktop({
                 role="group"
                 aria-label={messages.launcherShortcuts}
               >
-                {ubuntuLauncherItems.map((item) => (
+                {launcherItems.map((item) => (
                   <Link
                     key={item.id}
                     href={item.href}
@@ -589,6 +592,9 @@ export function AppleDesktop({
                     data-ubuntu-launcher-shortcut={item.id}
                     className="focus-visible:outline-focus relative flex h-16 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-white transition-colors duration-150 hover:bg-white/12 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
                   >
+                    <span data-apple-launcher-icon>
+                      <FinderFolderIcon />
+                    </span>
                     <span data-ubuntu-launcher-icon>
                       <UbuntuFolderIcon />
                     </span>

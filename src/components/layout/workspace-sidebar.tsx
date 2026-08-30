@@ -1,28 +1,19 @@
 "use client";
 
-import { getPageDefinition, workspacePages, type WorkspacePageId } from "@/content/pages";
+import type { WorkspaceNavigationItem } from "@/content/components";
+import type { WorkspacePageId } from "@/content/pages";
 import { useWorkspaceTabs } from "@/components/ui/workspace-tabs-provider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-const pageIcons: Record<WorkspacePageId, string> = {
-  home: "⌂",
-  work: "▣",
-  notes: "✎",
-  about: "ⓘ",
-  ideas: "◇",
-  blog: "¶",
-  contact: "@",
-  playground: "◈",
-};
-
 type WorkspaceSidebarProps = {
   activePage: WorkspacePageId;
   label: string;
+  items: WorkspaceNavigationItem[];
   details?: readonly string[];
 };
 
-export function WorkspaceSidebar({ activePage, label, details }: WorkspaceSidebarProps) {
+export function WorkspaceSidebar({ activePage, label, items, details }: WorkspaceSidebarProps) {
   const {
     actions: { openTab },
   } = useWorkspaceTabs();
@@ -30,13 +21,13 @@ export function WorkspaceSidebar({ activePage, label, details }: WorkspaceSideba
   return (
     <nav aria-label={label} className="p-3 font-sans text-xs">
       <div className="grid gap-1">
-        {workspacePages.map((page) => {
+        {items.map((page) => {
           const isCurrent = page.id === activePage;
 
           return (
             <Link
               key={page.id}
-              href={page.route}
+              href={page.href}
               onClick={() => openTab(page.id)}
               aria-current={isCurrent ? "page" : undefined}
               className={cn(
@@ -45,9 +36,9 @@ export function WorkspaceSidebar({ activePage, label, details }: WorkspaceSideba
               )}
             >
               <span className="text-[#6da9d0]" aria-hidden="true">
-                {pageIcons[page.id]}
+                {page.icon}
               </span>
-              <span translate="no">{getPageDefinition(page.id).tabLabel}</span>
+              <span>{page.label}</span>
             </Link>
           );
         })}

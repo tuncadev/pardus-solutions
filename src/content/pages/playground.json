@@ -1,7 +1,6 @@
 {
   "id": "playground",
   "route": "/playground",
-  "tabLabel": "playground.tsx",
   "locales": {
     "en": {
       "metadata": {

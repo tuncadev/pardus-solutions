@@ -1,7 +1,6 @@
 {
   "id": "blog",
   "route": "/blog",
-  "tabLabel": "blog.md",
   "locales": {
     "en": {
       "metadata": {

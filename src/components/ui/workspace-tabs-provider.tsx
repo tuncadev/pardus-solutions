@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, use, useCallback, useMemo, useState } from "react";
-import { workspacePageIds, type WorkspacePageId } from "@/content/pages";
+import type { WorkspacePageId } from "@/content/pages";
 
 type WorkspaceTabsState = {
   openTabIds: ReadonlySet<WorkspacePageId>;
@@ -19,9 +19,15 @@ type WorkspaceTabsContextValue = {
 
 const WorkspaceTabsContext = createContext<WorkspaceTabsContextValue | null>(null);
 
-export function WorkspaceTabsProvider({ children }: { children: ReactNode }) {
+export function WorkspaceTabsProvider({
+  children,
+  initialPageIds,
+}: {
+  children: ReactNode;
+  initialPageIds: WorkspacePageId[];
+}) {
   const [openTabIds, setOpenTabIds] = useState<ReadonlySet<WorkspacePageId>>(
-    () => new Set(workspacePageIds),
+    () => new Set(initialPageIds),
   );
   const closeTab = useCallback((pageId: WorkspacePageId) => {
     setOpenTabIds((current) => {

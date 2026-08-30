@@ -13,14 +13,13 @@ import {
   getSiteShellContent,
   getSystemThemeSwitcherContent,
   getSystemWelcomeContent,
+  getWorkspaceNavigationContent,
 } from "@/content/components";
 import { interpolateContent } from "@/content/localization";
 import { getPageDefinition, getPageLocaleContent, type WorkspacePageId } from "@/content/pages";
 import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/i18n/routing";
 import { palettes } from "@/lib/palettes";
-
-const ubuntuLauncherPageIds = ["home", "work", "notes", "ideas", "contact"] as const;
 
 type SiteShellProps = {
   activeTab: WorkspacePageId;
@@ -36,6 +35,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
   const paletteSwitcherContent = getPaletteSwitcherContent(currentLocale);
   const systemThemeSwitcherContent = getSystemThemeSwitcherContent(currentLocale);
   const systemWelcomeContent = getSystemWelcomeContent(currentLocale);
+  const workspaceNavigation = getWorkspaceNavigationContent(currentLocale);
   const localeMessages = {
     label: localeSwitcherContent.label,
     switchLabels: Object.fromEntries(
@@ -73,16 +73,12 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
     unavailableLabel: systemThemeSwitcherContent.unavailableLabel,
     systems: systemThemeSwitcherContent.systems,
   } as SystemThemeSwitcherMessages;
-  const ubuntuLauncherItems = ubuntuLauncherPageIds.map((pageId) => {
-    const page = getPageDefinition(pageId);
-
-    return {
-      id: pageId,
-      label: page.tabLabel.replace(/\.[^.]+$/, ""),
-      href: page.route,
-      active: pageId === activeTab,
-    };
-  });
+  const launcherItems = workspaceNavigation.map((item) => ({
+    ...item,
+    active: item.id === activeTab,
+  }));
+  const currentNavigationLabel =
+    workspaceNavigation.find((item) => item.id === activeTab)?.label ?? pageContent.title;
 
   return (
     <>
@@ -105,7 +101,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
         activePage={activeTab}
         messages={shellContent.appleDesktop}
         ubuntuTopPanelMessages={shellContent.ubuntuTopPanel}
-        ubuntuLauncherItems={ubuntuLauncherItems}
+        launcherItems={launcherItems}
       >
         <main
           id="page-content"
@@ -123,6 +119,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
             localeMessages={localeMessages}
             paletteMessages={paletteMessages}
             systemThemeMessages={systemThemeMessages}
+            navigationItems={workspaceNavigation}
           />
 
           <div className="workspace-content bg-background relative isolate flex min-h-[32rem] flex-1 overflow-hidden transition-colors duration-150 motion-reduce:transition-none">
@@ -143,12 +140,16 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
                     windowId={`workspace-${activeTab}`}
                     title={pageContent.title}
                     sidebar={
-                      <WorkspaceSidebar activePage={activeTab} label={shellContent.pageMenu} />
+                      <WorkspaceSidebar
+                        activePage={activeTab}
+                        label={shellContent.pageMenu}
+                        items={workspaceNavigation}
+                      />
                     }
                     footer={
                       <>
                         <span>{pageContent.kicker}</span>
-                        <span translate="no">{currentPage.tabLabel}</span>
+                        <span>{currentNavigationLabel}</span>
                       </>
                     }
                   >

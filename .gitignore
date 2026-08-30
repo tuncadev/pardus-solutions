@@ -64,3 +64,6 @@ next-env.d.ts
 /blob-report/
 /storybook-static/
 .eslintcache
+
+# local studio authentication data
+/.data/

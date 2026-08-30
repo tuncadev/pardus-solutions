@@ -1,50 +1,49 @@
 {
   "id": "home",
   "route": "/",
-  "tabLabel": "home.tsx",
   "locales": {
     "en": {
       "metadata": {
-        "title": "PARRDUS-SOLUTIONS — Systems portfolio",
-        "description": "Selected web platforms, commerce systems, AI products, and technical notes."
+        "title": "Who am I? — PARRDUS-SOLUTIONS",
+        "description": "Meet Ozzy, a full-stack developer and technical lead building WordPress, Next.js, commerce, automation, and AI systems."
       },
       "content": {
-        "kicker": "Systems portfolio",
-        "title": "System Atelier",
-        "description": "A working portfolio of enterprise WordPress platforms, commerce systems, local AI products, and the technical notes behind them."
+        "kicker": "Developer profile",
+        "title": "Who am I?",
+        "description": "I’m Ozzy, a full-stack developer and technical lead who turns complex platforms, integrations, and workflows into clear, maintainable digital products."
       }
     },
     "uk": {
       "metadata": {
-        "title": "PARRDUS-SOLUTIONS — Портфоліо систем",
-        "description": "Вибрані вебплатформи, комерційні системи, ШІ-продукти й технічні нотатки."
+        "title": "Про мене — PARRDUS-SOLUTIONS",
+        "description": "Познайомтеся з Оззі — full-stack розробником і технічним лідом, який створює системи на WordPress і Next.js, e-commerce рішення, автоматизацію та ШІ-інструменти."
       },
       "content": {
-        "kicker": "Портфоліо систем",
-        "title": "Системне ательє",
-        "description": "Робоче портфоліо корпоративних платформ на WordPress, комерційних систем, локальних ШІ-продуктів і технічних нотаток про їх створення."
+        "kicker": "Профіль розробника",
+        "title": "Про мене",
+        "description": "Я Оззі — full-stack розробник і технічний лід, який перетворює складні платформи, інтеграції та процеси на зрозумілі й підтримувані цифрові продукти."
       }
     },
     "tr": {
       "metadata": {
-        "title": "PARRDUS-SOLUTIONS — Sistem portföyü",
-        "description": "Seçilmiş web platformları, ticaret sistemleri, yapay zekâ ürünleri ve teknik notlar."
+        "title": "Ben Kimim? — PARRDUS-SOLUTIONS",
+        "description": "WordPress, Next.js, e-ticaret, otomasyon ve yapay zekâ sistemleri geliştiren full-stack geliştirici ve teknik lider Ozzy ile tanışın."
       },
       "content": {
-        "kicker": "Sistem portföyü",
-        "title": "Sistem Atölyesi",
-        "description": "Kurumsal WordPress platformları, ticaret sistemleri, yerel yapay zekâ ürünleri ve bunların arkasındaki teknik notlardan oluşan güncel bir portföy."
+        "kicker": "Geliştirici profili",
+        "title": "Ben Kimim?",
+        "description": "Ben Ozzy; karmaşık platformları, entegrasyonları ve iş akışlarını anlaşılır, sürdürülebilir dijital ürünlere dönüştüren bir full-stack geliştirici ve teknik liderim."
       }
     },
     "uk-ru": {
       "metadata": {
-        "title": "PARRDUS-SOLUTIONS — Портфолио систем",
-        "description": "Избранные веб-платформы, коммерческие системы, ИИ-продукты и технические заметки."
+        "title": "Обо мне — PARRDUS-SOLUTIONS",
+        "description": "Познакомьтесь с Оззи — full-stack разработчиком и техническим лидом, который создаёт системы на WordPress и Next.js, e-commerce решения, автоматизацию и ИИ-инструменты."
       },
       "content": {
-        "kicker": "Портфолио систем",
-        "title": "Системное ателье",
-        "description": "Рабочее портфолио корпоративных платформ на WordPress, коммерческих систем, локальных ИИ-продуктов и технических заметок об их создании."
+        "kicker": "Профиль разработчика",
+        "title": "Обо мне",
+        "description": "Я Оззи — full-stack разработчик и технический лид, который превращает сложные платформы, интеграции и процессы в понятные и поддерживаемые цифровые продукты."
       }
     }
   }

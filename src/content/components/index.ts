@@ -5,8 +5,9 @@ import paletteSwitcherJson from "@/content/components/palette-switcher.json";
 import siteShellJson from "@/content/components/site-shell.json";
 import systemThemeSwitcherJson from "@/content/components/system-theme-switcher.json";
 import systemWelcomeJson from "@/content/components/system-welcome.json";
+import workspaceNavigationJson from "@/content/components/workspace-navigation.json";
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
-import type { WorkspacePageId } from "@/content/pages";
+import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import type { AppLocale } from "@/i18n/routing";
 import type { PaletteId } from "@/lib/palettes";
 import type { SystemThemeId } from "@/lib/system-themes";
@@ -101,7 +102,31 @@ export type SystemWelcomeContent = {
   systems: Record<SystemThemeId, string>;
 };
 
-export type HomepageHeroFactId = "inventory" | "domains" | "verifiedRole" | "coreStack";
+export type HomepageHeroFactId =
+  | "born"
+  | "locatedAt"
+  | "latestPositions"
+  | "favoriteStack"
+  | "coreStack"
+  | "aiOfChoice"
+  | "passion";
+
+export type WorkspaceNavigationContent = {
+  labels: Record<WorkspacePageId, string>;
+};
+
+export type WorkspaceNavigationItem = {
+  id: WorkspacePageId;
+  icon: string;
+  label: string;
+  href: ReturnType<typeof getPageDefinition>["route"];
+};
+
+type WorkspaceNavigationDefinition = LocalizedDefinition<WorkspaceNavigationContent> & {
+  data: {
+    items: Array<{ pageId: WorkspacePageId; icon: string }>;
+  };
+};
 
 export type HomepageHeroContent = {
   windowTitle: string;
@@ -176,6 +201,7 @@ const paletteSwitcherDefinition =
 const systemThemeSwitcherDefinition =
   systemThemeSwitcherJson as LocalizedDefinition<SystemThemeSwitcherContent>;
 const systemWelcomeDefinition = systemWelcomeJson as LocalizedDefinition<SystemWelcomeContent>;
+const workspaceNavigationDefinition = workspaceNavigationJson as WorkspaceNavigationDefinition;
 const homepageHeroDefinition = homepageHeroJson as HomepageHeroDefinition;
 const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStudiesDefinition;
 
@@ -197,6 +223,21 @@ export function getSystemThemeSwitcherContent(locale: AppLocale) {
 
 export function getSystemWelcomeContent(locale: AppLocale) {
   return getLocalizedContent(systemWelcomeDefinition.locales, locale);
+}
+
+export function getWorkspaceNavigationContent(locale: AppLocale) {
+  const content = getLocalizedContent(workspaceNavigationDefinition.locales, locale);
+
+  return workspaceNavigationDefinition.data.items.map(({ pageId, icon }) => ({
+    id: pageId,
+    icon,
+    label: content.labels[pageId],
+    href: getPageDefinition(pageId).route,
+  }));
+}
+
+export function getWorkspaceNavigationPageIds() {
+  return workspaceNavigationDefinition.data.items.map(({ pageId }) => pageId);
 }
 
 export function getHomepageHeroContent(locale: AppLocale) {

@@ -1,6 +1,10 @@
 import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
 import { FinderWindow } from "@/components/ui/finder-window";
-import { getHomepageHeroContent, getSiteShellContent } from "@/content/components";
+import {
+  getHomepageHeroContent,
+  getSiteShellContent,
+  getWorkspaceNavigationContent,
+} from "@/content/components";
 import { getPageDefinition } from "@/content/pages";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -8,6 +12,7 @@ import type { AppLocale } from "@/i18n/routing";
 export function HomepageHero({ locale }: { locale: AppLocale }) {
   const { content, data } = getHomepageHeroContent(locale);
   const shellContent = getSiteShellContent(locale);
+  const workspaceNavigation = getWorkspaceNavigationContent(locale);
   const primaryPage = getPageDefinition(data.actions.primary.pageId);
   const secondaryPage = getPageDefinition(data.actions.secondary.pageId);
 
@@ -20,13 +25,14 @@ export function HomepageHero({ locale }: { locale: AppLocale }) {
           <WorkspaceSidebar
             activePage="home"
             label={shellContent.pageMenu}
+            items={workspaceNavigation}
             details={content.taxonomy}
           />
         }
         footer={
           <>
-            <span>{content.facts.domains.label}</span>
-            <span translate="no">{getPageDefinition("home").tabLabel}</span>
+            <span>{content.facts.locatedAt.label}</span>
+            <span>{workspaceNavigation.find((item) => item.id === "home")?.label}</span>
           </>
         }
       >
@@ -73,7 +79,7 @@ export function HomepageHero({ locale }: { locale: AppLocale }) {
             {data.factOrder.map((field) => (
               <div
                 key={field}
-                className="border-line grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b px-4 py-4 last:border-b-0"
+                className="border-line grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b px-4 py-4 last:border-b-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
               >
                 <dt className="text-quiet pt-0.5 font-mono text-[0.625rem] leading-4 font-medium tracking-[0.07em] uppercase">
                   {content.facts[field].label}

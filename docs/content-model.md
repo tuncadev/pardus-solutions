@@ -2,7 +2,8 @@
 
 ## JSON ownership
 
-- Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID, locale-neutral route and Safari tab label, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
+- Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID and locale-neutral route, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
+- `src/content/components/workspace-navigation.json` is the single menu registry. Its locale-neutral `data.items` array controls navigation order, visibility, and icons; its four locale records own every item label. Tabs, hero sidebars, launchers, and initial open-tab state all consume this registry, so adding or removing an item updates every surface together.
 - Every text-bearing component has one file at `src/content/components/<component-id>.json`. Its `locales` object owns all user-facing text; an optional `data` object owns editable locale-neutral structures such as links, ordering, category membership, media paths, and dimensions.
 - Pure presentation primitives that receive content through props or own only decorative marks do not receive empty JSON files. Examples include `FinderWindow` and `WindowControls`.
 - `src/content/pages/index.ts` and `src/content/components/index.ts` are the typed read boundary. React and route files consume those loaders instead of importing raw JSON or embedding reusable copy.
@@ -12,11 +13,17 @@
 
 ## Extension workflow
 
-To add a page, create its JSON record, register the import and ID in `src/content/pages/index.ts`, add the route pathname when needed, and compose the route from existing sections. Metadata, shell copy, and Safari navigation then resolve from the same page definition.
+To add a page, create its JSON record, register the import and ID in `src/content/pages/index.ts`, add the route pathname when needed, and compose the route from existing sections. Add its ID, icon, and four labels to `workspace-navigation.json` only when it should appear in the shared menu surfaces.
 
 To add a text-bearing component, create its JSON record, define the typed localized/data contract in `src/content/components/index.ts`, expose one loader, and pass the resulting serializable values into the component. Keep visual-only implementation details in React rather than JSON.
 
 Run `npm run i18n:validate` immediately after content edits and `npm run quality` before handoff.
+
+## Studio administration content
+
+`src/content/components/studio.json` owns labels and guidance for the private `/studio` administration interface. It does not contain credentials, password hashes, sessions, or authorization policy. Those records belong to the ignored runtime data directory, while role capabilities remain an explicit TypeScript security boundary.
+
+The Studio content editor is intentionally a separate milestone. Authentication, `sudo` authorization, session management, password updates, and the protected shell must remain functional independently of future JSON editing forms.
 
 ## Project records
 

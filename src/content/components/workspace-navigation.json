@@ -1,0 +1,65 @@
+{
+  "id": "workspace-navigation",
+  "data": {
+    "items": [
+      { "pageId": "home", "icon": "⌂" },
+      { "pageId": "work", "icon": "▣" },
+      { "pageId": "notes", "icon": "✎" },
+      { "pageId": "about", "icon": "ⓘ" },
+      { "pageId": "ideas", "icon": "◇" },
+      { "pageId": "blog", "icon": "¶" },
+      { "pageId": "contact", "icon": "@" },
+      { "pageId": "playground", "icon": "◈" }
+    ]
+  },
+  "locales": {
+    "en": {
+      "labels": {
+        "home": "Who am I?",
+        "work": "Work",
+        "notes": "Notes",
+        "about": "About",
+        "ideas": "Ideas",
+        "blog": "Blog",
+        "contact": "Contact",
+        "playground": "Playground"
+      }
+    },
+    "uk": {
+      "labels": {
+        "home": "Про мене",
+        "work": "Роботи",
+        "notes": "Нотатки",
+        "about": "Докладніше",
+        "ideas": "Ідеї",
+        "blog": "Блог",
+        "contact": "Контакти",
+        "playground": "Лабораторія"
+      }
+    },
+    "tr": {
+      "labels": {
+        "home": "Ben Kimim?",
+        "work": "Çalışmalar",
+        "notes": "Notlar",
+        "about": "Hakkımda",
+        "ideas": "Fikirler",
+        "blog": "Blog",
+        "contact": "İletişim",
+        "playground": "Deney Alanı"
+      }
+    },
+    "uk-ru": {
+      "labels": {
+        "home": "Обо мне",
+        "work": "Работы",
+        "notes": "Заметки",
+        "about": "Подробнее",
+        "ideas": "Идеи",
+        "blog": "Блог",
+        "contact": "Контакты",
+        "playground": "Лаборатория"
+      }
+    }
+  }
+}

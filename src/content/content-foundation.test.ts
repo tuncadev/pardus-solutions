@@ -3,6 +3,8 @@ import {
   getHomepageCaseStudiesContent,
   getHomepageHeroContent,
   getLocaleSwitcherContent,
+  getWorkspaceNavigationContent,
+  getWorkspaceNavigationPageIds,
 } from "@/content/components";
 import { interpolateContent } from "@/content/localization";
 import {
@@ -17,7 +19,24 @@ describe("JSON content foundation", () => {
   it("registers one definition for every workspace page", () => {
     expect(workspacePages.map(({ id }) => id)).toEqual(workspacePageIds);
     expect(new Set(workspacePages.map(({ route }) => route)).size).toBe(workspacePages.length);
-    expect(getPageDefinition("work")).toMatchObject({ route: "/work", tabLabel: "work.json" });
+    expect(getPageDefinition("work")).toMatchObject({ route: "/work" });
+  });
+
+  it("drives every workspace navigation surface from one localized registry", () => {
+    expect(getWorkspaceNavigationPageIds()).toEqual(workspacePageIds);
+    expect(getWorkspaceNavigationContent("en").map(({ label }) => label)).toEqual([
+      "Who am I?",
+      "Work",
+      "Notes",
+      "About",
+      "Ideas",
+      "Blog",
+      "Contact",
+      "Playground",
+    ]);
+    expect(getWorkspaceNavigationContent("tr")[0]?.label).toBe("Ben Kimim?");
+    expect(getWorkspaceNavigationContent("uk")[0]?.label).toBe("Про мене");
+    expect(getWorkspaceNavigationContent("uk-ru")[0]?.label).toBe("Обо мне");
   });
 
   it("provides metadata and page-global content in every locale", () => {
@@ -38,7 +57,7 @@ describe("JSON content foundation", () => {
     const hero = getHomepageHeroContent("uk");
     const caseStudies = getHomepageCaseStudiesContent("tr");
 
-    expect(hero.content.titleAccent).toBe("зрозуміло.");
+    expect(hero.content.titleAccent).toBe("системний мислитель.");
     expect(hero.data.actions.primary.pageId).toBe("work");
     expect(caseStudies.content.categories.commerce).toBe("E-ticaret");
     expect(caseStudies.data.categories[0]?.caseIds).toHaveLength(3);

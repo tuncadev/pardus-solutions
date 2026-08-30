@@ -13,6 +13,7 @@ import { WindowControls } from "@/components/ui/window-controls";
 import { UbuntuBrowserControls } from "@/components/ui/ubuntu-browser-controls";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import { siteConfig } from "@/content/site";
+import type { WorkspaceNavigationItem } from "@/content/components";
 import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 
@@ -24,6 +25,7 @@ type SafariBrowserChromeProps = {
   localeMessages: LocaleSwitcherMessages;
   paletteMessages: PaletteSwitcherMessages;
   systemThemeMessages: SystemThemeSwitcherMessages;
+  navigationItems: WorkspaceNavigationItem[];
 };
 
 export function SafariBrowserChrome({
@@ -34,6 +36,7 @@ export function SafariBrowserChrome({
   localeMessages,
   paletteMessages,
   systemThemeMessages,
+  navigationItems,
 }: SafariBrowserChromeProps) {
   const currentPage = getPageDefinition(activeTab);
   const addressPath = currentPage.route === "/" ? "" : currentPage.route;
@@ -120,7 +123,12 @@ export function SafariBrowserChrome({
         <WindowsBrowserControls />
       </div>
 
-      <WorkspaceTabs activeTab={activeTab} closeLabel={closeTabLabel} label={navigationLabel} />
+      <WorkspaceTabs
+        activeTab={activeTab}
+        closeLabel={closeTabLabel}
+        label={navigationLabel}
+        items={navigationItems}
+      />
 
       <div className="bg-system-chrome-soft border-t border-black/10 px-3 py-2 sm:px-4">
         <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

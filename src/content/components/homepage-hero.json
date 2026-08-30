@@ -5,86 +5,127 @@
       "primary": { "pageId": "work" },
       "secondary": { "pageId": "notes" }
     },
-    "factOrder": ["inventory", "domains", "verifiedRole", "coreStack"],
-    "nonTranslatableFacts": ["verifiedRole", "coreStack"]
+    "factOrder": [
+      "born",
+      "locatedAt",
+      "latestPositions",
+      "favoriteStack",
+      "coreStack",
+      "aiOfChoice",
+      "passion"
+    ],
+    "nonTranslatableFacts": ["favoriteStack", "coreStack", "aiOfChoice"]
   },
   "locales": {
     "en": {
-      "windowTitle": "Home",
-      "eyebrow": "Full-stack · WordPress · AI systems",
-      "titleLead": "Complex systems,",
-      "titleAccent": "made legible.",
-      "description": "I architect and build web platforms, commerce operations, and AI tools—then document the decisions clearly enough for teams to keep moving.",
+      "windowTitle": "Who am I?",
+      "eyebrow": "Full-stack developer · Technical lead · Systems builder",
+      "titleLead": "Developer &",
+      "titleAccent": "systems thinker.",
+      "description": "I’m Ozzy, a full-stack developer and technical lead. I build WordPress and Next.js platforms, connect commerce operations, and develop practical AI tooling—bringing product thinking, code, automation, and documentation into one clear delivery process.",
       "primaryAction": "Review the case studies",
       "secondaryAction": "Read the technical notes",
-      "taxonomy": ["WordPress", "Commerce", "AI products"],
+      "taxonomy": ["WordPress & Next.js", "Commerce systems", "AI & automation"],
       "facts": {
-        "inventory": { "label": "Inventory", "value": "36 deduplicated project families" },
-        "domains": { "label": "Domains", "value": "Enterprise web, commerce, AI products" },
-        "verifiedRole": { "label": "Verified role", "value": "Dev Lead — PayEm" },
-        "coreStack": { "label": "Core stack", "value": "WordPress · Next.js · TypeScript · Python" }
+        "born": { "label": "Born", "value": "25/09/1900 · Turkey" },
+        "locatedAt": { "label": "Located at", "value": "Odesa, Ukraine" },
+        "latestPositions": {
+          "label": "Latest long-term positions",
+          "value": "Full-stack Developer · Lead WordPress Developer"
+        },
+        "favoriteStack": { "label": "Favorite stack", "value": "Next.js · Python" },
+        "coreStack": {
+          "label": "Core stack",
+          "value": "WordPress (+ Headless) · Next.js · React · Python · Laravel"
+        },
+        "aiOfChoice": { "label": "AI of choice", "value": "Codex · Claude Code" },
+        "passion": {
+          "label": "Passion",
+          "value": "Travel by any means · Sailing · Guitar · My family"
+        }
       }
     },
     "uk": {
-      "windowTitle": "Головна",
-      "eyebrow": "Full-stack · WordPress · ШІ-системи",
-      "titleLead": "Складні системи —",
-      "titleAccent": "зрозуміло.",
-      "description": "Я проєктую й створюю вебплатформи, комерційні операції та ШІ-інструменти, а потім документую рішення так, щоб команди могли впевнено рухатися далі.",
+      "windowTitle": "Про мене",
+      "eyebrow": "Full-stack розробник · Технічний лід · Системний архітектор",
+      "titleLead": "Розробник і",
+      "titleAccent": "системний мислитель.",
+      "description": "Я Оззі — full-stack розробник і технічний лід. Створюю платформи на WordPress і Next.js, поєдную e-commerce операції та розробляю практичні ШІ-інструменти, об’єднуючи продуктове мислення, код, автоматизацію й документацію в один зрозумілий процес.",
       "primaryAction": "Переглянути кейси",
       "secondaryAction": "Читати технічні нотатки",
-      "taxonomy": ["WordPress", "Комерція", "ШІ-продукти"],
+      "taxonomy": ["WordPress і Next.js", "E-commerce системи", "ШІ й автоматизація"],
       "facts": {
-        "inventory": { "label": "Каталог", "value": "36 систематизованих сімейств проєктів" },
-        "domains": {
-          "label": "Напрями",
-          "value": "Корпоративні вебсистеми, комерція, ШІ-продукти"
+        "born": { "label": "Народився", "value": "25/09/1900 · Туреччина" },
+        "locatedAt": { "label": "Живу", "value": "Одеса, Україна" },
+        "latestPositions": {
+          "label": "Останні довгострокові посади",
+          "value": "Full-stack розробник · Провідний WordPress розробник"
         },
-        "verifiedRole": { "label": "Підтверджена роль", "value": "Dev Lead — PayEm" },
+        "favoriteStack": { "label": "Улюблений стек", "value": "Next.js · Python" },
         "coreStack": {
           "label": "Основний стек",
-          "value": "WordPress · Next.js · TypeScript · Python"
+          "value": "WordPress (+ Headless) · Next.js · React · Python · Laravel"
+        },
+        "aiOfChoice": { "label": "ШІ на вибір", "value": "Codex · Claude Code" },
+        "passion": {
+          "label": "Захоплення",
+          "value": "Подорожі будь-яким способом · Вітрильний спорт · Гітара · Моя сім’я"
         }
       }
     },
     "tr": {
-      "windowTitle": "Ana sayfa",
-      "eyebrow": "Full-stack · WordPress · Yapay zekâ sistemleri",
-      "titleLead": "Karmaşık sistemler,",
-      "titleAccent": "anlaşılır kılındı.",
-      "description": "Web platformları, ticaret operasyonları ve yapay zekâ araçları tasarlayıp geliştiriyorum; ardından ekiplerin ilerleyebilmesi için kararları açıkça belgeliyorum.",
+      "windowTitle": "Ben Kimim?",
+      "eyebrow": "Full-stack geliştirici · Teknik lider · Sistem kurucusu",
+      "titleLead": "Geliştirici ve",
+      "titleAccent": "sistem düşünürü.",
+      "description": "Ben Ozzy; full-stack geliştirici ve teknik liderim. WordPress ve Next.js platformları geliştiriyor, e-ticaret operasyonlarını birbirine bağlıyor ve pratik yapay zekâ araçları üretiyorum. Ürün düşüncesini, kodu, otomasyonu ve dokümantasyonu tek ve anlaşılır bir teslim sürecinde birleştiriyorum.",
       "primaryAction": "Vaka çalışmalarını incele",
       "secondaryAction": "Teknik notları oku",
-      "taxonomy": ["WordPress", "E-ticaret", "Yapay zekâ ürünleri"],
+      "taxonomy": ["WordPress ve Next.js", "E-ticaret sistemleri", "Yapay zekâ ve otomasyon"],
       "facts": {
-        "inventory": { "label": "Envanter", "value": "36 ayrıştırılmış proje ailesi" },
-        "domains": { "label": "Alanlar", "value": "Kurumsal web, ticaret, yapay zekâ ürünleri" },
-        "verifiedRole": { "label": "Doğrulanmış rol", "value": "Dev Lead — PayEm" },
+        "born": { "label": "Doğum", "value": "25/09/1900 · Türkiye" },
+        "locatedAt": { "label": "Konum", "value": "Odesa, Ukrayna" },
+        "latestPositions": {
+          "label": "Son uzun dönem görevler",
+          "value": "Full-stack Geliştirici · Lider WordPress Geliştirici"
+        },
+        "favoriteStack": { "label": "Favori teknoloji yığını", "value": "Next.js · Python" },
         "coreStack": {
           "label": "Ana teknoloji yığını",
-          "value": "WordPress · Next.js · TypeScript · Python"
+          "value": "WordPress (+ Headless) · Next.js · React · Python · Laravel"
+        },
+        "aiOfChoice": { "label": "Tercih ettiğim yapay zekâ", "value": "Codex · Claude Code" },
+        "passion": {
+          "label": "Tutkular",
+          "value": "Her yolla seyahat · Yelken · Gitar · Ailem"
         }
       }
     },
     "uk-ru": {
-      "windowTitle": "Главная",
-      "eyebrow": "Full-stack · WordPress · ИИ-системы",
-      "titleLead": "Сложные системы —",
-      "titleAccent": "понятно.",
-      "description": "Я проектирую и создаю веб-платформы, коммерческие операции и ИИ-инструменты, а затем документирую решения так, чтобы команды могли уверенно двигаться дальше.",
+      "windowTitle": "Обо мне",
+      "eyebrow": "Full-stack разработчик · Технический лид · Системный архитектор",
+      "titleLead": "Разработчик и",
+      "titleAccent": "системный мыслитель.",
+      "description": "Я Оззи — full-stack разработчик и технический лид. Создаю платформы на WordPress и Next.js, связываю e-commerce операции и разрабатываю практичные ИИ-инструменты, объединяя продуктовое мышление, код, автоматизацию и документацию в один понятный процесс.",
       "primaryAction": "Посмотреть кейсы",
       "secondaryAction": "Читать технические заметки",
-      "taxonomy": ["WordPress", "Коммерция", "ИИ-продукты"],
+      "taxonomy": ["WordPress и Next.js", "E-commerce системы", "ИИ и автоматизация"],
       "facts": {
-        "inventory": { "label": "Каталог", "value": "36 систематизированных семейств проектов" },
-        "domains": {
-          "label": "Направления",
-          "value": "Корпоративные веб-системы, коммерция, ИИ-продукты"
+        "born": { "label": "Родился", "value": "25/09/1900 · Турция" },
+        "locatedAt": { "label": "Живу", "value": "Одесса, Украина" },
+        "latestPositions": {
+          "label": "Последние долгосрочные должности",
+          "value": "Full-stack разработчик · Ведущий WordPress разработчик"
         },
-        "verifiedRole": { "label": "Подтверждённая роль", "value": "Dev Lead — PayEm" },
+        "favoriteStack": { "label": "Любимый стек", "value": "Next.js · Python" },
         "coreStack": {
           "label": "Основной стек",
-          "value": "WordPress · Next.js · TypeScript · Python"
+          "value": "WordPress (+ Headless) · Next.js · React · Python · Laravel"
+        },
+        "aiOfChoice": { "label": "Предпочитаемый ИИ", "value": "Codex · Claude Code" },
+        "passion": {
+          "label": "Увлечения",
+          "value": "Путешествия любым способом · Парусный спорт · Гитара · Моя семья"
         }
       }
     }
