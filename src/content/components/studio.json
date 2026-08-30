@@ -41,8 +41,8 @@
         "languagesValue": "4",
         "libraryTitle": "Content library",
         "libraryEyebrow": "JSON library",
-        "stageLabel": "Next milestone",
-        "libraryDescription": "The editing interface will arrive in the next milestone. Authentication and permissions are now active.",
+        "stageLabel": "Ready",
+        "libraryDescription": "Edit the validated JSON content behind the portfolio through clear, language-specific fields.",
         "libraryItems": [
           {
             "title": "Profile and hero",
@@ -91,6 +91,37 @@
         "formatLabel": "JSON",
         "readyTitle": "The secure editing foundation is ready.",
         "readyDescription": "Field-level editors, validation, previews, and publishing controls come next."
+      },
+      "editor": {
+        "eyebrow": "Content library",
+        "title": "Edit portfolio content",
+        "description": "Choose a content area, then update its fields in any supported language.",
+        "groups": {
+          "portfolio": "Homepage & navigation",
+          "pages": "Workspace pages",
+          "interface": "Interface messages"
+        },
+        "fieldCount": "{count} editable fields",
+        "fieldCountSingle": "{count} editable field",
+        "edit": "Edit content",
+        "back": "Back to content library",
+        "preview": "Open live preview",
+        "language": "Content language",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "reset": "Reset fields",
+        "saved": "Changes saved to the JSON source and validated.",
+        "invalid": "Review the fields and try again.",
+        "conflict": "This content changed in another session. Reload before saving again.",
+        "validationFailed": "Validation rejected the update and restored the previous content.",
+        "unauthorized": "Your session does not allow content changes.",
+        "unsavedConfirm": "Leave this page and discard your unsaved changes?",
+        "localeNames": {
+          "en": "English",
+          "uk": "Ukrainian",
+          "tr": "Turkish",
+          "uk-ru": "Russian"
+        }
       }
     },
     "uk": {
@@ -133,8 +164,8 @@
         "languagesValue": "4",
         "libraryTitle": "Бібліотека вмісту",
         "libraryEyebrow": "Бібліотека JSON",
-        "stageLabel": "Наступний етап",
-        "libraryDescription": "Інтерфейс редагування з’явиться на наступному етапі. Автентифікація та дозволи вже активні.",
+        "stageLabel": "Готово",
+        "libraryDescription": "Редагуйте перевірений JSON-вміст портфоліо через зрозумілі поля для кожної мови.",
         "libraryItems": [
           {
             "title": "Профіль і герой",
@@ -180,6 +211,37 @@
         "formatLabel": "JSON",
         "readyTitle": "Захищена основа редагування готова.",
         "readyDescription": "Далі — редактори полів, перевірка, попередній перегляд і керування публікацією."
+      },
+      "editor": {
+        "eyebrow": "Бібліотека вмісту",
+        "title": "Редагування вмісту портфоліо",
+        "description": "Оберіть розділ і оновлюйте його поля будь-якою підтримуваною мовою.",
+        "groups": {
+          "portfolio": "Головна сторінка й навігація",
+          "pages": "Сторінки простору",
+          "interface": "Повідомлення інтерфейсу"
+        },
+        "fieldCount": "Редагованих полів: {count}",
+        "fieldCountSingle": "Редаговане поле: {count}",
+        "edit": "Редагувати вміст",
+        "back": "Назад до бібліотеки вмісту",
+        "preview": "Відкрити попередній перегляд",
+        "language": "Мова вмісту",
+        "save": "Зберегти зміни",
+        "saving": "Збереження…",
+        "reset": "Скинути поля",
+        "saved": "Зміни збережено у JSON-джерелі та перевірено.",
+        "invalid": "Перевірте поля та повторіть спробу.",
+        "conflict": "Вміст змінено в іншій сесії. Перезавантажте сторінку перед збереженням.",
+        "validationFailed": "Перевірка відхилила оновлення та відновила попередній вміст.",
+        "unauthorized": "Ваша сесія не дозволяє змінювати вміст.",
+        "unsavedConfirm": "Залишити сторінку та відкинути незбережені зміни?",
+        "localeNames": {
+          "en": "Англійська",
+          "uk": "Українська",
+          "tr": "Турецька",
+          "uk-ru": "Російська"
+        }
       }
     },
     "tr": {
@@ -222,8 +284,8 @@
         "languagesValue": "4",
         "libraryTitle": "İçerik kütüphanesi",
         "libraryEyebrow": "JSON kütüphanesi",
-        "stageLabel": "Sonraki aşama",
-        "libraryDescription": "Düzenleme arayüzü sonraki aşamada gelecek. Kimlik doğrulama ve izinler artık etkin.",
+        "stageLabel": "Hazır",
+        "libraryDescription": "Portföyün doğrulanan JSON içeriğini anlaşılır ve dile özel alanlarla düzenleyin.",
         "libraryItems": [
           {
             "title": "Profil ve kahraman",
@@ -272,6 +334,37 @@
         "formatLabel": "JSON",
         "readyTitle": "Güvenli düzenleme temeli hazır.",
         "readyDescription": "Sırada alan düzenleyicileri, doğrulama, önizleme ve yayın kontrolleri var."
+      },
+      "editor": {
+        "eyebrow": "İçerik kütüphanesi",
+        "title": "Portföy içeriğini düzenle",
+        "description": "Bir içerik alanı seçin ve alanlarını desteklenen herhangi bir dilde güncelleyin.",
+        "groups": {
+          "portfolio": "Ana sayfa ve navigasyon",
+          "pages": "Çalışma alanı sayfaları",
+          "interface": "Arayüz mesajları"
+        },
+        "fieldCount": "{count} düzenlenebilir alan",
+        "fieldCountSingle": "{count} düzenlenebilir alan",
+        "edit": "İçeriği düzenle",
+        "back": "İçerik kütüphanesine dön",
+        "preview": "Canlı önizlemeyi aç",
+        "language": "İçerik dili",
+        "save": "Değişiklikleri kaydet",
+        "saving": "Kaydediliyor…",
+        "reset": "Alanları sıfırla",
+        "saved": "Değişiklikler JSON kaynağına kaydedildi ve doğrulandı.",
+        "invalid": "Alanları kontrol edip tekrar deneyin.",
+        "conflict": "Bu içerik başka bir oturumda değişti. Yeniden kaydetmeden önce sayfayı yenileyin.",
+        "validationFailed": "Doğrulama güncellemeyi reddetti ve önceki içeriği geri yükledi.",
+        "unauthorized": "Oturumunuz içerik değişikliklerine izin vermiyor.",
+        "unsavedConfirm": "Bu sayfadan ayrılıp kaydedilmemiş değişiklikleri silmek istiyor musunuz?",
+        "localeNames": {
+          "en": "İngilizce",
+          "uk": "Ukraynaca",
+          "tr": "Türkçe",
+          "uk-ru": "Rusça"
+        }
       }
     },
     "uk-ru": {
@@ -314,8 +407,8 @@
         "languagesValue": "4",
         "libraryTitle": "Библиотека контента",
         "libraryEyebrow": "Библиотека JSON",
-        "stageLabel": "Следующий этап",
-        "libraryDescription": "Интерфейс редактирования появится на следующем этапе. Аутентификация и права уже активны.",
+        "stageLabel": "Готово",
+        "libraryDescription": "Редактируйте проверенный JSON-контент портфолио через понятные поля для каждого языка.",
         "libraryItems": [
           {
             "title": "Профиль и главный экран",
@@ -364,6 +457,37 @@
         "formatLabel": "JSON",
         "readyTitle": "Защищённая основа редактирования готова.",
         "readyDescription": "Далее — редакторы полей, проверка, предпросмотр и управление публикацией."
+      },
+      "editor": {
+        "eyebrow": "Библиотека контента",
+        "title": "Редактирование контента портфолио",
+        "description": "Выберите раздел и обновляйте его поля на любом поддерживаемом языке.",
+        "groups": {
+          "portfolio": "Главная страница и навигация",
+          "pages": "Страницы пространства",
+          "interface": "Сообщения интерфейса"
+        },
+        "fieldCount": "Редактируемых полей: {count}",
+        "fieldCountSingle": "Редактируемое поле: {count}",
+        "edit": "Редактировать контент",
+        "back": "Назад к библиотеке контента",
+        "preview": "Открыть предпросмотр",
+        "language": "Язык контента",
+        "save": "Сохранить изменения",
+        "saving": "Сохранение…",
+        "reset": "Сбросить поля",
+        "saved": "Изменения сохранены в JSON-источнике и проверены.",
+        "invalid": "Проверьте поля и повторите попытку.",
+        "conflict": "Контент изменён в другой сессии. Обновите страницу перед повторным сохранением.",
+        "validationFailed": "Проверка отклонила обновление и восстановила предыдущий контент.",
+        "unauthorized": "Ваша сессия не позволяет изменять контент.",
+        "unsavedConfirm": "Покинуть страницу и отменить несохранённые изменения?",
+        "localeNames": {
+          "en": "Английский",
+          "uk": "Украинский",
+          "tr": "Турецкий",
+          "uk-ru": "Русский"
+        }
       }
     }
   }

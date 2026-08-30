@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { StudioIcon } from "@/components/studio/studio-icon";
 import { StudioShell } from "@/components/studio/studio-shell";
 import { studioContent } from "@/content/studio";
@@ -43,6 +44,10 @@ export default async function StudioOverviewPage() {
             <span className="studio-stage-badge">{content.stageLabel}</span>
           </div>
           <p className="studio-panel-description">{content.libraryDescription}</p>
+          <Link className="studio-library-action" href="/studio/content">
+            {studioContent.editor.edit}
+            <span aria-hidden>→</span>
+          </Link>
           <div className="studio-library-list">
             {content.libraryItems.map((item, index) => (
               <article key={item.title}>

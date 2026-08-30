@@ -13,6 +13,10 @@ npm run dev
 
 Open [https://pardus.comp](https://pardus.comp). The local nginx route proxies to the dedicated `pardus-portfolio.service` backend on `127.0.0.1:3017`.
 
+## Content administration
+
+Open [https://pardus.comp/studio/content](https://pardus.comp/studio/content) and sign in with a Studio account that has content-management permission. Choose a content area and language, edit the labeled fields, and save. Studio updates the corresponding tracked JSON source, keeps a private backup under `.data/studio/content-backups/`, and restores the original file if translation validation fails. Structural IDs, routes, ordering, and media references remain code-managed rather than editable form fields.
+
 ## Project structure
 
 - `src/app/` — routes, layouts, metadata, and route-level composition

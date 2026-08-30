@@ -1,4 +1,9 @@
 import { expect, test } from "@playwright/test";
+import {
+  getHomepageHeroContent,
+  getWorkspaceNavigationContent,
+} from "../../src/content/components";
+import type { AppLocale } from "../../src/i18n/routing";
 
 const testOrigin = "http://127.0.0.1:3100";
 
@@ -35,7 +40,14 @@ const caseStudyCarouselNames = {
   "uk-ru": "Выбранные кейсы",
 } as const;
 
+function heroHeading(locale: AppLocale) {
+  const { titleLead, titleAccent } = getHomepageHeroContent(locale).content;
+  return `${titleLead} ${titleAccent}`.replace(/\s+/g, " ").trim();
+}
+
 test("renders the approved Apple Safari and Finder workspace", async ({ page }) => {
+  const hero = getHomepageHeroContent("en").content;
+  const homeLabel = getWorkspaceNavigationContent("en").find(({ id }) => id === "home")!.label;
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto("/en");
 
@@ -46,18 +58,18 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(page).toHaveTitle(/PARRDUS-SOLUTIONS/);
   await expect(main).toHaveCount(1);
   await expect(main).toHaveClass(/workspace-shell/);
-  await expect(page.getByRole("heading", { level: 1, name: "Who am I?" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1, name: hero.windowTitle })).toHaveCount(1);
   await expect(page.getByText("pardus.solutions")).toBeVisible();
   await expect(workspacePages).toHaveAttribute("data-workspace-navigation", "safari");
   await expect(workspacePages.getByRole("link")).toHaveCount(8);
-  await expect(workspacePages.getByRole("link", { name: "Who am I?" })).toHaveAttribute(
+  await expect(workspacePages.getByRole("link", { name: homeLabel })).toHaveAttribute(
     "aria-current",
     "page",
   );
   const pageMenu = page.getByRole("navigation", { name: "Page menu", includeHidden: true });
   await expect(pageMenu.getByRole("link", { includeHidden: true })).toHaveCount(8);
   await expect(
-    pageMenu.getByRole("link", { name: "Who am I?", includeHidden: true }),
+    pageMenu.getByRole("link", { name: homeLabel, includeHidden: true }),
   ).toHaveAttribute("aria-current", "page");
 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
@@ -82,20 +94,20 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   await expect(
     page.getByRole("heading", {
       level: 2,
-      name: "Developer & systems thinker.",
+      name: heroHeading("en"),
     }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Review the case studies" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: hero.primaryAction })).toHaveAttribute(
     "href",
     "/en/work",
   );
-  await expect(page.getByRole("link", { name: "Read the technical notes" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: hero.secondaryAction })).toHaveAttribute(
     "href",
     "/en/notes",
   );
-  await expect(page.getByText("25/09/1900 · Turkey")).toBeVisible();
-  await expect(page.getByText("Codex · Claude Code")).toBeVisible();
-  await expect(page.getByText("Travel by any means · Sailing · Guitar · My family")).toBeVisible();
+  await expect(page.getByText(hero.facts.born.value)).toBeVisible();
+  await expect(page.getByText(hero.facts.aiOfChoice.value)).toBeVisible();
+  await expect(page.getByText(hero.facts.passion.value)).toBeVisible();
   await expect(page.locator(".brand-watermark")).toHaveCount(1);
   await expect(dock.locator("[data-safari-dock-button]")).toHaveCount(1);
   await expect(dock.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(8);
@@ -987,17 +999,23 @@ test("selects the browser locale and prefers a saved choice", async ({ browser }
 test("renders every supported locale in the Apple workspace", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const locales = [
-    ["en", "en", "Who am I?", "Developer & systems thinker.", "Work"],
-    ["uk", "uk", "Про мене", "Розробник і системний мислитель.", "Роботи"],
-    ["tr", "tr", "Ben Kimim?", "Geliştirici ve sistem düşünürü.", "Çalışmalar"],
-    ["uk-ru", "ru", "Обо мне", "Разработчик и системный мыслитель.", "Работы"],
+    ["en", "en"],
+    ["uk", "uk"],
+    ["tr", "tr"],
+    ["uk-ru", "ru"],
   ] as const;
 
-  for (const [routeLocale, language, heading, heroHeading, workLabel] of locales) {
+  for (const [routeLocale, language] of locales) {
+    const hero = getHomepageHeroContent(routeLocale).content;
+    const workLabel = getWorkspaceNavigationContent(routeLocale).find(
+      ({ id }) => id === "work",
+    )!.label;
     await page.goto(`/${routeLocale}`);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
-    await expect(page.getByRole("heading", { level: 1, name: heading })).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 2, name: heroHeading })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: hero.windowTitle })).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { level: 2, name: heroHeading(routeLocale) }),
+    ).toBeVisible();
     await expect(
       page.getByRole("region", { name: caseStudyCarouselNames[routeLocale] }),
     ).toHaveAttribute("data-visible-case-count", "1");

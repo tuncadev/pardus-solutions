@@ -1,10 +1,7 @@
 {
   "id": "homepage-hero",
   "data": {
-    "actions": {
-      "primary": { "pageId": "work" },
-      "secondary": { "pageId": "notes" }
-    },
+    "actions": { "primary": { "pageId": "work" }, "secondary": { "pageId": "notes" } },
     "factOrder": [
       "born",
       "locatedAt",
@@ -20,9 +17,9 @@
     "en": {
       "windowTitle": "Who am I?",
       "eyebrow": "Full-stack developer · Technical lead · Systems builder",
-      "titleLead": "Developer &",
-      "titleAccent": "systems thinker.",
-      "description": "I’m Ozzy, a full-stack developer and technical lead. I build WordPress and Next.js platforms, connect commerce operations, and develop practical AI tooling—bringing product thinking, code, automation, and documentation into one clear delivery process.",
+      "titleLead": "Give me something ",
+      "titleAccent": "I haven't done before!",
+      "description": "My journey with computers started pretty early with Amstrad machines back in my preschool years. Since then, programming has somehow always been part of my life, whether professionally, through personal projects, or simply because I enjoy figuring out how things work and making them work better.",
       "primaryAction": "Review the case studies",
       "secondaryAction": "Read the technical notes",
       "taxonomy": ["WordPress & Next.js", "Commerce systems", "AI & automation"],
@@ -95,10 +92,7 @@
           "value": "WordPress (+ Headless) · Next.js · React · Python · Laravel"
         },
         "aiOfChoice": { "label": "Tercih ettiğim yapay zekâ", "value": "Codex · Claude Code" },
-        "passion": {
-          "label": "Tutkular",
-          "value": "Her yolla seyahat · Yelken · Gitar · Ailem"
-        }
+        "passion": { "label": "Tutkular", "value": "Her yolla seyahat · Yelken · Gitar · Ailem" }
       }
     },
     "uk-ru": {
