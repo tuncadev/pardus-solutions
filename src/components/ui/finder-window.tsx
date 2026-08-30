@@ -1,8 +1,13 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { type ReactNode, useCallback, useRef } from "react";
+import { useFinderWindow } from "@/components/ui/apple-desktop";
+import { WindowMinimizeButton } from "@/components/ui/window-minimize-button";
 import { WindowControls } from "@/components/ui/window-controls";
 import { cn } from "@/lib/cn";
 
 type FinderWindowProps = {
+  windowId: string;
   title: string;
   children: ReactNode;
   sidebar?: ReactNode;
@@ -12,6 +17,7 @@ type FinderWindowProps = {
 };
 
 export function FinderWindow({
+  windowId,
   title,
   children,
   sidebar,
@@ -19,9 +25,25 @@ export function FinderWindow({
   footer,
   className,
 }: FinderWindowProps) {
+  const windowRef = useRef<HTMLDivElement>(null);
+  const { minimize, minimizeLabel, phase } = useFinderWindow(windowId, title);
+  const handleMinimize = useCallback(() => {
+    if (windowRef.current) {
+      minimize(windowRef.current);
+    }
+  }, [minimize]);
+  const isUnavailable = phase !== "open";
+
   return (
     <div
+      ref={windowRef}
+      tabIndex={-1}
       data-finder-window
+      data-finder-window-id={windowId}
+      data-finder-window-state={phase}
+      hidden={phase === "minimized"}
+      aria-hidden={isUnavailable ? true : undefined}
+      inert={isUnavailable}
       className={cn(
         "rounded-finder border-line bg-background shadow-finder overflow-hidden border",
         className,
@@ -29,7 +51,15 @@ export function FinderWindow({
     >
       <div className="border-line bg-surface-raised grid min-h-13 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center border-b px-3 sm:grid-cols-[10.5rem_minmax(0,1fr)_10.5rem] sm:px-4">
         <div className="flex items-center gap-5">
-          <WindowControls />
+          <WindowControls
+            minimizeControl={
+              <WindowMinimizeButton
+                label={minimizeLabel}
+                onMinimize={handleMinimize}
+                target={windowId}
+              />
+            }
+          />
           <span className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             <span className="border-line text-muted grid size-8 place-items-center rounded-lg border text-sm">
               ‹

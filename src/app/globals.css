@@ -227,6 +227,10 @@
   pointer-events: none;
 }
 
+[data-page-sections] > section:has(> [data-finder-window][data-finder-window-state="minimized"]) {
+  display: none;
+}
+
 .brand-header-mark {
   width: 2.25rem;
   height: 2.25rem;

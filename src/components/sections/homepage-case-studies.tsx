@@ -28,6 +28,7 @@ export function HomepageCaseStudies({ locale }: { locale: AppLocale }) {
   return (
     <section id="case-studies" aria-labelledby="case-study-index-title">
       <FinderWindow
+        windowId="homepage-case-studies"
         title={content.windowTitle}
         footer={
           <>

@@ -76,7 +76,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
         {shellContent.skipLink}
       </a>
 
-      <AppleDesktop messages={shellContent.appleDesktop}>
+      <AppleDesktop key={activeTab} messages={shellContent.appleDesktop}>
         <main
           id="page-content"
           tabIndex={-1}
@@ -109,6 +109,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
               {children ?? (
                 <section aria-labelledby={`workspace-${activeTab}-title`}>
                   <FinderWindow
+                    windowId={`workspace-${activeTab}`}
                     title={pageContent.title}
                     sidebar={
                       <WorkspaceSidebar activePage={activeTab} label={shellContent.pageMenu} />

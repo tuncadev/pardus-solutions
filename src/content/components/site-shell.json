@@ -12,7 +12,12 @@
         "restoreSafari": "Restore Safari",
         "focusSafari": "Focus Safari",
         "safariMinimized": "Safari minimized to the Dock",
-        "safariRestored": "Safari restored from the Dock"
+        "safariRestored": "Safari restored from the Dock",
+        "minimizeFinder": "Minimize {title}",
+        "restoreFinder": "Restore {title} from the Dock",
+        "finderMinimized": "{title} minimized to the Dock",
+        "finderRestored": "{title} restored from the Dock",
+        "minimizedFinderWindows": "Minimized Finder windows"
       }
     },
     "uk": {
@@ -26,7 +31,12 @@
         "restoreSafari": "Відновити Safari",
         "focusSafari": "Перейти до Safari",
         "safariMinimized": "Safari згорнуто в Док",
-        "safariRestored": "Safari відновлено з Дока"
+        "safariRestored": "Safari відновлено з Дока",
+        "minimizeFinder": "Згорнути {title}",
+        "restoreFinder": "Відновити {title} з Дока",
+        "finderMinimized": "{title} згорнуто в Док",
+        "finderRestored": "{title} відновлено з Дока",
+        "minimizedFinderWindows": "Згорнуті вікна Finder"
       }
     },
     "tr": {
@@ -40,7 +50,12 @@
         "restoreSafari": "Safari'yi geri yükle",
         "focusSafari": "Safari'ye odaklan",
         "safariMinimized": "Safari Dock'a küçültüldü",
-        "safariRestored": "Safari Dock'tan geri yüklendi"
+        "safariRestored": "Safari Dock'tan geri yüklendi",
+        "minimizeFinder": "{title} penceresini simge durumuna küçült",
+        "restoreFinder": "{title} penceresini Dock'tan geri yükle",
+        "finderMinimized": "{title} Dock'a küçültüldü",
+        "finderRestored": "{title} Dock'tan geri yüklendi",
+        "minimizedFinderWindows": "Simge durumuna küçültülmüş Finder pencereleri"
       }
     },
     "uk-ru": {
@@ -54,7 +69,12 @@
         "restoreSafari": "Восстановить Safari",
         "focusSafari": "Перейти к Safari",
         "safariMinimized": "Safari свернут в Док",
-        "safariRestored": "Safari восстановлен из Дока"
+        "safariRestored": "Safari восстановлен из Дока",
+        "minimizeFinder": "Свернуть {title}",
+        "restoreFinder": "Восстановить {title} из Дока",
+        "finderMinimized": "{title} свернуто в Док",
+        "finderRestored": "{title} восстановлено из Дока",
+        "minimizedFinderWindows": "Свернутые окна Finder"
       }
     }
   }

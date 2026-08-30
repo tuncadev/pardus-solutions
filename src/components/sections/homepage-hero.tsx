@@ -14,6 +14,7 @@ export function HomepageHero({ locale }: { locale: AppLocale }) {
   return (
     <section aria-labelledby="homepage-hero-title">
       <FinderWindow
+        windowId="homepage-hero"
         title={content.windowTitle}
         sidebar={
           <WorkspaceSidebar

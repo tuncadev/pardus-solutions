@@ -218,6 +218,69 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
 });
 
+test("stacks minimized Finder sections as independently restorable Dock folders", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en");
+
+  const dock = page.getByRole("navigation", { name: "Apple Dock" });
+  const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
+  const workWindow = page.locator('[data-finder-window-id="homepage-case-studies"]');
+
+  await homeWindow.getByRole("button", { name: "Minimize Home" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
+
+  const homeFolder = dock.getByRole("button", { name: "Restore Home from the Dock" });
+  await expect(homeFolder).toBeFocused();
+  await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
+
+  await workWindow.getByRole("button", { name: "Minimize Selected Work" }).click();
+  await expect(workWindow).toHaveAttribute("data-finder-window-state", "minimized");
+  await expect(dock.locator('[data-minimized-finder-count="2"]')).toBeVisible();
+  await expect(
+    dock.getByRole("group", { name: "Minimized Finder windows" }).getByRole("button"),
+  ).toHaveCount(2);
+  await expect(homeFolder.getByText("Home", { exact: true })).toBeVisible();
+  await expect(
+    dock
+      .getByRole("button", { name: "Restore Selected Work from the Dock" })
+      .getByText("Selected Work", { exact: true }),
+  ).toBeVisible();
+
+  const finderEffect = await workWindow.evaluate((element) => {
+    const animation = element
+      .getAnimations()
+      .find(({ id }) => id === "finder-genie-homepage-case-studies");
+    const keyframes =
+      animation?.effect instanceof KeyframeEffect ? animation.effect.getKeyframes() : [];
+
+    return {
+      duration: animation?.effect?.getTiming().duration,
+      transforms: keyframes.map(({ transform }) => transform),
+    };
+  });
+  expect(finderEffect.duration).toBeCloseTo(760 / 3, 2);
+  expect(finderEffect.transforms.some((transform) => String(transform).includes("skew"))).toBe(
+    true,
+  );
+
+  await homeFolder.press("Enter");
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
+  await expect(homeWindow).toBeFocused();
+  await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
+  await expect(
+    dock.getByRole("button", { name: "Restore Selected Work from the Dock" }),
+  ).toBeVisible();
+
+  await dock.getByRole("button", { name: "Restore Selected Work from the Dock" }).press("Enter");
+  await expect(workWindow).toHaveAttribute("data-finder-window-state", "open");
+  await expect(workWindow).toBeFocused();
+  await expect(dock.locator('[data-minimized-finder-count="0"]')).toBeVisible();
+  await expect(dock.getByRole("group", { name: "Minimized Finder windows" })).toHaveCount(0);
+});
+
 test("removes the Safari minimize transition when reduced motion is requested", async ({
   page,
 }) => {
@@ -236,6 +299,21 @@ test("removes the Safari minimize transition when reduced motion is requested", 
   );
   expect(animationDuration).toBe(1);
   await expect(stage).toHaveCSS("opacity", "0");
+
+  await page.getByRole("button", { name: "Restore Safari" }).click();
+  await expect(stage).toHaveAttribute("data-safari-window-state", "open");
+
+  const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
+  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
+  const finderAnimationDuration = await homeWindow.evaluate(
+    (element) =>
+      element
+        .getAnimations()
+        .find(({ id }) => id === "finder-genie-homepage-hero")
+        ?.effect?.getTiming().duration,
+  );
+  expect(finderAnimationDuration).toBe(1);
 });
 
 test("disables carousel movement for reduced motion", async ({ page }) => {

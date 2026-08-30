@@ -2,111 +2,7 @@
 
 import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-
-const DEFAULT_MINIMIZE_DURATION = 760 / 3;
-
-function parseCssDuration(value: string) {
-  const normalizedValue = value.trim();
-  const duration = Number.parseFloat(normalizedValue);
-
-  if (!Number.isFinite(duration)) {
-    return DEFAULT_MINIMIZE_DURATION;
-  }
-
-  return normalizedValue.endsWith("ms") ? duration : duration * 1000;
-}
-
-function mix(start: number, end: number, progress: number) {
-  return start + (end - start) * progress;
-}
-
-function createWindowTransform(
-  translateX: number,
-  translateY: number,
-  scaleX: number,
-  scaleY: number,
-  skewX = 0,
-  rotation = 0,
-) {
-  return `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotation}deg) skewX(${skewX}deg) scaleX(${scaleX}) scaleY(${scaleY})`;
-}
-
-function createMinimizeKeyframes(stage: HTMLElement, target: HTMLElement): Keyframe[] {
-  const sourceBounds = stage.getBoundingClientRect();
-  const targetBounds = target.getBoundingClientRect();
-  const translateX =
-    targetBounds.left + targetBounds.width / 2 - (sourceBounds.left + sourceBounds.width / 2);
-  const translateY =
-    targetBounds.top + targetBounds.height / 2 - (sourceBounds.top + sourceBounds.height / 2);
-  const finalScaleX = Math.max(0.025, targetBounds.width / sourceBounds.width);
-  const finalScaleY = Math.max(0.012, targetBounds.height / sourceBounds.height);
-
-  return [
-    {
-      offset: 0,
-      opacity: 1,
-      transform: createWindowTransform(0, 0, 1, 1),
-      easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
-    },
-    {
-      offset: 0.2,
-      opacity: 1,
-      transform: createWindowTransform(
-        translateX * 0.05,
-        translateY * 0.05,
-        0.98,
-        0.95,
-        -1.5,
-        0.35,
-      ),
-      easing: "cubic-bezier(0.32, 0, 0.67, 0)",
-    },
-    {
-      offset: 0.48,
-      opacity: 0.98,
-      transform: createWindowTransform(
-        translateX * 0.32,
-        translateY * 0.32,
-        mix(1, finalScaleX, 0.2),
-        mix(1, finalScaleY, 0.38),
-        4.5,
-        -0.9,
-      ),
-      easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-    },
-    {
-      offset: 0.76,
-      opacity: 0.9,
-      transform: createWindowTransform(
-        translateX * 0.72,
-        translateY * 0.72,
-        mix(1, finalScaleX, 0.68),
-        mix(1, finalScaleY, 0.76),
-        -8,
-        1.7,
-      ),
-      easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-    },
-    {
-      offset: 0.92,
-      opacity: 0.55,
-      transform: createWindowTransform(
-        translateX * 0.94,
-        translateY * 0.94,
-        Math.max(finalScaleX * 2.2, 0.08),
-        Math.max(finalScaleY * 2.8, 0.055),
-        6,
-        -2.25,
-      ),
-      easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-    },
-    {
-      offset: 1,
-      opacity: 0,
-      transform: createWindowTransform(translateX, translateY, finalScaleX, finalScaleY, 0, 0),
-    },
-  ];
-}
+import { createWindowMinimizeAnimation } from "@/lib/window-minimize-animation";
 
 export type AppleDesktopMessages = {
   dockLabel: string;
@@ -116,23 +12,77 @@ export type AppleDesktopMessages = {
   focusSafari: string;
   safariMinimized: string;
   safariRestored: string;
+  minimizeFinder: string;
+  restoreFinder: string;
+  finderMinimized: string;
+  finderRestored: string;
+  minimizedFinderWindows: string;
 };
 
-type SafariWindowContextValue = {
-  minimize: () => void;
-  minimizeLabel: string;
+export type FinderWindowPhase = "open" | "minimizing" | "minimized" | "restoring";
+
+type FinderWindowRecord = {
+  windowId: string;
+  title: string;
+  phase: Exclude<FinderWindowPhase, "open">;
 };
 
-const SafariWindowContext = createContext<SafariWindowContextValue | null>(null);
+type FinderWindowRequest = {
+  windowId: string;
+  title: string;
+  element: HTMLElement;
+};
 
-export function useSafariWindow() {
-  const context = useContext(SafariWindowContext);
+type AppleDesktopContextValue = {
+  minimizeSafari: () => void;
+  minimizeSafariLabel: string;
+  finderWindows: FinderWindowRecord[];
+  minimizeFinder: (request: FinderWindowRequest) => void;
+  minimizeFinderLabel: string;
+};
+
+const AppleDesktopContext = createContext<AppleDesktopContextValue | null>(null);
+
+function useAppleDesktopContext() {
+  const context = useContext(AppleDesktopContext);
 
   if (!context) {
-    throw new Error("useSafariWindow must be used inside AppleDesktop");
+    throw new Error("Apple desktop controls must be used inside AppleDesktop");
   }
 
   return context;
+}
+
+function formatFinderMessage(pattern: string, title: string) {
+  return pattern.replace("{title}", title);
+}
+
+function afterNextPaint(callback: () => void) {
+  requestAnimationFrame(() => requestAnimationFrame(callback));
+}
+
+export function useSafariWindow() {
+  const context = useAppleDesktopContext();
+
+  return {
+    minimize: context.minimizeSafari,
+    minimizeLabel: context.minimizeSafariLabel,
+  };
+}
+
+export function useFinderWindow(windowId: string, title: string) {
+  const { finderWindows, minimizeFinder, minimizeFinderLabel } = useAppleDesktopContext();
+  const finderWindow = finderWindows.find((item) => item.windowId === windowId);
+  const minimize = useCallback(
+    (element: HTMLElement) => minimizeFinder({ windowId, title, element }),
+    [minimizeFinder, title, windowId],
+  );
+
+  return {
+    minimize,
+    minimizeLabel: formatFinderMessage(minimizeFinderLabel, title),
+    phase: finderWindow?.phase ?? "open",
+  };
 }
 
 function SafariAppIcon() {
@@ -157,98 +107,244 @@ function SafariAppIcon() {
   );
 }
 
+function FinderFolderIcon() {
+  return (
+    <span aria-hidden="true" className="relative block h-10 w-12">
+      <span className="absolute inset-x-1 top-1.5 h-8 rotate-[-5deg] rounded-[0.55rem] bg-[#8dd4fa]/65 shadow-sm" />
+      <svg
+        viewBox="0 0 48 40"
+        className="absolute inset-0 size-full drop-shadow-[0_5px_7px_rgb(0_70_120/28%)]"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.5 9.5A4.5 4.5 0 0 1 8 5h10.2l4 4H40a4.5 4.5 0 0 1 4.5 4.5v18A4.5 4.5 0 0 1 40 36H8a4.5 4.5 0 0 1-4.5-4.5Z"
+          fill="#58b9ed"
+          stroke="white"
+          strokeOpacity="0.72"
+        />
+        <path d="M4 14h40v17.5A4 4 0 0 1 40 35.5H8a4 4 0 0 1-4-4Z" fill="#76cafa" />
+        <path d="M7 17h34" stroke="white" strokeOpacity="0.55" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
 type AppleDesktopProps = {
   children: ReactNode;
   messages: AppleDesktopMessages;
 };
 
 export function AppleDesktop({ children, messages }: AppleDesktopProps) {
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isSafariMinimized, setIsSafariMinimized] = useState(false);
+  const [finderWindows, setFinderWindows] = useState<FinderWindowRecord[]>([]);
   const [announcement, setAnnouncement] = useState("");
   const stageRef = useRef<HTMLDivElement>(null);
-  const dockButtonRef = useRef<HTMLButtonElement>(null);
-  const minimizeAnimationRef = useRef<Animation | null>(null);
+  const safariDockButtonRef = useRef<HTMLButtonElement>(null);
+  const safariAnimationRef = useRef<Animation | null>(null);
+  const finderAnimationsRef = useRef(new Map<string, Animation>());
+  const finderElementsRef = useRef(new Map<string, HTMLElement>());
+  const finderDockButtonsRef = useRef(new Map<string, HTMLButtonElement>());
 
   const focusSafari = useCallback(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        stageRef.current?.querySelector<HTMLElement>("#page-content")?.focus();
-      });
+    afterNextPaint(() => {
+      stageRef.current?.querySelector<HTMLElement>("#page-content")?.focus();
     });
   }, []);
 
-  const minimize = useCallback(() => {
+  const watchFinderMinimize = useCallback((windowId: string, animation: Animation) => {
+    void animation.finished
+      .then(() => {
+        if (finderAnimationsRef.current.get(windowId) === animation && animation.playbackRate > 0) {
+          setFinderWindows((current) =>
+            current.map((item) =>
+              item.windowId === windowId ? { ...item, phase: "minimized" } : item,
+            ),
+          );
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const minimizeFinder = useCallback(
+    ({ windowId, title, element }: FinderWindowRequest) => {
+      finderElementsRef.current.set(windowId, element);
+      setFinderWindows((current) => {
+        const existing = current.find((item) => item.windowId === windowId);
+
+        if (existing) {
+          return current.map((item) =>
+            item.windowId === windowId ? { ...item, title, phase: "minimizing" } : item,
+          );
+        }
+
+        return [...current, { windowId, title, phase: "minimizing" }];
+      });
+      setAnnouncement(formatFinderMessage(messages.finderMinimized, title));
+
+      afterNextPaint(() => {
+        const target = finderDockButtonsRef.current.get(windowId);
+
+        if (!target) {
+          setFinderWindows((current) => current.filter((item) => item.windowId !== windowId));
+          return;
+        }
+
+        const activeAnimation = finderAnimationsRef.current.get(windowId);
+        let animation: Animation;
+
+        if (activeAnimation && activeAnimation.playbackRate < 0) {
+          activeAnimation.playbackRate = 1;
+          activeAnimation.play();
+          animation = activeAnimation;
+        } else {
+          activeAnimation?.cancel();
+          animation = createWindowMinimizeAnimation(element, target, `finder-genie-${windowId}`);
+          finderAnimationsRef.current.set(windowId, animation);
+        }
+
+        watchFinderMinimize(windowId, animation);
+        target.focus();
+      });
+    },
+    [messages.finderMinimized, watchFinderMinimize],
+  );
+
+  const minimizeSafari = useCallback(() => {
     const stage = stageRef.current;
-    const dockButton = dockButtonRef.current;
+    const dockButton = safariDockButtonRef.current;
 
     if (!stage || !dockButton) {
       return;
     }
 
-    const activeAnimation = minimizeAnimationRef.current;
+    const activeAnimation = safariAnimationRef.current;
 
     if (activeAnimation && activeAnimation.playbackRate < 0) {
       activeAnimation.playbackRate = 1;
       activeAnimation.play();
     } else {
       activeAnimation?.cancel();
-
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const tokenDuration = parseCssDuration(
-        getComputedStyle(stage).getPropertyValue("--motion-window-minimize"),
+      safariAnimationRef.current = createWindowMinimizeAnimation(
+        stage,
+        dockButton,
+        "safari-genie-minimize",
       );
-      minimizeAnimationRef.current = stage.animate(createMinimizeKeyframes(stage, dockButton), {
-        duration: reducedMotion ? 1 : tokenDuration,
-        fill: "both",
-        id: "safari-genie-minimize",
-      });
     }
 
-    setIsMinimized(true);
+    setIsSafariMinimized(true);
     setAnnouncement(messages.safariMinimized);
     requestAnimationFrame(() => dockButton.focus());
   }, [messages.safariMinimized]);
 
-  const activateSafari = useCallback(() => {
-    if (isMinimized) {
-      setIsMinimized(false);
-      setAnnouncement(messages.safariRestored);
+  const restoreSafari = useCallback(async () => {
+    if (!isSafariMinimized) {
+      return;
+    }
 
-      const animation = minimizeAnimationRef.current;
+    setIsSafariMinimized(false);
+    setAnnouncement(messages.safariRestored);
 
-      if (animation) {
+    const animation = safariAnimationRef.current;
+
+    if (!animation) {
+      return;
+    }
+
+    animation.playbackRate = -1;
+    animation.play();
+
+    try {
+      await animation.finished;
+    } catch {
+      return;
+    }
+
+    if (safariAnimationRef.current === animation && animation.playbackRate < 0) {
+      animation.cancel();
+      safariAnimationRef.current = null;
+    }
+  }, [isSafariMinimized, messages.safariRestored]);
+
+  const restoreFinder = useCallback(
+    (finderWindow: FinderWindowRecord) => {
+      const { windowId, title } = finderWindow;
+
+      setFinderWindows((current) =>
+        current.map((item) =>
+          item.windowId === windowId ? { ...item, phase: "restoring" } : item,
+        ),
+      );
+
+      afterNextPaint(() => {
+        const animation = finderAnimationsRef.current.get(windowId);
+        const element = finderElementsRef.current.get(windowId);
+
+        const finishRestore = () => {
+          animation?.cancel();
+          finderAnimationsRef.current.delete(windowId);
+          finderElementsRef.current.delete(windowId);
+          setFinderWindows((current) => current.filter((item) => item.windowId !== windowId));
+          setAnnouncement(formatFinderMessage(messages.finderRestored, title));
+          afterNextPaint(() => element?.focus());
+        };
+
+        if (!animation) {
+          finishRestore();
+          return;
+        }
+
         animation.playbackRate = -1;
         animation.play();
         void animation.finished
           .then(() => {
-            if (minimizeAnimationRef.current === animation && animation.playbackRate < 0) {
-              animation.cancel();
-              minimizeAnimationRef.current = null;
+            if (
+              finderAnimationsRef.current.get(windowId) === animation &&
+              animation.playbackRate < 0
+            ) {
+              finishRestore();
             }
           })
           .catch(() => undefined);
-      }
-    }
+      });
+    },
+    [messages.finderRestored],
+  );
 
-    focusSafari();
-  }, [focusSafari, isMinimized, messages.safariRestored]);
+  const activateSafari = useCallback(() => {
+    void restoreSafari().finally(focusSafari);
+  }, [focusSafari, restoreSafari]);
+
+  const activateFinder = useCallback(
+    (finderWindow: FinderWindowRecord) => {
+      void restoreSafari().then(() => restoreFinder(finderWindow));
+    },
+    [restoreFinder, restoreSafari],
+  );
 
   return (
-    <SafariWindowContext.Provider value={{ minimize, minimizeLabel: messages.minimizeSafari }}>
+    <AppleDesktopContext.Provider
+      value={{
+        minimizeSafari,
+        minimizeSafariLabel: messages.minimizeSafari,
+        finderWindows,
+        minimizeFinder,
+        minimizeFinderLabel: messages.minimizeFinder,
+      }}
+    >
       <div
         data-apple-desktop
-        data-apple-desktop-state={isMinimized ? "minimized" : "open"}
+        data-apple-desktop-state={isSafariMinimized ? "minimized" : "open"}
         className={cn(
           "page-shell bg-canvas px-page-gutter text-foreground relative min-h-dvh overflow-x-hidden py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6",
-          isMinimized && "h-dvh overflow-hidden select-none",
+          isSafariMinimized && "h-dvh overflow-hidden select-none",
         )}
       >
         <div
           ref={stageRef}
           data-safari-window-stage
-          data-safari-window-state={isMinimized ? "minimized" : "open"}
-          aria-hidden={isMinimized ? true : undefined}
-          inert={isMinimized}
+          data-safari-window-state={isSafariMinimized ? "minimized" : "open"}
+          aria-hidden={isSafariMinimized ? true : undefined}
+          inert={isSafariMinimized}
           className="apple-safari-window-stage max-w-shell mx-auto"
         >
           {children}
@@ -258,16 +354,19 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
           aria-label={messages.dockLabel}
           className="apple-dock fixed inset-x-0 z-40 flex justify-center px-4"
         >
-          <div className="border-line-strong pointer-events-auto flex min-h-18 items-center rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl">
+          <div
+            data-minimized-finder-count={finderWindows.length}
+            className="border-line-strong pointer-events-auto flex min-h-18 max-w-[calc(100vw-2rem)] items-center overflow-x-auto rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl"
+          >
             <button
-              ref={dockButtonRef}
+              ref={safariDockButtonRef}
               type="button"
               onClick={activateSafari}
-              aria-label={isMinimized ? messages.restoreSafari : messages.focusSafari}
+              aria-label={isSafariMinimized ? messages.restoreSafari : messages.focusSafari}
               title={messages.safariApp}
               data-safari-dock-button
-              data-safari-state={isMinimized ? "minimized" : "open"}
-              className="group/dock focus-visible:outline-focus relative grid size-14 place-items-center rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
+              data-safari-state={isSafariMinimized ? "minimized" : "open"}
+              className="group/dock focus-visible:outline-focus relative grid size-14 shrink-0 place-items-center rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
             >
               <SafariAppIcon />
               <span
@@ -275,6 +374,45 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
                 className="absolute -bottom-1 size-1 rounded-full bg-[var(--system-chrome-text)] opacity-80"
               />
             </button>
+
+            {finderWindows.length > 0 ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="mx-1.5 h-10 w-px shrink-0 bg-[color-mix(in_srgb,var(--system-chrome-text)_22%,transparent)]"
+                />
+                <div
+                  role="group"
+                  aria-label={messages.minimizedFinderWindows}
+                  className="flex shrink-0 items-center gap-0.5"
+                >
+                  {finderWindows.map((finderWindow) => (
+                    <button
+                      key={finderWindow.windowId}
+                      ref={(element) => {
+                        if (element) {
+                          finderDockButtonsRef.current.set(finderWindow.windowId, element);
+                        } else {
+                          finderDockButtonsRef.current.delete(finderWindow.windowId);
+                        }
+                      }}
+                      type="button"
+                      onClick={() => activateFinder(finderWindow)}
+                      aria-label={formatFinderMessage(messages.restoreFinder, finderWindow.title)}
+                      title={finderWindow.title}
+                      data-finder-dock-button={finderWindow.windowId}
+                      data-finder-dock-state={finderWindow.phase}
+                      className="group/folder focus-visible:outline-focus relative flex h-16 max-w-24 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
+                    >
+                      <FinderFolderIcon />
+                      <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium text-[var(--system-chrome-text)]">
+                        {finderWindow.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
           </div>
         </nav>
 
@@ -282,6 +420,6 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
           {announcement}
         </p>
       </div>
-    </SafariWindowContext.Provider>
+    </AppleDesktopContext.Provider>
   );
 }

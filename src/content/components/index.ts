@@ -26,6 +26,11 @@ export type SiteShellContent = {
     focusSafari: string;
     safariMinimized: string;
     safariRestored: string;
+    minimizeFinder: string;
+    restoreFinder: string;
+    finderMinimized: string;
+    finderRestored: string;
+    minimizedFinderWindows: string;
   };
 };
 
