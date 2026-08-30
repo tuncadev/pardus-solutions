@@ -50,6 +50,19 @@ test("has no automatically detectable mobile Apple-workspace violations", async 
   expect(results.violations).toEqual([]);
 });
 
+test("has no automatically detectable mobile Ubuntu-workspace violations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+
+  expect(results.violations).toEqual([]);
+});
+
 test("exposes one main landmark on every workspace route", async ({ page }) => {
   for (const route of workspaceRoutes) {
     await page.goto(route);

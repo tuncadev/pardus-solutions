@@ -21,6 +21,13 @@
   --system-address: rgb(255 255 255 / 68%);
   --system-chrome-text: #262b2f;
   --system-chrome-muted: #596169;
+  --system-theme-accent: #0a84ff;
+  --system-desktop-canvas: var(--palette-canvas);
+  --system-desktop-background: radial-gradient(
+    circle at 72% -10%,
+    color-mix(in srgb, var(--palette-accent) 8%, transparent),
+    transparent 34rem
+  );
   --brand-logo-image: url("/brand/parrdus-solutions/logo-light.webp");
   --brand-logo-blend: screen;
   --brand-logo-filter: invert(1) hue-rotate(180deg) saturate(0.78);
@@ -153,6 +160,40 @@
   color-scheme: dark;
 }
 
+:root[data-system-theme="ubuntu"] {
+  --system-theme-accent: #e95420;
+  --system-desktop-canvas: #f4f2f0;
+  --system-chrome: #f7f5f4;
+  --system-chrome-soft: #f4f2f0;
+  --system-chrome-raised: #ffffff;
+  --system-address: #ffffff;
+  --system-chrome-text: #241f31;
+  --system-chrome-muted: #5e5c64;
+  --ubuntu-launcher-width: 5.5rem;
+  --system-desktop-background:
+    radial-gradient(
+      ellipse at -8% 48%,
+      #77216f 0,
+      #5e2750 10rem,
+      rgb(94 39 80 / 34%) 20rem,
+      transparent 35rem
+    ),
+    radial-gradient(circle at 86% 14%, rgb(233 84 32 / 8%), transparent 26rem),
+    linear-gradient(135deg, #ece7e5 0%, #ffffff 58%, #e7e1df 100%);
+}
+
+[data-ubuntu-top-panel],
+[data-ubuntu-browser-leading],
+[data-ubuntu-browser-controls],
+[data-ubuntu-launcher-icon],
+[data-ubuntu-launcher-label],
+[data-ubuntu-launcher-shortcuts],
+[data-ubuntu-launcher-apps],
+[data-ubuntu-files-title],
+[data-ubuntu-files-controls] {
+  display: none;
+}
+
 @theme inline {
   --color-canvas: var(--palette-canvas);
   --color-background: var(--palette-background);
@@ -262,7 +303,7 @@
 
 html {
   min-width: 320px;
-  background: var(--palette-canvas);
+  background: var(--system-desktop-canvas);
   color: var(--palette-foreground);
   text-rendering: optimizeLegibility;
 }
@@ -270,14 +311,336 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--palette-canvas);
-  background-image: radial-gradient(
-    circle at 72% -10%,
-    color-mix(in srgb, var(--palette-accent) 8%, transparent),
-    transparent 34rem
-  );
+  background-color: var(--system-desktop-canvas);
+  background-image: var(--system-desktop-background);
   color: var(--palette-foreground);
   font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
+.system-desktop {
+  background-color: var(--system-desktop-canvas);
+  background-image: var(--system-desktop-background);
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-top-panel] {
+  display: flex;
+  background: #5e2750;
+  box-shadow: inset 0 -1px rgb(255 255 255 / 12%);
+}
+
+:root[data-system-theme="ubuntu"] [data-apple-browser-controls],
+:root[data-system-theme="ubuntu"] [data-apple-browser-new-tab] {
+  display: none;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-browser-leading],
+:root[data-system-theme="ubuntu"] [data-ubuntu-browser-controls] {
+  display: flex;
+}
+
+:root[data-system-theme="ubuntu"] .system-desktop {
+  padding: calc(1.75rem + 0.75rem) 0.75rem 5.75rem;
+}
+
+:root[data-system-theme="ubuntu"] .apple-safari-window-stage {
+  max-width: none;
+  margin: 0;
+}
+
+:root[data-system-theme="ubuntu"] .workspace-shell {
+  min-height: calc(100dvh - 1.75rem - 1.5rem - 5rem);
+  overflow: hidden;
+  border-color: #d4d0cc;
+  border-radius: 0.625rem;
+  box-shadow:
+    0 1.25rem 3.5rem rgb(36 31 49 / 22%),
+    0 0.125rem 0.375rem rgb(36 31 49 / 18%);
+}
+
+:root[data-system-theme="ubuntu"] .browser-primary-toolbar {
+  min-height: 3.25rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  border-bottom: 1px solid #dedad7;
+}
+
+:root[data-system-theme="ubuntu"] [data-browser-tab-strip] {
+  min-height: 2.75rem;
+  gap: 0;
+  padding: 0.375rem 0.5rem 0;
+  border-top: 0;
+  border-bottom: 1px solid #d7d3d0;
+  background: #efedeb;
+}
+
+:root[data-system-theme="ubuntu"] [data-workspace-tab] {
+  min-height: 2.375rem;
+  border-color: transparent;
+  border-right-color: #d7d3d0;
+  border-radius: 0.375rem 0.375rem 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-system-theme="ubuntu"] [data-workspace-tab]:hover {
+  background: rgb(255 255 255 / 55%);
+}
+
+:root[data-system-theme="ubuntu"] [data-workspace-tab][aria-current="page"] {
+  position: relative;
+  border-color: #d7d3d0;
+  border-bottom-color: #ffffff;
+  background: #ffffff;
+  color: #241f31;
+  box-shadow: 0 -1px 2px rgb(36 31 49 / 5%);
+}
+
+:root[data-system-theme="ubuntu"] [data-workspace-tab][aria-current="page"]::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #e95420;
+  content: "";
+}
+
+:root[data-system-theme="ubuntu"] .workspace-header > :last-child {
+  border-top-color: #dedad7;
+}
+
+:root[data-system-theme="ubuntu"] [data-system-launcher] {
+  inset: auto 0 0;
+  height: 5rem;
+  padding: 0.35rem max(0.5rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom))
+    max(0.5rem, env(safe-area-inset-left));
+  background: linear-gradient(90deg, #4c193f, #5e2750 55%, #6a2b59);
+  box-shadow: inset 0 1px rgb(255 255 255 / 13%);
+}
+
+:root[data-system-theme="ubuntu"] [data-system-launcher-tray] {
+  width: 100%;
+  min-height: 0;
+  max-width: 100%;
+  flex-direction: row;
+  gap: 0.2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-system-theme="ubuntu"] [data-apple-launcher-icon] {
+  display: none;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-icon] {
+  display: inline-grid;
+}
+
+:root[data-system-theme="ubuntu"] [data-safari-dock-button] {
+  display: flex;
+  width: 4.25rem;
+  height: 4.25rem;
+  flex-direction: column;
+  gap: 0.125rem;
+  border-radius: 0.75rem;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-label] {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: #ffffff;
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  line-height: 0.75rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-system-theme="ubuntu"] [data-launcher-running-indicator] {
+  inset: auto auto 0 50%;
+  width: 1.75rem;
+  height: 0.1875rem;
+  border-radius: 999px;
+  background: #e95420;
+  transform: translateX(-50%);
+  opacity: 1;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcuts] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut][aria-current="page"] {
+  background: rgb(255 255 255 / 14%);
+  box-shadow: inset 0 -3px #e95420;
+}
+
+:root[data-system-theme="ubuntu"] [data-launcher-separator] {
+  width: 1px;
+  height: 2.75rem;
+  margin: 0 0.3rem;
+  background: rgb(255 255 255 / 24%);
+}
+
+:root[data-system-theme="ubuntu"] [data-minimized-window-group] {
+  flex-direction: row;
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-dock-button] {
+  border-radius: 0.75rem;
+  color: #ffffff;
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-dock-button] > :last-child {
+  color: #ffffff;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-apps] {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, 0.35rem);
+  place-content: center;
+  gap: 0.28rem;
+  margin-left: auto;
+  border-radius: 0.55rem;
+  background: rgb(255 255 255 / 8%);
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-launcher-apps] > span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-window] {
+  border-color: #cbc6c2;
+  border-radius: 0.625rem;
+  box-shadow:
+    0 0.75rem 2rem rgb(36 31 49 / 18%),
+    0 0.125rem 0.25rem rgb(36 31 49 / 12%);
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-titlebar] {
+  display: flex;
+  min-height: 2.75rem;
+  padding: 0 0.5rem 0 0.875rem;
+  border-color: #dedad7;
+  background: #f7f5f4;
+}
+
+:root[data-system-theme="ubuntu"] [data-apple-files-controls],
+:root[data-system-theme="ubuntu"] [data-apple-files-title],
+:root[data-system-theme="ubuntu"] [data-apple-files-toolbar] {
+  display: none;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-files-title],
+:root[data-system-theme="ubuntu"] [data-ubuntu-files-controls] {
+  display: flex;
+}
+
+:root[data-system-theme="ubuntu"] [data-ubuntu-files-title] {
+  flex: 1 1 auto;
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-toolbar] {
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-sidebar] {
+  border-color: color-mix(in srgb, var(--palette-line) 82%, #dedad7);
+}
+
+:root[data-system-theme="ubuntu"] [data-finder-window] > :last-child {
+  min-height: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  :root[data-system-theme="ubuntu"] .browser-primary-toolbar {
+    grid-template-columns: 9rem minmax(18rem, 1fr) 9rem;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root[data-system-theme="ubuntu"] .system-desktop {
+    padding: calc(1.75rem + 0.75rem) 0.75rem 0.75rem calc(var(--ubuntu-launcher-width) + 0.75rem);
+  }
+
+  :root[data-system-theme="ubuntu"] .workspace-shell {
+    min-height: calc(100dvh - 1.75rem - 1.5rem);
+  }
+
+  :root[data-system-theme="ubuntu"] [data-system-launcher] {
+    inset: 1.75rem auto 0 0;
+    width: var(--ubuntu-launcher-width);
+    height: auto;
+    padding: 0.625rem 0.4rem max(0.625rem, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #4c193f, #5e2750 46%, #3c1232);
+    box-shadow: inset -1px 0 rgb(255 255 255 / 13%);
+  }
+
+  :root[data-system-theme="ubuntu"] [data-system-launcher-tray] {
+    height: 100%;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcuts],
+  :root[data-system-theme="ubuntu"] [data-minimized-window-group] {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut],
+  :root[data-system-theme="ubuntu"] [data-finder-dock-button] {
+    width: 100%;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-shortcut][aria-current="page"] {
+    box-shadow: inset 3px 0 #e95420;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-launcher-running-indicator] {
+    inset: 50% auto auto -0.35rem;
+    width: 0.1875rem;
+    height: 1.75rem;
+    transform: translateY(-50%);
+  }
+
+  :root[data-system-theme="ubuntu"] [data-launcher-separator] {
+    width: 2.75rem;
+    height: 1px;
+    margin: 0.3rem auto;
+  }
+
+  :root[data-system-theme="ubuntu"] [data-ubuntu-launcher-apps] {
+    margin: auto auto 0;
+  }
+}
+
+@media (max-width: 520px) {
+  :root[data-system-theme="ubuntu"] [data-ubuntu-top-panel] time {
+    display: none;
+  }
 }
 
 button,

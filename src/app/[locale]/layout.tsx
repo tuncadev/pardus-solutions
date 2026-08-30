@@ -9,6 +9,7 @@ import { siteConfig } from "@/content/site";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { localeLanguageTags, routing } from "@/i18n/routing";
 import { defaultPalette, paletteInitScript } from "@/lib/palettes";
+import { defaultSystemTheme, systemThemeInitScript } from "@/lib/system-themes";
 import "@/app/globals.css";
 
 type LocaleLayoutProps = Readonly<{
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       lang={localeLanguageTags[locale]}
       className={fontVariables}
       data-palette={defaultPalette}
+      data-system-theme={defaultSystemTheme}
       suppressHydrationWarning
     >
       <head>
@@ -59,6 +61,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
         <Script id="palette-init" strategy="beforeInteractive">
           {paletteInitScript}
+        </Script>
+        <Script id="system-theme-init" strategy="beforeInteractive">
+          {systemThemeInitScript}
         </Script>
       </body>
     </html>

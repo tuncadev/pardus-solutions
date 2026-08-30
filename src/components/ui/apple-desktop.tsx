@@ -1,22 +1,47 @@
 "use client";
 
 import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from "react";
+import { FirefoxMark } from "@/components/ui/firefox-mark";
+import { UbuntuFolderIcon } from "@/components/ui/ubuntu-folder-icon";
 import { cn } from "@/lib/cn";
 import { createWindowMinimizeAnimation } from "@/lib/window-minimize-animation";
+import { UbuntuTopPanel, type UbuntuTopPanelMessages } from "@/components/ui/ubuntu-top-panel";
+import { useSystemTheme } from "@/components/ui/use-system-theme";
+import { Link } from "@/i18n/navigation";
+import type { AppPathname } from "@/i18n/metadata";
 
 export type AppleDesktopMessages = {
   dockLabel: string;
+  ubuntuLauncherLabel: string;
+  launcherShortcuts: string;
   safariApp: string;
+  firefoxApp: string;
   minimizeSafari: string;
+  minimizeFirefox: string;
   restoreSafari: string;
+  restoreFirefox: string;
   focusSafari: string;
+  focusFirefox: string;
   safariMinimized: string;
+  firefoxMinimized: string;
   safariRestored: string;
+  firefoxRestored: string;
   minimizeFinder: string;
   restoreFinder: string;
+  restoreFiles: string;
   finderMinimized: string;
+  filesMinimized: string;
   finderRestored: string;
+  filesRestored: string;
   minimizedFinderWindows: string;
+  minimizedFilesWindows: string;
+};
+
+export type UbuntuLauncherItem = {
+  id: string;
+  label: string;
+  href: AppPathname;
+  active: boolean;
 };
 
 export type FinderWindowPhase = "open" | "minimizing" | "minimized" | "restoring";
@@ -132,9 +157,18 @@ function FinderFolderIcon() {
 type AppleDesktopProps = {
   children: ReactNode;
   messages: AppleDesktopMessages;
+  ubuntuTopPanelMessages: UbuntuTopPanelMessages;
+  ubuntuLauncherItems: UbuntuLauncherItem[];
 };
 
-export function AppleDesktop({ children, messages }: AppleDesktopProps) {
+export function AppleDesktop({
+  children,
+  messages,
+  ubuntuTopPanelMessages,
+  ubuntuLauncherItems,
+}: AppleDesktopProps) {
+  const systemTheme = useSystemTheme();
+  const isUbuntu = systemTheme === "ubuntu";
   const [isSafariMinimized, setIsSafariMinimized] = useState(false);
   const [finderWindows, setFinderWindows] = useState<FinderWindowRecord[]>([]);
   const [announcement, setAnnouncement] = useState("");
@@ -179,7 +213,9 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
 
         return [...current, { windowId, title, phase: "minimizing" }];
       });
-      setAnnouncement(formatFinderMessage(messages.finderMinimized, title));
+      setAnnouncement(
+        formatFinderMessage(isUbuntu ? messages.filesMinimized : messages.finderMinimized, title),
+      );
 
       afterNextPaint(() => {
         const target = finderDockButtonsRef.current.get(windowId);
@@ -206,7 +242,7 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
         target.focus();
       });
     },
-    [messages.finderMinimized, watchFinderMinimize],
+    [isUbuntu, messages.filesMinimized, messages.finderMinimized, watchFinderMinimize],
   );
 
   const minimizeSafari = useCallback(() => {
@@ -232,9 +268,9 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
     }
 
     setIsSafariMinimized(true);
-    setAnnouncement(messages.safariMinimized);
+    setAnnouncement(isUbuntu ? messages.firefoxMinimized : messages.safariMinimized);
     requestAnimationFrame(() => dockButton.focus());
-  }, [messages.safariMinimized]);
+  }, [isUbuntu, messages.firefoxMinimized, messages.safariMinimized]);
 
   const restoreSafari = useCallback(async () => {
     if (!isSafariMinimized) {
@@ -242,7 +278,7 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
     }
 
     setIsSafariMinimized(false);
-    setAnnouncement(messages.safariRestored);
+    setAnnouncement(isUbuntu ? messages.firefoxRestored : messages.safariRestored);
 
     const animation = safariAnimationRef.current;
 
@@ -263,7 +299,7 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
       animation.cancel();
       safariAnimationRef.current = null;
     }
-  }, [isSafariMinimized, messages.safariRestored]);
+  }, [isSafariMinimized, isUbuntu, messages.firefoxRestored, messages.safariRestored]);
 
   const restoreFinder = useCallback(
     (finderWindow: FinderWindowRecord) => {
@@ -284,7 +320,9 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
           finderAnimationsRef.current.delete(windowId);
           finderElementsRef.current.delete(windowId);
           setFinderWindows((current) => current.filter((item) => item.windowId !== windowId));
-          setAnnouncement(formatFinderMessage(messages.finderRestored, title));
+          setAnnouncement(
+            formatFinderMessage(isUbuntu ? messages.filesRestored : messages.finderRestored, title),
+          );
           afterNextPaint(() => element?.focus());
         };
 
@@ -307,7 +345,7 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
           .catch(() => undefined);
       });
     },
-    [messages.finderRestored],
+    [isUbuntu, messages.filesRestored, messages.finderRestored],
   );
 
   const activateSafari = useCallback(() => {
@@ -325,7 +363,7 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
     <AppleDesktopContext.Provider
       value={{
         minimizeSafari,
-        minimizeSafariLabel: messages.minimizeSafari,
+        minimizeSafariLabel: isUbuntu ? messages.minimizeFirefox : messages.minimizeSafari,
         finderWindows,
         minimizeFinder,
         minimizeFinderLabel: messages.minimizeFinder,
@@ -333,12 +371,15 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
     >
       <div
         data-apple-desktop
+        data-system-desktop
         data-apple-desktop-state={isSafariMinimized ? "minimized" : "open"}
         className={cn(
-          "page-shell bg-canvas px-page-gutter text-foreground relative min-h-dvh overflow-x-hidden py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6",
+          "system-desktop page-shell px-page-gutter text-foreground relative min-h-dvh overflow-x-hidden py-3 transition-colors duration-150 motion-reduce:transition-none sm:py-6",
           isSafariMinimized && "h-dvh overflow-hidden select-none",
         )}
       >
+        <UbuntuTopPanel messages={ubuntuTopPanelMessages} />
+
         <div
           ref={stageRef}
           data-safari-window-stage
@@ -351,39 +392,86 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
         </div>
 
         <nav
-          aria-label={messages.dockLabel}
+          aria-label={isUbuntu ? messages.ubuntuLauncherLabel : messages.dockLabel}
+          data-system-launcher
           className="apple-dock fixed inset-x-0 z-40 flex justify-center px-4"
         >
           <div
             data-minimized-finder-count={finderWindows.length}
+            data-system-launcher-tray
             className="border-line-strong pointer-events-auto flex min-h-18 max-w-[calc(100vw-2rem)] items-center overflow-x-auto rounded-[1.55rem] border bg-[color-mix(in_srgb,var(--system-chrome)_68%,transparent)] px-2.5 py-2 shadow-[0_16px_38px_rgb(0_0_0/35%),inset_0_1px_rgb(255_255_255/65%)] backdrop-blur-2xl"
           >
             <button
               ref={safariDockButtonRef}
               type="button"
               onClick={activateSafari}
-              aria-label={isSafariMinimized ? messages.restoreSafari : messages.focusSafari}
-              title={messages.safariApp}
+              aria-label={
+                isSafariMinimized
+                  ? isUbuntu
+                    ? messages.restoreFirefox
+                    : messages.restoreSafari
+                  : isUbuntu
+                    ? messages.focusFirefox
+                    : messages.focusSafari
+              }
+              title={isUbuntu ? messages.firefoxApp : messages.safariApp}
               data-safari-dock-button
               data-safari-state={isSafariMinimized ? "minimized" : "open"}
               className="group/dock focus-visible:outline-focus relative grid size-14 shrink-0 place-items-center rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
             >
-              <SafariAppIcon />
+              <span data-apple-launcher-icon>
+                <SafariAppIcon />
+              </span>
+              <span
+                data-ubuntu-launcher-icon
+                aria-hidden="true"
+                className="grid size-12 place-items-center rounded-xl bg-[linear-gradient(145deg,#ffffff,#e9e5e2)] shadow-[0_5px_12px_rgb(0_0_0/30%),inset_0_1px_rgb(255_255_255)]"
+              >
+                <FirefoxMark className="size-10" />
+              </span>
               <span
                 aria-hidden="true"
+                data-launcher-running-indicator
                 className="absolute -bottom-1 size-1 rounded-full bg-[var(--system-chrome-text)] opacity-80"
               />
+              <span data-ubuntu-launcher-label>{messages.firefoxApp}</span>
             </button>
+
+            <div
+              data-ubuntu-launcher-shortcuts
+              role="group"
+              aria-label={messages.launcherShortcuts}
+            >
+              {ubuntuLauncherItems.map((item) => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  aria-current={item.active ? "page" : undefined}
+                  title={item.label}
+                  data-ubuntu-launcher-shortcut={item.id}
+                  className="focus-visible:outline-focus relative flex h-16 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-white transition-colors duration-150 hover:bg-white/12 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
+                >
+                  <UbuntuFolderIcon />
+                  <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium">
+                    {item.label}
+                  </span>
+                </Link>
+              ))}
+            </div>
 
             {finderWindows.length > 0 ? (
               <>
                 <span
                   aria-hidden="true"
+                  data-launcher-separator
                   className="mx-1.5 h-10 w-px shrink-0 bg-[color-mix(in_srgb,var(--system-chrome-text)_22%,transparent)]"
                 />
                 <div
                   role="group"
-                  aria-label={messages.minimizedFinderWindows}
+                  aria-label={
+                    isUbuntu ? messages.minimizedFilesWindows : messages.minimizedFinderWindows
+                  }
+                  data-minimized-window-group
                   className="flex shrink-0 items-center gap-0.5"
                 >
                   {finderWindows.map((finderWindow) => (
@@ -398,13 +486,21 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
                       }}
                       type="button"
                       onClick={() => activateFinder(finderWindow)}
-                      aria-label={formatFinderMessage(messages.restoreFinder, finderWindow.title)}
+                      aria-label={formatFinderMessage(
+                        isUbuntu ? messages.restoreFiles : messages.restoreFinder,
+                        finderWindow.title,
+                      )}
                       title={finderWindow.title}
                       data-finder-dock-button={finderWindow.windowId}
                       data-finder-dock-state={finderWindow.phase}
                       className="group/folder focus-visible:outline-focus relative flex h-16 max-w-24 min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 active:translate-y-0 motion-reduce:transition-none"
                     >
-                      <FinderFolderIcon />
+                      <span data-apple-launcher-icon>
+                        <FinderFolderIcon />
+                      </span>
+                      <span data-ubuntu-launcher-icon>
+                        <UbuntuFolderIcon />
+                      </span>
                       <span className="w-full truncate text-center font-sans text-[0.5625rem] leading-3 font-medium text-[var(--system-chrome-text)]">
                         {finderWindow.title}
                       </span>
@@ -413,6 +509,12 @@ export function AppleDesktop({ children, messages }: AppleDesktopProps) {
                 </div>
               </>
             ) : null}
+
+            <span data-ubuntu-launcher-apps aria-hidden="true">
+              {Array.from({ length: 9 }, (_, index) => (
+                <span key={index} />
+              ))}
+            </span>
           </div>
         </nav>
 

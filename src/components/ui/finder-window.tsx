@@ -2,6 +2,8 @@
 
 import { type ReactNode, useCallback, useRef } from "react";
 import { useFinderWindow } from "@/components/ui/apple-desktop";
+import { UbuntuFilesControls } from "@/components/ui/ubuntu-files-controls";
+import { UbuntuFolderIcon } from "@/components/ui/ubuntu-folder-icon";
 import { WindowMinimizeButton } from "@/components/ui/window-minimize-button";
 import { WindowControls } from "@/components/ui/window-controls";
 import { cn } from "@/lib/cn";
@@ -15,6 +17,16 @@ type FinderWindowProps = {
   footer?: ReactNode;
   className?: string;
 };
+
+function getUbuntuPath(windowId: string) {
+  const path = windowId
+    .replace(/^homepage-/, "")
+    .replace(/^workspace-/, "")
+    .replace(/[^a-z0-9-]+/gi, "-")
+    .replace(/^-|-$/g, "");
+
+  return `~/portfolio/${path || "home"}`;
+}
 
 export function FinderWindow({
   windowId,
@@ -49,8 +61,11 @@ export function FinderWindow({
         className,
       )}
     >
-      <div className="border-line bg-surface-raised grid min-h-13 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center border-b px-3 sm:grid-cols-[10.5rem_minmax(0,1fr)_10.5rem] sm:px-4">
-        <div className="flex items-center gap-5">
+      <div
+        data-finder-titlebar
+        className="border-line bg-surface-raised grid min-h-13 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center border-b px-3 sm:grid-cols-[10.5rem_minmax(0,1fr)_10.5rem] sm:px-4"
+      >
+        <div data-apple-files-controls className="flex items-center gap-5">
           <WindowControls
             minimizeControl={
               <WindowMinimizeButton
@@ -70,7 +85,21 @@ export function FinderWindow({
           </span>
         </div>
 
-        <p className="flex min-w-0 items-center justify-center gap-2 text-center font-sans text-xs font-semibold">
+        <div data-ubuntu-files-title className="min-w-0 items-center gap-2">
+          <UbuntuFolderIcon className="h-5 w-6 shrink-0" />
+          <span className="shrink-0 font-sans text-xs font-semibold text-[#241f31]">{title}</span>
+          <span
+            translate="no"
+            className="truncate font-mono text-[0.6875rem] font-medium text-[#c2410c]"
+          >
+            {getUbuntuPath(windowId)}
+          </span>
+        </div>
+
+        <p
+          data-apple-files-title
+          className="flex min-w-0 items-center justify-center gap-2 text-center font-sans text-xs font-semibold"
+        >
           <span
             aria-hidden="true"
             className="grid h-3.5 w-4.5 shrink-0 place-items-center rounded-[0.2rem] bg-[#6da9d0] text-[0.4rem] text-white"
@@ -80,31 +109,42 @@ export function FinderWindow({
           <span className="truncate">{title}</span>
         </p>
 
-        <div className="flex justify-end gap-1.5">
-          {toolbar ?? (
-            <>
-              <span
-                className="border-line text-muted hidden size-8 place-items-center rounded-lg border text-xs sm:grid"
-                aria-hidden="true"
-              >
-                ▦
-              </span>
-              <span
-                className="border-line text-muted grid size-8 place-items-center rounded-lg border text-xs tracking-[0.1em]"
-                aria-hidden="true"
-              >
-                •••
-              </span>
-            </>
-          )}
+        <div data-finder-toolbar className="flex justify-end gap-1.5">
+          <span data-apple-files-toolbar className="contents">
+            {toolbar ?? (
+              <>
+                <span
+                  className="border-line text-muted hidden size-8 place-items-center rounded-lg border text-xs sm:grid"
+                  aria-hidden="true"
+                >
+                  ▦
+                </span>
+                <span
+                  className="border-line text-muted grid size-8 place-items-center rounded-lg border text-xs tracking-[0.1em]"
+                  aria-hidden="true"
+                >
+                  •••
+                </span>
+              </>
+            )}
+          </span>
+          <UbuntuFilesControls
+            label={minimizeLabel}
+            onMinimize={handleMinimize}
+            target={windowId}
+          />
         </div>
       </div>
 
       <div className={cn("min-w-0", sidebar && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]")}>
         {sidebar ? (
-          <aside className="border-line bg-surface hidden border-r lg:block">{sidebar}</aside>
+          <aside data-finder-sidebar className="border-line bg-surface hidden border-r lg:block">
+            {sidebar}
+          </aside>
         ) : null}
-        <div className="min-w-0">{children}</div>
+        <div data-finder-content className="min-w-0">
+          {children}
+        </div>
       </div>
 
       {footer ? (

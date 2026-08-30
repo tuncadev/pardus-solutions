@@ -5,76 +5,140 @@
       "skipLink": "Skip to content",
       "workspaceNavigation": "Workspace pages",
       "pageMenu": "Page menu",
+      "ubuntuTopPanel": {
+        "activities": "Activities",
+        "browserName": "Firefox Web Browser"
+      },
       "appleDesktop": {
         "dockLabel": "Apple Dock",
+        "ubuntuLauncherLabel": "Ubuntu launcher",
+        "launcherShortcuts": "Workspace folders",
         "safariApp": "Safari",
+        "firefoxApp": "Firefox",
         "minimizeSafari": "Minimize Safari",
+        "minimizeFirefox": "Minimize Firefox",
         "restoreSafari": "Restore Safari",
+        "restoreFirefox": "Restore Firefox",
         "focusSafari": "Focus Safari",
+        "focusFirefox": "Focus Firefox",
         "safariMinimized": "Safari minimized to the Dock",
+        "firefoxMinimized": "Firefox minimized to the launcher",
         "safariRestored": "Safari restored from the Dock",
+        "firefoxRestored": "Firefox restored from the launcher",
         "minimizeFinder": "Minimize {title}",
         "restoreFinder": "Restore {title} from the Dock",
+        "restoreFiles": "Restore {title} from the launcher",
         "finderMinimized": "{title} minimized to the Dock",
+        "filesMinimized": "{title} minimized to the launcher",
         "finderRestored": "{title} restored from the Dock",
-        "minimizedFinderWindows": "Minimized Finder windows"
+        "filesRestored": "{title} restored from the launcher",
+        "minimizedFinderWindows": "Minimized Finder windows",
+        "minimizedFilesWindows": "Minimized Files windows"
       }
     },
     "uk": {
       "skipLink": "Перейти до вмісту",
       "workspaceNavigation": "Сторінки робочого простору",
       "pageMenu": "Меню сторінок",
+      "ubuntuTopPanel": {
+        "activities": "Діяльність",
+        "browserName": "Веббраузер Firefox"
+      },
       "appleDesktop": {
         "dockLabel": "Док Apple",
+        "ubuntuLauncherLabel": "Панель запуску Ubuntu",
+        "launcherShortcuts": "Папки робочого простору",
         "safariApp": "Safari",
+        "firefoxApp": "Firefox",
         "minimizeSafari": "Згорнути Safari",
+        "minimizeFirefox": "Згорнути Firefox",
         "restoreSafari": "Відновити Safari",
+        "restoreFirefox": "Відновити Firefox",
         "focusSafari": "Перейти до Safari",
+        "focusFirefox": "Перейти до Firefox",
         "safariMinimized": "Safari згорнуто в Док",
+        "firefoxMinimized": "Firefox згорнуто на панель запуску",
         "safariRestored": "Safari відновлено з Дока",
+        "firefoxRestored": "Firefox відновлено з панелі запуску",
         "minimizeFinder": "Згорнути {title}",
         "restoreFinder": "Відновити {title} з Дока",
+        "restoreFiles": "Відновити {title} з панелі запуску",
         "finderMinimized": "{title} згорнуто в Док",
+        "filesMinimized": "{title} згорнуто на панель запуску",
         "finderRestored": "{title} відновлено з Дока",
-        "minimizedFinderWindows": "Згорнуті вікна Finder"
+        "filesRestored": "{title} відновлено з панелі запуску",
+        "minimizedFinderWindows": "Згорнуті вікна Finder",
+        "minimizedFilesWindows": "Згорнуті вікна Files"
       }
     },
     "tr": {
       "skipLink": "İçeriğe geç",
       "workspaceNavigation": "Çalışma alanı sayfaları",
       "pageMenu": "Sayfa menüsü",
+      "ubuntuTopPanel": {
+        "activities": "Etkinlikler",
+        "browserName": "Firefox Web Tarayıcısı"
+      },
       "appleDesktop": {
         "dockLabel": "Apple Dock",
+        "ubuntuLauncherLabel": "Ubuntu başlatıcısı",
+        "launcherShortcuts": "Çalışma alanı klasörleri",
         "safariApp": "Safari",
+        "firefoxApp": "Firefox",
         "minimizeSafari": "Safari'yi simge durumuna küçült",
+        "minimizeFirefox": "Firefox'u simge durumuna küçült",
         "restoreSafari": "Safari'yi geri yükle",
+        "restoreFirefox": "Firefox'u geri yükle",
         "focusSafari": "Safari'ye odaklan",
+        "focusFirefox": "Firefox'a odaklan",
         "safariMinimized": "Safari Dock'a küçültüldü",
+        "firefoxMinimized": "Firefox başlatıcıya küçültüldü",
         "safariRestored": "Safari Dock'tan geri yüklendi",
+        "firefoxRestored": "Firefox başlatıcıdan geri yüklendi",
         "minimizeFinder": "{title} penceresini simge durumuna küçült",
         "restoreFinder": "{title} penceresini Dock'tan geri yükle",
+        "restoreFiles": "{title} penceresini başlatıcıdan geri yükle",
         "finderMinimized": "{title} Dock'a küçültüldü",
+        "filesMinimized": "{title} başlatıcıya küçültüldü",
         "finderRestored": "{title} Dock'tan geri yüklendi",
-        "minimizedFinderWindows": "Simge durumuna küçültülmüş Finder pencereleri"
+        "filesRestored": "{title} başlatıcıdan geri yüklendi",
+        "minimizedFinderWindows": "Simge durumuna küçültülmüş Finder pencereleri",
+        "minimizedFilesWindows": "Simge durumuna küçültülmüş Files pencereleri"
       }
     },
     "uk-ru": {
       "skipLink": "Перейти к содержимому",
       "workspaceNavigation": "Страницы рабочего пространства",
       "pageMenu": "Меню страниц",
+      "ubuntuTopPanel": {
+        "activities": "Действия",
+        "browserName": "Веб-браузер Firefox"
+      },
       "appleDesktop": {
         "dockLabel": "Док Apple",
+        "ubuntuLauncherLabel": "Панель запуска Ubuntu",
+        "launcherShortcuts": "Папки рабочего пространства",
         "safariApp": "Safari",
+        "firefoxApp": "Firefox",
         "minimizeSafari": "Свернуть Safari",
+        "minimizeFirefox": "Свернуть Firefox",
         "restoreSafari": "Восстановить Safari",
+        "restoreFirefox": "Восстановить Firefox",
         "focusSafari": "Перейти к Safari",
+        "focusFirefox": "Перейти к Firefox",
         "safariMinimized": "Safari свернут в Док",
+        "firefoxMinimized": "Firefox свернут на панель запуска",
         "safariRestored": "Safari восстановлен из Дока",
+        "firefoxRestored": "Firefox восстановлен с панели запуска",
         "minimizeFinder": "Свернуть {title}",
         "restoreFinder": "Восстановить {title} из Дока",
+        "restoreFiles": "Восстановить {title} с панели запуска",
         "finderMinimized": "{title} свернуто в Док",
+        "filesMinimized": "{title} свернуто на панель запуска",
         "finderRestored": "{title} восстановлено из Дока",
-        "minimizedFinderWindows": "Свернутые окна Finder"
+        "filesRestored": "{title} восстановлено с панели запуска",
+        "minimizedFinderWindows": "Свернутые окна Finder",
+        "minimizedFilesWindows": "Свернутые окна Files"
       }
     }
   }

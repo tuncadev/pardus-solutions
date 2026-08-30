@@ -8,6 +8,7 @@ import { getLocalizedContent, type LocalizedContent } from "@/content/localizati
 import type { WorkspacePageId } from "@/content/pages";
 import type { AppLocale } from "@/i18n/routing";
 import type { PaletteId } from "@/lib/palettes";
+import type { SystemThemeId } from "@/lib/system-themes";
 
 type LocalizedDefinition<T> = {
   id: string;
@@ -18,19 +19,35 @@ export type SiteShellContent = {
   skipLink: string;
   workspaceNavigation: string;
   pageMenu: string;
+  ubuntuTopPanel: {
+    activities: string;
+    browserName: string;
+  };
   appleDesktop: {
     dockLabel: string;
+    ubuntuLauncherLabel: string;
+    launcherShortcuts: string;
     safariApp: string;
+    firefoxApp: string;
     minimizeSafari: string;
+    minimizeFirefox: string;
     restoreSafari: string;
+    restoreFirefox: string;
     focusSafari: string;
+    focusFirefox: string;
     safariMinimized: string;
+    firefoxMinimized: string;
     safariRestored: string;
+    firefoxRestored: string;
     minimizeFinder: string;
     restoreFinder: string;
+    restoreFiles: string;
     finderMinimized: string;
+    filesMinimized: string;
     finderRestored: string;
+    filesRestored: string;
     minimizedFinderWindows: string;
+    minimizedFilesWindows: string;
   };
 };
 
@@ -47,11 +64,10 @@ export type PaletteSwitcherContent = {
   palettes: Record<PaletteId, string>;
 };
 
-export type SystemThemeId = "apple" | "ubuntu" | "windows";
-
 export type SystemThemeSwitcherContent = {
   legend: string;
   activeLabel: string;
+  useLabel: string;
   unavailableLabel: string;
   systems: Record<SystemThemeId, string>;
 };

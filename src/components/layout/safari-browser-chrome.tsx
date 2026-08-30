@@ -6,7 +6,9 @@ import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import type { SystemThemeSwitcherMessages } from "@/components/ui/system-theme-switcher";
 import { SystemThemeSwitcher } from "@/components/ui/system-theme-switcher";
 import { SafariMinimizeButton } from "@/components/ui/safari-minimize-button";
+import { FirefoxMark } from "@/components/ui/firefox-mark";
 import { WindowControls } from "@/components/ui/window-controls";
+import { UbuntuBrowserControls } from "@/components/ui/ubuntu-browser-controls";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import { siteConfig } from "@/content/site";
 import type { AppLocale } from "@/i18n/routing";
@@ -33,9 +35,9 @@ export function SafariBrowserChrome({
   const addressPath = currentPage.route === "/" ? "" : currentPage.route;
 
   return (
-    <div className="workspace-header text-[var(--system-chrome-text)]">
-      <div className="bg-system-chrome grid min-h-14 grid-cols-[5.25rem_minmax(0,1fr)_3rem] items-center gap-2 px-3 sm:grid-cols-[9rem_minmax(18rem,34rem)_9rem] sm:gap-4 sm:px-4">
-        <div className="flex items-center gap-3">
+    <div data-browser-chrome className="workspace-header text-[var(--system-chrome-text)]">
+      <div className="browser-primary-toolbar bg-system-chrome grid min-h-14 grid-cols-[5.25rem_minmax(0,1fr)_3rem] items-center gap-2 px-3 sm:grid-cols-[9rem_minmax(18rem,34rem)_9rem] sm:gap-4 sm:px-4">
+        <div data-apple-browser-controls className="flex items-center gap-3">
           <WindowControls minimizeControl={<SafariMinimizeButton />} />
           <span className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             <span className="bg-system-chrome-raised grid size-8 place-items-center rounded-lg border border-black/10 text-lg">
@@ -44,6 +46,28 @@ export function SafariBrowserChrome({
             <span className="bg-system-chrome-raised grid size-8 place-items-center rounded-lg border border-black/10 text-lg">
               ›
             </span>
+          </span>
+        </div>
+
+        <div data-ubuntu-browser-leading className="items-center gap-1">
+          <FirefoxMark className="mr-1 size-6 shrink-0" />
+          <span
+            aria-hidden="true"
+            className="grid size-8 place-items-center rounded-lg text-lg hover:bg-black/7"
+          >
+            ‹
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden size-8 place-items-center rounded-lg text-lg hover:bg-black/7 sm:grid"
+          >
+            ›
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden size-8 place-items-center rounded-lg text-sm hover:bg-black/7 sm:grid"
+          >
+            ↻
           </span>
         </div>
 
@@ -63,11 +87,13 @@ export function SafariBrowserChrome({
           <span className="truncate">pardus.solutions{addressPath}</span>
         </div>
 
-        <span className="flex justify-end" aria-hidden="true">
+        <span data-apple-browser-new-tab className="flex justify-end" aria-hidden="true">
           <span className="bg-system-chrome-raised grid size-8 place-items-center rounded-lg border border-black/10 text-lg">
             ＋
           </span>
         </span>
+
+        <UbuntuBrowserControls />
       </div>
 
       <WorkspaceTabs activeTab={activeTab} label={navigationLabel} />

@@ -4,24 +4,28 @@
     "en": {
       "legend": "Interface style",
       "activeLabel": "{system} interface style active",
+      "useLabel": "Use {system} interface style",
       "unavailableLabel": "{system} interface style is not available yet",
       "systems": { "apple": "Apple", "ubuntu": "Ubuntu", "windows": "Windows 11" }
     },
     "uk": {
       "legend": "Стиль інтерфейсу",
       "activeLabel": "Активний стиль інтерфейсу: {system}",
+      "useLabel": "Використовувати стиль інтерфейсу {system}",
       "unavailableLabel": "Стиль інтерфейсу {system} поки недоступний",
       "systems": { "apple": "Apple", "ubuntu": "Ubuntu", "windows": "Windows 11" }
     },
     "tr": {
       "legend": "Arayüz stili",
       "activeLabel": "{system} arayüz stili etkin",
+      "useLabel": "{system} arayüz stilini kullan",
       "unavailableLabel": "{system} arayüz stili henüz kullanılamıyor",
       "systems": { "apple": "Apple", "ubuntu": "Ubuntu", "windows": "Windows 11" }
     },
     "uk-ru": {
       "legend": "Стиль интерфейса",
       "activeLabel": "Активный стиль интерфейса: {system}",
+      "useLabel": "Использовать стиль интерфейса {system}",
       "unavailableLabel": "Стиль интерфейса {system} пока недоступен",
       "systems": { "apple": "Apple", "ubuntu": "Ubuntu", "windows": "Windows 11" }
     }

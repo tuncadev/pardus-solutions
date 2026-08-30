@@ -1,6 +1,6 @@
 # Design-system contract
 
-The approved foundation is P-001 Concept 07 — System Atelier, extended by approved P-003 R2 into the first system-level theme: a modern Apple Safari browser containing independent Finder-style content windows. Editorial typography, structural borders, real project proof, and the five functional palettes remain intact.
+The approved foundation is P-001 Concept 07 — System Atelier, extended by approved P-003 R2 into the Apple Safari/Finder theme and approved P-004 R1 Direction C into the Ubuntu Yaru Paper theme. Editorial typography, structural borders, real project proof, and the five functional palettes remain intact across system styles.
 
 ## Approved foundation
 
@@ -9,10 +9,11 @@ The approved foundation is P-001 Concept 07 — System Atelier, extended by appr
 - Utility and data: IBM Plex Mono 400/500, with production metadata no smaller than 12px.
 - Shell: 1340px maximum, responsive gutter `clamp(1rem, 4vw, 4rem)`, a Safari-style outer radius and shadow, and one-pixel structural borders.
 - Signature: the complete `main` is a Safari browser window; each page section is an independent Finder window with its own traffic lights, title bar, optional sidebar, content area, and status bar.
-- Navigation: all eight workspace routes remain visible as horizontally scrollable Safari tabs at every width. The Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches; Apple is active while the other two are visibly unavailable.
+- Navigation: all eight workspace routes remain visible as horizontally scrollable browser tabs at every width. The Apple, Ubuntu, and Windows 11 interface icons sit immediately before the palette swatches. Apple and Ubuntu are persistent functional choices; Windows 11 remains visibly unavailable.
 - Selected Work: project files appear in a navigable carousel with no more than two cards visible on desktop and one on smaller screens. The visible range and previous/next controls remain exposed without autoplay.
 - Section rhythm: independent Finder sections use a fixed 30px gap. Every page hero includes the shared desktop Finder sidebar menu; the Safari tabs remain the all-viewport navigation.
 - Apple Dock: while Apple is the active interface style, a compact translucent Dock floats over the full-page Safari window with safe-area-aware bottom spacing. The Safari icon indicates the running window, restores it after minimization, and focuses it when already open. Every Finder section also has a functional yellow control; minimized sections leave the page flow and stack in Dock order as blue folder icons with compact visible titles, full tooltips, and independent restore actions. Safari and Finder windows share the reversible genie-style squeeze, skew, and slight turn. Reduced motion makes state changes effectively immediate without changing focus behavior.
+- Ubuntu Yaru Paper: the implemented theme uses a warm-paper system canvas (`#F4F2F0`), aubergine structure (`#5E2750`), Ubuntu orange actions (`#E95420`), and crisp light application chrome around the existing portfolio surfaces. The maximized Firefox workspace sits beside a fixed aubergine launcher on desktop; the launcher relocates to the bottom on narrow screens. Its Firefox target and labeled workspace/minimized folder icons reuse the same focus-safe minimize/restore lifecycle as Apple. Section frames become Ubuntu Files windows with paper title bars, code-native folder marks, standard right-side controls, and terminal-like paths. Path text uses the contrast-safe darker orange `#C2410C`; canonical orange remains the selected/running indicator. Functional content palettes continue to control the surfaces inside each Files window.
 
 ## Functional palettes
 
@@ -28,7 +29,7 @@ The five approved swatches are functional palettes. `atelier` is the default and
 
 `src/app/globals.css` is the canonical complete token map. Tailwind exposes semantic content utilities plus the system-chrome, address-bar, browser/finder radius, and browser/finder shadow decisions used by the Apple shell. Components must not couple themselves to a functional palette ID or duplicate the shared chrome geometry.
 
-The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Reduced motion makes palette changes effectively instant.
+The palette switcher writes `data-palette` to the root element, persists an allowlisted ID, and initializes it before paint. Its five controls use pressed-state semantics, visible focus, non-color selected treatment, and 44px targets. The separate interface-style selector communicates the operating-system chrome and does not alter or replace palette behavior. Its allowlisted Apple/Ubuntu choice persists independently before paint; Windows remains unavailable. Reduced motion makes palette and interface-style changes effectively instant.
 
 ## Brand identity
 

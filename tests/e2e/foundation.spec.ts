@@ -52,14 +52,16 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
   await expect(interfaceStyle).toBeVisible();
   await expect(
-    interfaceStyle.getByRole("img", { name: "Apple interface style active" }),
-  ).toHaveAttribute("aria-current", "true");
+    interfaceStyle.getByRole("button", { name: "Apple interface style active" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(
-    interfaceStyle.getByRole("img", { name: "Ubuntu interface style is not available yet" }),
-  ).toHaveAttribute("aria-disabled", "true");
+    interfaceStyle.getByRole("button", { name: "Use Ubuntu interface style" }),
+  ).toHaveAttribute("aria-pressed", "false");
   await expect(
-    interfaceStyle.getByRole("img", { name: "Windows 11 interface style is not available yet" }),
-  ).toHaveAttribute("aria-disabled", "true");
+    interfaceStyle.getByRole("button", {
+      name: "Windows 11 interface style is not available yet",
+    }),
+  ).toBeDisabled();
   await expect(page.getByRole("group", { name: "Color theme" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Language" }).getByRole("link")).toHaveCount(3);
 
@@ -373,6 +375,124 @@ test("switches and persists the selected palette", async ({ page }) => {
   );
 });
 
+test("switches and persists the Ubuntu Yaru Paper background foundation", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "apple");
+
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+  await expect(page.locator("[data-system-desktop]")).toHaveCSS(
+    "background-color",
+    "rgb(244, 242, 240)",
+  );
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f4f2f0");
+  await expect(page.getByRole("navigation", { name: "Ubuntu launcher" })).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Workspace pages" })
+    .getByRole("link", { name: "work.json" })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+  await expect(page.getByRole("button", { name: "Ubuntu interface style active" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+test("switches between Apple and Firefox Yaru foreground chrome", async ({ page }) => {
+  await page.goto("/en");
+
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "apple");
+  await expect(page.locator("[data-ubuntu-top-panel]")).toBeHidden();
+  await expect(page.locator("[data-apple-browser-controls]")).toBeVisible();
+  await expect(page.locator("[data-ubuntu-browser-controls]")).toBeHidden();
+
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-system-theme", "ubuntu");
+
+  const topPanel = page.locator("[data-ubuntu-top-panel]");
+  await expect(topPanel).toBeVisible();
+  await expect(topPanel).toContainText("Activities");
+  await expect(topPanel).toContainText("Firefox Web Browser");
+  await expect(page.locator("[data-apple-browser-controls]")).toBeHidden();
+  await expect(page.locator("[data-ubuntu-browser-leading]")).toBeVisible();
+  await expect(page.locator("[data-ubuntu-browser-controls]")).toBeVisible();
+  await expect(page.locator("[data-browser-chrome]")).toHaveCSS("color", "rgb(36, 31, 49)");
+  await expect(page.getByRole("button", { name: "Minimize Firefox" })).toHaveCount(1);
+
+  const activeTabAccent = await page
+    .locator('[data-workspace-tab][aria-current="page"]')
+    .evaluate((tab) => getComputedStyle(tab, "::after").backgroundColor);
+  expect(activeTabAccent).toBe("rgb(233, 84, 32)");
+
+  const appleSystemButton = page.getByRole("button", { name: "Use Apple interface style" });
+  await appleSystemButton.focus();
+  await appleSystemButton.press("Enter");
+  await expect(topPanel).toBeHidden();
+  await expect(page.locator("[data-apple-browser-controls]")).toBeVisible();
+  await expect(page.locator("[data-ubuntu-browser-controls]")).toBeHidden();
+});
+
+test("renders the complete Ubuntu launcher and Files window system", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+
+  const launcher = page.getByRole("navigation", { name: "Ubuntu launcher" });
+  const homeWindow = page.locator('[data-finder-window-id="homepage-hero"]');
+
+  await expect(launcher).toBeVisible();
+  await expect(launcher.locator("[data-ubuntu-launcher-shortcut]")).toHaveCount(5);
+  await expect(launcher.locator('[data-ubuntu-launcher-shortcut="home"]')).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(homeWindow.locator("[data-ubuntu-files-title]")).toBeVisible();
+  await expect(homeWindow.locator("[data-ubuntu-files-title]")).toContainText("~/portfolio/hero");
+  await expect(homeWindow.locator("[data-apple-files-controls]")).toBeHidden();
+  await expect(homeWindow.locator("[data-ubuntu-files-controls]")).toBeVisible();
+
+  const desktopGeometry = await page.evaluate(() => ({
+    launcher: document
+      .querySelector<HTMLElement>("[data-system-launcher]")!
+      .getBoundingClientRect()
+      .toJSON(),
+    shell: document
+      .querySelector<HTMLElement>(".workspace-shell")!
+      .getBoundingClientRect()
+      .toJSON(),
+  }));
+  expect(desktopGeometry.launcher.left).toBe(0);
+  expect(desktopGeometry.launcher.width).toBeLessThanOrEqual(90);
+  expect(desktopGeometry.shell.left).toBeGreaterThanOrEqual(desktopGeometry.launcher.right);
+  expect(1440 - desktopGeometry.shell.right).toBeLessThanOrEqual(16);
+
+  await homeWindow.getByRole("button", { name: "Minimize Home" }).click();
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "minimized");
+  const restore = launcher.getByRole("button", { name: "Restore Home from the launcher" });
+  await expect(restore).toBeFocused();
+  await expect(restore.getByText("Home", { exact: true })).toBeVisible();
+  await restore.press("Enter");
+  await expect(homeWindow).toHaveAttribute("data-finder-window-state", "open");
+  await expect(homeWindow).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileLauncherBounds = await launcher.evaluate((item) =>
+    item.getBoundingClientRect().toJSON(),
+  );
+  expect(mobileLauncherBounds.left).toBe(0);
+  expect(mobileLauncherBounds.right).toBe(390);
+  expect(mobileLauncherBounds.bottom).toBe(844);
+  expect(mobileLauncherBounds.height).toBeGreaterThanOrEqual(72);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    ),
+  ).toBe(false);
+});
+
 test("uses the requested logo source for dark and light palettes", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator(".brand-header-mark")).toHaveCSS(
@@ -398,7 +518,7 @@ test("keeps controls usable and the document contained at narrow widths", async 
         .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
       const systemSizes = await page
         .getByRole("group", { name: "Interface style" })
-        .getByRole("img")
+        .locator("[data-system-theme]")
         .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
       const dockButton = page.getByRole("navigation", { name: "Apple Dock" }).getByRole("button");
       const dockBounds = await dockButton.evaluate((item) => item.getBoundingClientRect().toJSON());

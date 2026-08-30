@@ -9,6 +9,7 @@ import {
   paletteStorageKey,
   type PaletteId,
 } from "@/lib/palettes";
+import { isAvailableSystemThemeId, systemThemes } from "@/lib/system-themes";
 
 export type PaletteSwitcherMessages = {
   legend: string;
@@ -49,11 +50,17 @@ function subscribeToPalette(onStoreChange: () => void) {
 
 function applyPalette(palette: PaletteId, persist: boolean) {
   document.documentElement.dataset.palette = palette;
+  const currentSystemTheme = document.documentElement.dataset.systemTheme;
+  const systemThemeColor = isAvailableSystemThemeId(currentSystemTheme)
+    ? systemThemes.find(({ id }) => id === currentSystemTheme)?.themeColor
+    : null;
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       "content",
-      palettes.find(({ id }) => id === palette)?.themeColor ?? palettes[1].themeColor,
+      systemThemeColor ??
+        palettes.find(({ id }) => id === palette)?.themeColor ??
+        palettes[1].themeColor,
     );
 
   if (persist) {

@@ -19,6 +19,7 @@ export function WorkspaceTabs({ activeTab, label }: WorkspaceTabsProps) {
       aria-label={label}
       translate="no"
       data-workspace-navigation="safari"
+      data-browser-tab-strip
       className="safari-tab-strip bg-system-chrome flex min-h-11 gap-1 overflow-x-auto border-t border-black/10 px-2 py-1.5"
     >
       {workspacePages.map((tab) => {

@@ -18,6 +18,8 @@ import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/i18n/routing";
 import { palettes } from "@/lib/palettes";
 
+const ubuntuLauncherPageIds = ["home", "work", "notes", "ideas", "contact"] as const;
+
 type SiteShellProps = {
   activeTab: WorkspacePageId;
   locale: AppLocale;
@@ -63,9 +65,20 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
   const systemThemeMessages = {
     legend: systemThemeSwitcherContent.legend,
     activeLabel: systemThemeSwitcherContent.activeLabel,
+    useLabel: systemThemeSwitcherContent.useLabel,
     unavailableLabel: systemThemeSwitcherContent.unavailableLabel,
     systems: systemThemeSwitcherContent.systems,
   } as SystemThemeSwitcherMessages;
+  const ubuntuLauncherItems = ubuntuLauncherPageIds.map((pageId) => {
+    const page = getPageDefinition(pageId);
+
+    return {
+      id: pageId,
+      label: page.tabLabel.replace(/\.[^.]+$/, ""),
+      href: page.route,
+      active: pageId === activeTab,
+    };
+  });
 
   return (
     <>
@@ -76,7 +89,12 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
         {shellContent.skipLink}
       </a>
 
-      <AppleDesktop key={activeTab} messages={shellContent.appleDesktop}>
+      <AppleDesktop
+        key={activeTab}
+        messages={shellContent.appleDesktop}
+        ubuntuTopPanelMessages={shellContent.ubuntuTopPanel}
+        ubuntuLauncherItems={ubuntuLauncherItems}
+      >
         <main
           id="page-content"
           tabIndex={-1}
