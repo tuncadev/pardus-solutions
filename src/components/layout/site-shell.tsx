@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { SafariBrowserChrome } from "@/components/layout/safari-browser-chrome";
+import { WorkspaceBlogRail } from "@/components/layout/workspace-blog-rail";
+import { WorkspaceSidebar } from "@/components/layout/workspace-sidebar";
 import { AppleDesktop } from "@/components/ui/apple-desktop";
 import { FinderWindow } from "@/components/ui/finder-window";
 import type { LocaleSwitcherMessages } from "@/components/ui/locale-switcher";
@@ -78,6 +80,18 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
   }));
   const currentNavigationLabel =
     workspaceNavigation.find((item) => item.id === activeTab)?.label ?? pageContent.title;
+  const contentHeadingId =
+    activeTab === "home"
+      ? "homepage-hero-title"
+      : activeTab === "work"
+        ? "case-study-index-title"
+        : `workspace-${activeTab}-title`;
+  const windowId =
+    activeTab === "home"
+      ? "homepage-hero"
+      : activeTab === "work"
+        ? "homepage-case-studies"
+        : `workspace-${activeTab}`;
 
   return (
     <>
@@ -133,18 +147,26 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
               data-page-sections
               className="gap-section relative z-10 flex min-w-0 flex-1 flex-col p-3 sm:p-6 lg:p-8"
             >
-              {children ?? (
-                <section aria-labelledby={`workspace-${activeTab}-title`}>
-                  <FinderWindow
-                    windowId={`workspace-${activeTab}`}
-                    title={pageContent.title}
-                    footer={
-                      <>
-                        <span>{pageContent.kicker}</span>
-                        <span>{currentNavigationLabel}</span>
-                      </>
-                    }
-                  >
+              <section aria-labelledby={contentHeadingId}>
+                <FinderWindow
+                  windowId={windowId}
+                  title={pageContent.title}
+                  sidebar={
+                    <WorkspaceSidebar
+                      activePage={activeTab}
+                      items={workspaceNavigation}
+                      label={shellContent.pageMenu}
+                    />
+                  }
+                  inspector={<WorkspaceBlogRail locale={currentLocale} />}
+                  footer={
+                    <>
+                      <span>{pageContent.kicker}</span>
+                      <span>{currentNavigationLabel}</span>
+                    </>
+                  }
+                >
+                  {children ?? (
                     <div className="flex min-h-[24rem] items-center px-6 py-14 sm:px-12">
                       <div className="max-w-2xl">
                         <p className="text-accent font-mono text-xs font-medium tracking-[0.1em] uppercase">
@@ -161,9 +183,9 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
                         </p>
                       </div>
                     </div>
-                  </FinderWindow>
-                </section>
-              )}
+                  )}
+                </FinderWindow>
+              </section>
             </div>
           </div>
         </main>

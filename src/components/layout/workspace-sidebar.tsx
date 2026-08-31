@@ -19,8 +19,11 @@ export function WorkspaceSidebar({ activePage, label, items, details }: Workspac
   } = useWorkspaceTabs();
 
   return (
-    <nav aria-label={label} className="p-3 font-sans text-xs">
-      <div className="grid gap-1">
+    <nav aria-label={label} className="px-3 py-5 font-sans text-xs">
+      <p className="text-quiet mb-3 px-3 font-mono text-[0.625rem] font-medium tracking-[0.1em] uppercase">
+        {label}
+      </p>
+      <div className="grid gap-0.5">
         {items.map((page) => {
           const isCurrent = page.id === activePage;
 
@@ -31,8 +34,9 @@ export function WorkspaceSidebar({ activePage, label, items, details }: Workspac
               onClick={() => openTab(page.id)}
               aria-current={isCurrent ? "page" : undefined}
               className={cn(
-                "text-muted hover:bg-surface-raised focus-visible:outline-focus flex min-h-9 items-center gap-2 rounded-lg px-3 focus-visible:outline-3 focus-visible:outline-offset-1",
-                isCurrent && "bg-surface-raised text-foreground",
+                "text-muted hover:bg-surface-raised focus-visible:outline-focus relative flex min-h-10 items-center gap-2 rounded-md px-3 transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none",
+                isCurrent &&
+                  "bg-surface-raised text-foreground before:bg-accent before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full",
               )}
             >
               <span className="text-[#6da9d0]" aria-hidden="true">

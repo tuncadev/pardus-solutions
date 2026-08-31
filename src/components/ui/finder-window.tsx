@@ -15,6 +15,7 @@ type FinderWindowProps = {
   title: string;
   children: ReactNode;
   sidebar?: ReactNode;
+  inspector?: ReactNode;
   toolbar?: ReactNode;
   footer?: ReactNode;
   className?: string;
@@ -35,6 +36,7 @@ export function FinderWindow({
   title,
   children,
   sidebar,
+  inspector,
   toolbar,
   footer,
   className,
@@ -157,15 +159,30 @@ export function FinderWindow({
         </div>
       </div>
 
-      <div className={cn("min-w-0", sidebar && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]")}>
+      <div
+        className={cn(
+          "min-w-0",
+          sidebar && !inspector && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]",
+          sidebar && inspector && "xl:grid xl:grid-cols-[12rem_minmax(0,1fr)_15rem]",
+        )}
+      >
         {sidebar ? (
-          <aside data-finder-sidebar className="border-line bg-surface hidden border-r lg:block">
+          <aside data-finder-sidebar className="border-line bg-surface hidden border-r xl:block">
             {sidebar}
           </aside>
         ) : null}
         <div data-finder-content className="min-w-0">
           {children}
         </div>
+        {inspector ? (
+          <aside
+            aria-labelledby="latest-writing-title"
+            data-finder-inspector
+            className="border-line bg-surface border-t xl:border-t-0 xl:border-l"
+          >
+            {inspector}
+          </aside>
+        ) : null}
       </div>
 
       {footer ? (

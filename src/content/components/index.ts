@@ -5,6 +5,7 @@ import paletteSwitcherJson from "@/content/components/palette-switcher.json";
 import siteShellJson from "@/content/components/site-shell.json";
 import systemThemeSwitcherJson from "@/content/components/system-theme-switcher.json";
 import systemWelcomeJson from "@/content/components/system-welcome.json";
+import workspaceBlogRailJson from "@/content/components/workspace-blog-rail.json";
 import workspaceNavigationJson from "@/content/components/workspace-navigation.json";
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
@@ -116,6 +117,18 @@ export type WorkspaceNavigationContent = {
   labels: Record<WorkspacePageId, string>;
 };
 
+export type WorkspaceBlogRailContent = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  posts: Array<{
+    label: string;
+    title: string;
+    excerpt: string;
+    status: string;
+  }>;
+};
+
 export type WorkspaceNavigationItem = {
   id: WorkspacePageId;
   icon: string;
@@ -210,6 +223,8 @@ const paletteSwitcherDefinition =
 const systemThemeSwitcherDefinition =
   systemThemeSwitcherJson as LocalizedDefinition<SystemThemeSwitcherContent>;
 const systemWelcomeDefinition = systemWelcomeJson as LocalizedDefinition<SystemWelcomeContent>;
+const workspaceBlogRailDefinition =
+  workspaceBlogRailJson as LocalizedDefinition<WorkspaceBlogRailContent>;
 const workspaceNavigationDefinition = workspaceNavigationJson as WorkspaceNavigationDefinition;
 const homepageHeroDefinition = homepageHeroJson as HomepageHeroDefinition;
 const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStudiesDefinition;
@@ -232,6 +247,10 @@ export function getSystemThemeSwitcherContent(locale: AppLocale) {
 
 export function getSystemWelcomeContent(locale: AppLocale) {
   return getLocalizedContent(systemWelcomeDefinition.locales, locale);
+}
+
+export function getWorkspaceBlogRailContent(locale: AppLocale) {
+  return getLocalizedContent(workspaceBlogRailDefinition.locales, locale);
 }
 
 export function getWorkspaceNavigationContent(locale: AppLocale) {
