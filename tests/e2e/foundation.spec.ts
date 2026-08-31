@@ -529,6 +529,38 @@ test("disables carousel movement for reduced motion", async ({ page }) => {
   ).toBeLessThanOrEqual(0.001);
 });
 
+test("keeps the hero story and facts positions stable across slides", async ({ page }) => {
+  await page.goto("/en");
+
+  const story = page.locator("[data-hero-story]");
+  const facts = page.locator('[data-finder-window-id="homepage-hero"] dl');
+  const next = story.getByRole("button").last();
+  const geometry = async () => {
+    const [storyGeometry, factsTop] = await Promise.all([
+      story.evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        return { height: bounds.height, top: bounds.top + window.scrollY };
+      }),
+      facts.evaluate((element) => element.getBoundingClientRect().top + window.scrollY),
+    ]);
+
+    return { storyHeight: storyGeometry.height, storyTop: storyGeometry.top, factsTop };
+  };
+
+  const initial = await geometry();
+
+  await next.click();
+  const secondSlide = await geometry();
+  await next.click();
+  const thirdSlide = await geometry();
+
+  for (const current of [secondSlide, thirdSlide]) {
+    expect(Math.abs(current.storyHeight - initial.storyHeight)).toBeLessThanOrEqual(1);
+    expect(Math.abs(current.storyTop - initial.storyTop)).toBeLessThanOrEqual(1);
+    expect(Math.abs(current.factsTop - initial.factsTop)).toBeLessThanOrEqual(1);
+  }
+});
+
 test("renders additional workspace pages inside a Finder window", async ({ page }) => {
   const addedPages = [
     { route: "/en/about", title: "About", tab: "About" },

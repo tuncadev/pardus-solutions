@@ -19,11 +19,16 @@ describe("HomepageHeroStory", () => {
     render(<HomepageHeroStory story={story} />);
 
     expect(screen.getByText("First chapter")).toBeVisible();
+    expect(screen.getByText("First chapter")).not.toHaveAttribute("aria-hidden");
+    expect(screen.getByText("Second chapter")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("Final chapter")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("Part 1 / 3")).toBeVisible();
     expect(screen.getByRole("button", { name: story.previous })).toBeDisabled();
 
     await user.click(screen.getByRole("button", { name: story.continueReading }));
     expect(screen.getByText("Second chapter")).toBeVisible();
+    expect(screen.getByText("Second chapter")).not.toHaveAttribute("aria-hidden");
+    expect(screen.getByText("First chapter")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("Part 2 / 3")).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: story.continueReading }));

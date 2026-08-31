@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import { cn } from "@/lib/cn";
 
 type HomepageHeroStoryProps = {
   story: {
@@ -21,7 +22,6 @@ function formatPosition(pattern: string, current: number, total: number) {
 export function HomepageHeroStory({ story }: HomepageHeroStoryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const total = story.slides.length;
-  const activeSlide = story.slides[activeIndex] ?? "";
   const isFirst = activeIndex === 0;
   const isLast = activeIndex === total - 1;
 
@@ -73,18 +73,31 @@ export function HomepageHeroStory({ story }: HomepageHeroStoryProps) {
         </div>
       </div>
 
-      <div className="bg-surface-raised/35 px-4 py-4 sm:px-5 sm:py-5">
-        <p
-          role="group"
-          aria-roledescription="slide"
-          aria-label={formatPosition(story.slideLabel, activeIndex + 1, total)}
-          aria-live="polite"
-          aria-atomic="true"
-          className="text-muted text-sm leading-6 whitespace-pre-line sm:text-base sm:leading-[1.7]"
-          data-hero-story-slide={activeIndex + 1}
-        >
-          {activeSlide}
-        </p>
+      <div className="bg-surface-raised/35 grid px-4 py-4 sm:px-5 sm:py-5">
+        {story.slides.map((slide, index) => {
+          const isActive = index === activeIndex;
+
+          return (
+            <p
+              key={index}
+              role={isActive ? "group" : undefined}
+              aria-roledescription={isActive ? "slide" : undefined}
+              aria-label={
+                isActive ? formatPosition(story.slideLabel, activeIndex + 1, total) : undefined
+              }
+              aria-live={isActive ? "polite" : undefined}
+              aria-atomic={isActive ? "true" : undefined}
+              aria-hidden={isActive ? undefined : true}
+              className={cn(
+                "text-muted col-start-1 row-start-1 text-sm leading-6 whitespace-pre-line sm:text-base sm:leading-[1.7]",
+                isActive ? "visible" : "invisible",
+              )}
+              data-hero-story-slide={isActive ? index + 1 : undefined}
+            >
+              {slide}
+            </p>
+          );
+        })}
       </div>
     </div>
   );
