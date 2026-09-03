@@ -1,0 +1,96 @@
+{
+  "id": "hzl-global",
+  "slug": "hzl-global",
+  "order": 280,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Corporate landing",
+      "title": "HZL Global",
+      "summary": "A focused corporate landing page delivered as a lightweight modern web application.",
+      "imageAlt": "Placeholder image for HZL Global",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "Next.js + React"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Корпоративний лендінг",
+      "title": "HZL Global",
+      "summary": "Сфокусований корпоративний лендінг, реалізований як легкий сучасний вебзастосунок.",
+      "imageAlt": "Зображення-заповнювач для HZL Global",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "Next.js + React"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Kurumsal landing",
+      "title": "HZL Global",
+      "summary": "Hafif ve modern bir web uygulaması olarak geliştirilen odaklı kurumsal landing sayfası.",
+      "imageAlt": "Yer tutucu görsel: HZL Global",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "Next.js + React"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Корпоративный лендинг",
+      "title": "HZL Global",
+      "summary": "Сфокусированный корпоративный лендинг, реализованный как легкое современное веб-приложение.",
+      "imageAlt": "Изображение-заполнитель для HZL Global",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "Next.js + React"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

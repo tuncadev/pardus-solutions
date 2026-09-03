@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useMemo, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type { HomepageCaseStudyCategoryId, HomepageCaseStudyId } from "@/content/components";
+import type { CaseCategoryId } from "@/lib/cases/types";
 import { cn } from "@/lib/cn";
 
 export type CaseStudySliderCase = {
   id: HomepageCaseStudyId;
+  categoryIds: CaseCategoryId[];
   tag: string;
   title: string;
   summary: string;
@@ -93,6 +95,7 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
   ) => {
     const maximumStart = Math.max(0, slideCount - Math.min(visibleCards, slideCount));
     if (maximumStart === 0) return;
+    const movementStep = Math.min(visibleCards, slideCount);
 
     setSlideIndexes((current) => {
       const currentStart = Math.min(current[categoryId], maximumStart);
@@ -100,10 +103,10 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
         direction === 1
           ? currentStart >= maximumStart
             ? 0
-            : currentStart + 1
+            : Math.min(Math.ceil((currentStart + 1) / movementStep) * movementStep, maximumStart)
           : currentStart <= 0
             ? maximumStart
-            : currentStart - 1;
+            : Math.max(Math.floor((currentStart - 1) / movementStep) * movementStep, 0);
 
       return { ...current, [categoryId]: nextStart };
     });
@@ -112,9 +115,8 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, categoryIndex: number) => {
     let nextIndex = categoryIndex;
 
-    if (event.key === "ArrowDown" || event.key === "ArrowRight")
-      nextIndex = (categoryIndex + 1) % categories.length;
-    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+    if (event.key === "ArrowRight") nextIndex = (categoryIndex + 1) % categories.length;
+    else if (event.key === "ArrowLeft")
       nextIndex = (categoryIndex - 1 + categories.length) % categories.length;
     else if (event.key === "Home") nextIndex = 0;
     else if (event.key === "End") nextIndex = categories.length - 1;
@@ -130,12 +132,12 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <div>
       <div
         role="tablist"
         aria-label={messages.tabsLabel}
-        aria-orientation="vertical"
-        className="border-line bg-surface flex gap-1 overflow-x-auto border-b p-3 lg:block lg:min-h-full lg:overflow-visible lg:border-r lg:border-b-0"
+        aria-orientation="horizontal"
+        className="border-line bg-surface flex items-center gap-2 overflow-x-auto border-b px-4 py-3 sm:px-5"
       >
         {categories.map((category, categoryIndex) => {
           const isActive = category.id === activeCategory;
@@ -152,19 +154,18 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
               onClick={() => selectCategory(category.id)}
               onKeyDown={(event) => handleTabKeyDown(event, categoryIndex)}
               className={cn(
-                "text-muted hover:bg-surface-raised hover:text-foreground focus-visible:outline-focus relative flex min-h-11 min-w-max items-center gap-2 rounded-lg px-3 text-left font-sans text-xs font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none lg:mb-1 lg:w-full lg:min-w-0",
-                isActive && "bg-surface-raised text-foreground",
+                "border-line bg-surface-raised text-muted hover:border-accent/60 hover:bg-accent/10 hover:text-accent focus-visible:outline-focus relative flex min-h-11 min-w-max items-center gap-2 rounded-2xl border-[0.5px] px-4 text-left font-sans text-xs font-semibold transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none",
+                isActive && "border-case-tab-active bg-case-tab-active/10 text-case-tab-active",
               )}
             >
+              <span>{category.label}</span>
               <span
-                aria-hidden="true"
                 className={cn(
-                  "size-1.5 rounded-full bg-[#6da9d0]",
-                  isActive && "ring-2 ring-[#6da9d0]/20",
+                  "border-line bg-surface text-quiet rounded-full border px-1.5 py-0.5 font-mono text-[0.625rem] leading-none",
+                  isActive &&
+                    "border-case-tab-active/30 bg-case-tab-active/10 text-case-tab-active",
                 )}
-              />
-              <span className="min-w-0 truncate">{category.label}</span>
-              <span className="text-quiet ml-auto font-mono text-[0.625rem]">
+              >
                 {category.caseIds.length}
               </span>
             </button>
@@ -194,32 +195,42 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
               aria-labelledby={`case-category-${category.id}`}
               hidden={category.id !== activeCategory}
             >
-              <div className="border-line flex min-h-11 items-center justify-between gap-3 border-b pl-4 sm:pl-5">
+              <div className="border-line grid min-h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-b px-4 sm:px-5">
                 <p
                   aria-live="polite"
                   aria-atomic="true"
-                  className="text-quiet truncate font-mono text-[0.625rem] tracking-[0.08em] uppercase"
+                  className="text-quiet col-start-1 row-start-1 min-w-0 truncate font-mono text-[0.625rem] tracking-[0.08em] uppercase"
                 >
                   {formatPosition(messages.slideStatusPattern, visibleRange, categoryCases.length)}
                 </p>
-                <div className="flex self-stretch">
+                <div className="col-start-2 row-start-1 flex items-center gap-0.5 py-2">
                   <button
                     type="button"
                     disabled={!canNavigate}
                     aria-label={messages.previous}
                     onClick={() => moveSlide(category.id, categoryCases.length, -1)}
-                    className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-11 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
+                    className="group focus-visible:outline-focus inline-flex h-11 w-12 items-center justify-center focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <span aria-hidden="true">‹</span>
+                    <span
+                      aria-hidden="true"
+                      className="border-case-slider-control/45 bg-case-slider-control/8 text-case-slider-control/85 shadow-case-slider-control group-hover:bg-case-slider-control/85 group-hover:text-case-slider-control-foreground group-disabled:border-line group-disabled:text-quiet inline-flex h-9 w-11 items-center justify-center rounded-md border text-xl leading-none font-semibold transition-colors duration-150 group-disabled:bg-transparent group-disabled:shadow-none motion-reduce:transition-none"
+                    >
+                      ‹
+                    </span>
                   </button>
                   <button
                     type="button"
                     disabled={!canNavigate}
                     aria-label={messages.next}
                     onClick={() => moveSlide(category.id, categoryCases.length, 1)}
-                    className="border-line text-foreground hover:bg-surface focus-visible:outline-focus disabled:text-quiet inline-flex min-w-11 items-center justify-center border-l text-lg transition-colors duration-150 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none"
+                    className="group focus-visible:outline-focus inline-flex h-11 w-12 items-center justify-center focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <span aria-hidden="true">›</span>
+                    <span
+                      aria-hidden="true"
+                      className="border-case-slider-control/45 bg-case-slider-control/8 text-case-slider-control/85 shadow-case-slider-control group-hover:bg-case-slider-control/85 group-hover:text-case-slider-control-foreground group-disabled:border-line group-disabled:text-quiet inline-flex h-9 w-11 items-center justify-center rounded-md border text-xl leading-none font-semibold transition-colors duration-150 group-disabled:bg-transparent group-disabled:shadow-none motion-reduce:transition-none"
+                    >
+                      ›
+                    </span>
                   </button>
                 </div>
               </div>
@@ -260,6 +271,7 @@ export function CaseStudySlider({ categories, cases, messages }: CaseStudySlider
                               src={caseStudy.image.src}
                               alt={caseStudy.image.alt}
                               fill
+                              unoptimized
                               sizes="(min-width: 1024px) 34vw, 100vw"
                               className="object-cover object-top"
                             />

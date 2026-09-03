@@ -10,6 +10,7 @@ import workspaceNavigationJson from "@/content/components/workspace-navigation.j
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import type { AppLocale } from "@/i18n/routing";
+import type { CaseStudyCategoryId } from "@/lib/cases/types";
 import type { PaletteId } from "@/lib/palettes";
 import type { SystemThemeId } from "@/lib/system-themes";
 
@@ -133,7 +134,10 @@ export type WorkspaceNavigationItem = {
   id: WorkspacePageId;
   icon: string;
   label: string;
-  href: ReturnType<typeof getPageDefinition>["route"];
+  href: {
+    pathname: ReturnType<typeof getPageDefinition>["route"];
+    hash: string;
+  };
 };
 
 type WorkspaceNavigationDefinition = LocalizedDefinition<WorkspaceNavigationContent> & {
@@ -173,9 +177,8 @@ type HomepageHeroDefinition = LocalizedDefinition<HomepageHeroContent> & {
   };
 };
 
-export type HomepageCaseStudyCategoryId = "all" | "web" | "commerce" | "ai";
-export type HomepageCaseStudyId = "payem" | "maruderm" | "pardusDesktop";
-export type HomepageCaseStudyFactId = "primary" | "system" | "proof";
+export type HomepageCaseStudyCategoryId = CaseStudyCategoryId;
+export type HomepageCaseStudyId = string;
 
 export type HomepageCaseStudiesContent = {
   windowTitle: string;
@@ -188,31 +191,14 @@ export type HomepageCaseStudiesContent = {
   next: string;
   slideStatus: string;
   slideLabel: string;
+  emptyTitle: string;
+  emptyDescription: string;
   categories: Record<HomepageCaseStudyCategoryId, string>;
-  cases: Record<
-    HomepageCaseStudyId,
-    {
-      tag: string;
-      title: string;
-      summary: string;
-      imageAlt: string;
-      facts: Record<HomepageCaseStudyFactId, { label: string; value: string }>;
-    }
-  >;
 };
 
 type HomepageCaseStudiesDefinition = LocalizedDefinition<HomepageCaseStudiesContent> & {
   data: {
-    categories: Array<{
-      id: HomepageCaseStudyCategoryId;
-      caseIds: HomepageCaseStudyId[];
-    }>;
-    cases: Array<{
-      id: HomepageCaseStudyId;
-      image: { src: string; width: number; height: number };
-    }>;
-    factOrder: HomepageCaseStudyFactId[];
-    nonTranslatableFacts: HomepageCaseStudyFactId[];
+    categories: Array<{ id: HomepageCaseStudyCategoryId }>;
   };
 };
 
@@ -260,7 +246,10 @@ export function getWorkspaceNavigationContent(locale: AppLocale) {
     id: pageId,
     icon,
     label: content.labels[pageId],
-    href: getPageDefinition(pageId).route,
+    href: {
+      pathname: getPageDefinition(pageId).route,
+      hash: "workspace-section",
+    },
   }));
 }
 

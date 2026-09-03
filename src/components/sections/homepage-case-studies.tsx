@@ -1,28 +1,25 @@
 import { CaseStudySlider, type CaseStudySliderCase } from "@/components/sections/case-study-slider";
 import { getHomepageCaseStudiesContent } from "@/content/components";
 import type { AppLocale } from "@/i18n/routing";
+import { getCases } from "@/lib/cases/repository";
 
-export function HomepageCaseStudies({ locale }: { locale: AppLocale }) {
+export async function HomepageCaseStudies({ locale }: { locale: AppLocale }) {
   const { content, data } = getHomepageCaseStudiesContent(locale);
-  const categories = data.categories.map((category) => ({
-    ...category,
-    label: content.categories[category.id],
-  }));
-  const cases: CaseStudySliderCase[] = data.cases.map((caseStudy) => ({
-    ...caseStudy,
-    tag: content.cases[caseStudy.id].tag,
-    title: content.cases[caseStudy.id].title,
-    summary: content.cases[caseStudy.id].summary,
-    image: {
-      ...caseStudy.image,
-      alt: content.cases[caseStudy.id].imageAlt,
-    },
-    facts: data.factOrder.map((fact) => ({
-      label: content.cases[caseStudy.id].facts[fact].label,
-      value: content.cases[caseStudy.id].facts[fact].value,
-      translate: data.nonTranslatableFacts.includes(fact) ? ("no" as const) : undefined,
-    })),
-  }));
+  const cases: CaseStudySliderCase[] = await getCases(locale);
+  const categories = data.categories
+    .map((category) => ({
+      ...category,
+      label: content.categories[category.id],
+      caseIds:
+        category.id === "all"
+          ? cases.map((caseStudy) => caseStudy.id)
+          : cases
+              .filter((caseStudy) =>
+                caseStudy.categoryIds.some((categoryId) => categoryId === category.id),
+              )
+              .map((caseStudy) => caseStudy.id),
+    }))
+    .filter((category) => category.id === "all" || category.caseIds.length > 0);
 
   return (
     <div id="case-studies">
@@ -49,18 +46,25 @@ export function HomepageCaseStudies({ locale }: { locale: AppLocale }) {
         </p>
       </header>
 
-      <CaseStudySlider
-        categories={categories}
-        cases={cases}
-        messages={{
-          tabsLabel: content.tabsLabel,
-          previous: content.previous,
-          next: content.next,
-          carouselLabel: content.carouselLabel,
-          slideStatusPattern: content.slideStatus,
-          slideLabelPattern: content.slideLabel,
-        }}
-      />
+      {cases.length ? (
+        <CaseStudySlider
+          categories={categories}
+          cases={cases}
+          messages={{
+            tabsLabel: content.tabsLabel,
+            previous: content.previous,
+            next: content.next,
+            carouselLabel: content.carouselLabel,
+            slideStatusPattern: content.slideStatus,
+            slideLabelPattern: content.slideLabel,
+          }}
+        />
+      ) : (
+        <div className="px-5 py-14 sm:px-8">
+          <h3 className="font-display text-2xl font-semibold">{content.emptyTitle}</h3>
+          <p className="text-muted mt-3 max-w-xl text-sm leading-6">{content.emptyDescription}</p>
+        </div>
+      )}
     </div>
   );
 }

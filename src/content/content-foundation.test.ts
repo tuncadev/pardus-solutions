@@ -68,7 +68,12 @@ describe("JSON content foundation", () => {
     expect(hero.content.facts.overallExperience.value).toBe("20+ років");
     expect(hero.data.actions.primary.pageId).toBe("work");
     expect(caseStudies.content.categories.commerce).toBe("E-ticaret");
-    expect(caseStudies.data.categories[0]?.caseIds).toHaveLength(3);
+    expect(caseStudies.data.categories.map(({ id }) => id)).toEqual([
+      "all",
+      "web",
+      "commerce",
+      "ai",
+    ]);
   });
 
   it("interpolates component patterns without losing unknown placeholders", () => {

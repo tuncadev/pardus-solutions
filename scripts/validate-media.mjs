@@ -2,7 +2,7 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const mediaRoots = [
-  path.resolve(import.meta.dirname, "../public/projects"),
+  path.resolve(import.meta.dirname, "../public/cases"),
   path.resolve(import.meta.dirname, "../public/brand"),
 ];
 const allowedExtensions = new Set([
@@ -40,7 +40,9 @@ const files = (
   await Promise.all(
     mediaRoots.map(async (root) => (await walk(root)).map((file) => ({ file, root }))),
   )
-).flat();
+)
+  .flat()
+  .filter(({ file }) => path.basename(file) !== "case.json");
 const relativeFiles = new Set(
   files.map(({ file, root }) => `${root}:${path.relative(root, file).replaceAll("\\", "/")}`),
 );

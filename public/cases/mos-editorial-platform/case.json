@@ -1,0 +1,96 @@
+{
+  "id": "mos-editorial-platform",
+  "slug": "mos-editorial-platform",
+  "order": 260,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Editorial platform",
+      "title": "MOS Editorial Platform",
+      "summary": "A multilingual content platform with articles, video, search, saved items, content scoring, and native-app or multisite support. Public product identity still needs confirmation.",
+      "imageAlt": "Placeholder image for MOS Editorial Platform",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "WordPress + Gutenberg + Multisite"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Редакційна платформа",
+      "title": "MOS Editorial Platform",
+      "summary": "Багатомовна контентна платформа зі статтями, відео, пошуком, збереженими матеріалами, оцінюванням контенту та підтримкою native app або multisite. Публічну назву продукту ще потрібно підтвердити.",
+      "imageAlt": "Зображення-заповнювач для MOS Editorial Platform",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress + Gutenberg + Multisite"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Editoryal platform",
+      "title": "MOS Editorial Platform",
+      "summary": "Makaleler, video, arama, kaydedilen öğeler, içerik puanlama ve yerel uygulama veya multisite desteği sunan çok dilli içerik platformu. Kamuya açık ürün kimliği hâlâ doğrulanmalıdır.",
+      "imageAlt": "Yer tutucu görsel: MOS Editorial Platform",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "WordPress + Gutenberg + Multisite"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Редакционная платформа",
+      "title": "MOS Editorial Platform",
+      "summary": "Многоязычная контентная платформа со статьями, видео, поиском, сохраненными материалами, оценкой контента и поддержкой native app или multisite. Публичное название продукта еще нужно подтвердить.",
+      "imageAlt": "Изображение-заполнитель для MOS Editorial Platform",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress + Gutenberg + Multisite"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

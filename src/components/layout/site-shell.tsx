@@ -147,7 +147,7 @@ export function SiteShell({ activeTab, locale: currentLocale, children }: SiteSh
               data-page-sections
               className="gap-section relative z-10 flex min-w-0 flex-1 flex-col p-3 sm:p-6 lg:p-8"
             >
-              <section aria-labelledby={contentHeadingId}>
+              <section id="workspace-section" tabIndex={-1} aria-labelledby={contentHeadingId}>
                 <FinderWindow
                   windowId={windowId}
                   title={pageContent.title}

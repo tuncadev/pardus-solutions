@@ -1,0 +1,96 @@
+{
+  "id": "tuncas-finances",
+  "slug": "tuncas-finances",
+  "order": 310,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Finance platform",
+      "title": "Tuncas Finances",
+      "summary": "A private family-finance platform for accounts, income, expenses, transfers, recurring schedules, budgets, savings goals, and calendar planning.",
+      "imageAlt": "Placeholder image for Tuncas Finances",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "Next.js + PostgreSQL + PWA"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Фінансова платформа",
+      "title": "Tuncas Finances",
+      "summary": "Приватна платформа сімейних фінансів для рахунків, доходів, витрат, переказів, регулярних операцій, бюджетів, цілей заощадження та календарного планування.",
+      "imageAlt": "Зображення-заповнювач для Tuncas Finances",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "Next.js + PostgreSQL + PWA"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Finans platformu",
+      "title": "Tuncas Finances",
+      "summary": "Hesaplar, gelirler, giderler, transferler, tekrar eden planlar, bütçeler, tasarruf hedefleri ve takvim planlaması için özel aile finans platformu.",
+      "imageAlt": "Yer tutucu görsel: Tuncas Finances",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "Next.js + PostgreSQL + PWA"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Финансовая платформа",
+      "title": "Tuncas Finances",
+      "summary": "Частная платформа семейных финансов для счетов, доходов, расходов, переводов, регулярных операций, бюджетов, целей накопления и календарного планирования.",
+      "imageAlt": "Изображение-заполнитель для Tuncas Finances",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "Next.js + PostgreSQL + PWA"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

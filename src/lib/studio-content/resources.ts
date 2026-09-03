@@ -22,10 +22,10 @@ export const studioContentResources: StudioContentResource[] = [
   {
     id: "homepage-case-studies",
     label: "Homepage case studies",
-    description: "Section copy, categories, projects, summaries, and proof fields.",
+    description: "Selected Work section copy, controls, empty state, and category labels.",
     group: "portfolio",
     relativePath: "components/homepage-case-studies.json",
-    previewPath: "/en",
+    previewPath: "/en/work",
   },
   {
     id: "workspace-navigation",

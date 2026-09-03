@@ -10,6 +10,9 @@
   --palette-quiet: #929da5;
   --palette-accent: #92c8bf;
   --palette-accent-secondary: #d4a84b;
+  --case-tab-active: #7dd3fc;
+  --case-slider-control: #7dd3fc;
+  --case-slider-control-foreground: #0c1620;
   --hero-title-accent: var(--palette-accent);
   --hero-eyebrow-1: var(--palette-accent);
   --hero-eyebrow-2: var(--palette-accent);
@@ -101,6 +104,9 @@
   --palette-quiet: #536773;
   --palette-accent: #19738d;
   --palette-accent-secondary: #8a6300;
+  --case-tab-active: var(--palette-accent);
+  --case-slider-control: var(--palette-accent);
+  --case-slider-control-foreground: #ffffff;
   --palette-menu-item: var(--palette-accent);
   --palette-line: #d3dbe1;
   --palette-line-strong: #aebbc5;
@@ -272,6 +278,9 @@
   --color-quiet: var(--palette-quiet);
   --color-accent: var(--palette-accent);
   --color-accent-secondary: var(--palette-accent-secondary);
+  --color-case-tab-active: var(--case-tab-active);
+  --color-case-slider-control: var(--case-slider-control);
+  --color-case-slider-control-foreground: var(--case-slider-control-foreground);
   --color-menu-item: var(--palette-menu-item);
   --color-line: var(--palette-line);
   --color-line-strong: var(--palette-line-strong);
@@ -294,6 +303,8 @@
   --shadow-shell: 0 1.875rem 6.25rem rgb(0 0 0 / 22%);
   --shadow-browser: 0 2.625rem 5.625rem rgb(0 0 0 / 46%), 0 0.75rem 1.75rem rgb(0 0 0 / 24%);
   --shadow-finder: 0 1.375rem 3.5rem rgb(0 0 0 / 30%), 0 0.125rem 0.3125rem rgb(0 0 0 / 22%);
+  --shadow-case-slider-control: 0 0 0.625rem
+    color-mix(in srgb, var(--case-slider-control) 14%, transparent);
 }
 
 [data-palette-swatch="night"] {

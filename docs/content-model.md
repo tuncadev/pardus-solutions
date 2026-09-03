@@ -11,7 +11,7 @@
 - Interpolated strings use named `{variable}` placeholders. `interpolateContent()` resolves them at the component boundary.
 - `homepage-hero.json` owns the personal narrative as three ordered `story.slides` in every locale. Each slide preserves several related paragraphs with line breaks; localized story controls and `{current}`/`{total}` position patterns live beside them so Studio can edit the complete experience without JSX copy.
 
-`npm run i18n:validate` validates all page and component JSON files together. It requires the four locales, matching localized structure and placeholders, non-empty strings, filename/ID alignment, unique page routes, valid internal references, and existing local case-study media.
+`npm run i18n:validate` validates page and component JSON files. Dynamic case folders are validated separately by `npm run cases:validate`, which is also the first step of `npm run build`.
 
 ## Extension workflow
 
@@ -31,7 +31,9 @@ Run `npm run i18n:validate` immediately after content edits and `npm run quality
 
 Project records live in `src/content/projects/projects.json` and conform to `ProjectRecord` in `src/content/projects/project.ts`.
 
-The Projects page Selected Work index is a concise navigation surface rather than the full case-study record. `src/content/components/homepage-case-studies.json` owns its stable teaser IDs, category membership, local media references, localized labels, summaries, alt text, and compact evidence fields. Full case-study routes and long-form narratives must still use the canonical project-record model instead of expanding this teaser record.
+The Projects page Selected Work index is driven by `public/cases/<slug>/case.json`. Each folder owns its display order, publication state, categories, screenshot metadata, four localized teaser narratives, alt text, and compact evidence fields. The Projects route reads these folders on every request, so adding a folder or editing its JSON updates the local site on refresh without a React registry change. See `docs/cases.md` for the complete contract.
+
+`src/content/components/homepage-case-studies.json` now owns only the section-level interface copy and category labels. Full case-study routes and long-form narratives may still use the canonical project-record model when those routes are introduced.
 
 ## Required project fields
 
@@ -43,7 +45,7 @@ The Projects page Selected Work index is a concise navigation surface rather tha
 - `technologies`: non-empty list of material technologies.
 - `outcomes`: non-empty list of verified results or deliverables.
 - `featured`: whether the project belongs in featured selections.
-- `cover.src`: local path under `/projects/<slug>/`.
+- `cover.src`: local path under `/cases/<slug>/`.
 - `cover.alt`: meaningful description of the image.
 - `links`: optional labeled HTTPS destinations.
 

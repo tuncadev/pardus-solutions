@@ -1,9 +1,8 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const contentRoot = path.join(projectRoot, "src/content");
-const publicRoot = path.join(projectRoot, "public");
 const locales = ["en", "uk", "tr", "uk-ru"];
 const contentGroups = ["pages", "components"];
 const errors = [];
@@ -208,56 +207,6 @@ if (hero?.data) {
   for (const [key, action] of Object.entries(hero.data.actions ?? {})) {
     if (!pageIds.has(action.pageId))
       errors.push(`homepage-hero action ${key} references ${action.pageId}`);
-  }
-}
-
-const caseStudies = componentRecords.find(
-  ({ source }) => source.id === "homepage-case-studies",
-)?.source;
-if (caseStudies?.data) {
-  const caseIds = new Set((caseStudies.data.cases ?? []).map(({ id }) => id));
-  const categoryIds = new Set((caseStudies.data.categories ?? []).map(({ id }) => id));
-
-  for (const category of caseStudies.data.categories ?? []) {
-    for (const caseId of category.caseIds ?? []) {
-      if (!caseIds.has(caseId))
-        errors.push(`homepage-case-studies category ${category.id} references ${caseId}`);
-    }
-  }
-
-  for (const caseStudy of caseStudies.data.cases ?? []) {
-    const { src, width, height } = caseStudy.image ?? {};
-    if (typeof src !== "string" || !src.startsWith("/projects/") || src.includes("..")) {
-      errors.push(
-        `homepage-case-studies case ${caseStudy.id} image must be local under /projects/`,
-      );
-    } else if (!(await stat(path.join(publicRoot, src.slice(1))).catch(() => null))?.isFile()) {
-      errors.push(`homepage-case-studies case ${caseStudy.id} image does not exist: ${src}`);
-    }
-    if (!Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0) {
-      errors.push(
-        `homepage-case-studies case ${caseStudy.id} image dimensions must be positive integers`,
-      );
-    }
-  }
-
-  for (const locale of locales) {
-    const localized = caseStudies.locales?.[locale];
-    if (!localized) continue;
-    const localizedCategoryIds = Object.keys(localized.categories ?? {});
-    const localizedCaseIds = Object.keys(localized.cases ?? {});
-    if (
-      localizedCategoryIds.some((id) => !categoryIds.has(id)) ||
-      localizedCategoryIds.length !== categoryIds.size
-    ) {
-      errors.push(`homepage-case-studies.${locale}.categories must match data.categories`);
-    }
-    if (
-      localizedCaseIds.some((id) => !caseIds.has(id)) ||
-      localizedCaseIds.length !== caseIds.size
-    ) {
-      errors.push(`homepage-case-studies.${locale}.cases must match data.cases`);
-    }
   }
 }
 

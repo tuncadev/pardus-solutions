@@ -3,7 +3,7 @@ name: Deploy production
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 concurrency:
@@ -22,7 +22,7 @@ jobs:
       NEXT_PUBLIC_SITE_NAME: "PARRDUS-SOLUTIONS"
 
     steps:
-      - name: Check out main
+      - name: Check out master
         uses: actions/checkout@v5
 
       - name: Set up Node.js
@@ -78,10 +78,6 @@ jobs:
           sshpass -e ssh "$SSH_USER@$SSH_HOST" \
             "bash '$remote_incoming/production-release.sh' activate '$GITHUB_SHA'"
 
-      # TODO: host_id is not yet known - tunca.site has no Node.js hosting slot registered
-      # on the ukraine.com.ua/adm.tools panel yet. Fill this in (see
-      # .agents/skills/ukraine-com-ua-api/SKILL.md) once the slot exists; until then this
-      # step - and therefore the whole deploy - cannot actually take effect on the live site.
       - name: Restart managed Node.js
         env:
           UKRAINE_COM_UA_API: ${{ secrets.UKRAINE_COM_UA_API }}
@@ -89,7 +85,7 @@ jobs:
           response="$({ curl --fail-with-body --silent --show-error \
             --request POST \
             --header "Authorization: Bearer $UKRAINE_COM_UA_API" \
-            --data 'host_id=REPLACE_WITH_TUNCA_SITE_HOST_ID' \
+            --data 'host_id=3417442' \
             https://adm.tools/action/hosting/account/nodejs/reload/; } 2>&1)"
           node -e 'const response = JSON.parse(process.argv[1]); if (!response.result) process.exit(1)' "$response"
 
@@ -136,7 +132,7 @@ jobs:
           curl --fail-with-body --silent --show-error \
             --request POST \
             --header "Authorization: Bearer $UKRAINE_COM_UA_API" \
-            --data 'host_id=REPLACE_WITH_TUNCA_SITE_HOST_ID' \
+            --data 'host_id=3417442' \
             https://adm.tools/action/hosting/account/nodejs/reload/ >/dev/null
           exit 1
 

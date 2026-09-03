@@ -66,7 +66,7 @@ export type AppleDesktopMessages = {
 export type SystemLauncherItem = {
   id: WorkspacePageId;
   label: string;
-  href: AppPathname;
+  href: { pathname: AppPathname; hash: string };
   active: boolean;
 };
 
@@ -218,6 +218,15 @@ export function AppleDesktop({
 
       window.scrollTo(0, 0);
       pageContent?.focus({ preventScroll: true });
+    });
+  }, []);
+
+  const focusWorkspaceSection = useCallback(() => {
+    afterNextPaint(() => {
+      const workspaceSection = stageRef.current?.querySelector<HTMLElement>("#workspace-section");
+
+      workspaceSection?.scrollIntoView({ block: "start" });
+      workspaceSection?.focus({ preventScroll: true });
     });
   }, []);
 
@@ -456,7 +465,7 @@ export function AppleDesktop({
       if (!item.active || !activeFinderWindow) {
         if (item.active && isSafariMinimized) {
           event.preventDefault();
-          void restoreSafari().finally(focusSafari);
+          void restoreSafari().finally(focusWorkspaceSection);
         }
 
         return;
@@ -465,7 +474,14 @@ export function AppleDesktop({
       event.preventDefault();
       activateFinder(activeFinderWindow);
     },
-    [activateFinder, activeFinderWindow, focusSafari, isSafariMinimized, openTab, restoreSafari],
+    [
+      activateFinder,
+      activeFinderWindow,
+      focusWorkspaceSection,
+      isSafariMinimized,
+      openTab,
+      restoreSafari,
+    ],
   );
   const isLauncherItemActive = (item: SystemLauncherItem) =>
     item.active && !activeFinderWindow && !isSafariMinimized;

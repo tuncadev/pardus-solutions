@@ -66,7 +66,9 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
     "aria-current",
     "page",
   );
-  await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Page menu" }).getByRole("link")).toHaveCount(
+    8,
+  );
 
   const interfaceStyle = page.getByRole("group", { name: "Interface style" });
   await expect(interfaceStyle).toBeVisible();
@@ -177,25 +179,20 @@ test("shows at most two Selected Work cards on desktop and one on mobile", async
 
   await expect(tablist.getByRole("tab")).toHaveCount(4);
   await expect(carousel).toHaveAttribute("data-visible-case-count", "2");
-  await expect(index.getByText("Case 1–2 / 3")).toBeVisible();
-  await expect(index.getByRole("heading", { name: "PayEm case study" })).toBeVisible();
-  await expect(index.getByRole("heading", { name: "Maruderm case study" })).toBeVisible();
-  await expect(
-    index.getByRole("heading", { name: "Pardus Desktop Assistant case study" }),
-  ).toBeHidden();
+  const allCases = activePanel().locator("[data-case-study-card]");
+  const allCaseCount = await allCases.count();
+  expect(allCaseCount).toBeGreaterThan(2);
+  await expect(index.getByText(`Case 1–2 / ${allCaseCount}`)).toBeVisible();
+  await expect(activePanel().locator('[data-case-study-card][aria-hidden="false"]')).toHaveCount(2);
 
   await index.getByRole("button", { name: "Next case study" }).click();
-  await expect(index.getByText("Case 2–3 / 3")).toBeVisible();
-  await expect(index.getByRole("heading", { name: "PayEm case study" })).toBeHidden();
-  await expect(
-    index.getByRole("heading", { name: "Pardus Desktop Assistant case study" }),
-  ).toBeVisible();
+  await expect(index.getByText(`Case 3–4 / ${allCaseCount}`)).toBeVisible();
+  await expect(activePanel().locator('[data-case-study-card][aria-hidden="false"]')).toHaveCount(2);
 
   await commerceTab.click();
-  await expect(activePanel().getByText("Case 1 / 1")).toBeVisible();
-  await expect(activePanel().getByRole("button", { name: "Next case study" })).toBeDisabled();
+  expect(await activePanel().locator("[data-case-study-card]").count()).toBeGreaterThan(0);
   await allTab.click();
-  await expect(index.getByText("Case 2–3 / 3")).toBeVisible();
+  await expect(index.getByText(`Case 3–4 / ${allCaseCount}`)).toBeVisible();
   await allTab.press("ArrowRight");
   await expect(webTab).toBeFocused();
   await expect(webTab).toHaveAttribute("aria-selected", "true");
@@ -203,7 +200,7 @@ test("shows at most two Selected Work cards on desktop and one on mobile", async
   await page.setViewportSize({ width: 390, height: 844 });
   await allTab.click();
   await expect(carousel).toHaveAttribute("data-visible-case-count", "1");
-  await expect(index.getByText("Case 2 / 3")).toBeVisible();
+  await expect(index.getByText(`Case 3 / ${allCaseCount}`)).toBeVisible();
   await expect(carousel.locator('[data-case-study-card][aria-hidden="false"]')).toHaveCount(1);
   expect(
     await page.evaluate(
@@ -221,7 +218,7 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
 
   await expect(workspacePages.locator('[aria-current="page"]')).toHaveCount(1);
   await workTab.click();
-  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(page).toHaveURL(/\/en\/work#workspace-section$/);
   await expect(page).toHaveTitle(/Projects · PARRDUS-SOLUTIONS/);
   await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toHaveCount(1);
   await expect(page.locator("[data-finder-window]")).toHaveCount(1);
@@ -232,10 +229,10 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
   await notesTab.click();
-  await expect(page).toHaveURL(/\/en\/notes$/);
+  await expect(page).toHaveURL(/\/en\/notes#workspace-section$/);
   await expect(notesTab).toHaveAttribute("aria-current", "page");
   await homeTab.click();
-  await expect(page).toHaveURL(/\/en$/);
+  await expect(page).toHaveURL(/\/en#workspace-section$/);
   await expect(homeTab).toHaveAttribute("aria-current", "page");
 });
 
@@ -259,7 +256,7 @@ test("closes workspace tabs and restores them from the Apple Dock", async ({ pag
     .getByRole("link", { name: "Projects" })
     .click();
 
-  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(page).toHaveURL(/\/en\/work#workspace-section$/);
   await expect(workspaceTabs.getByRole("link")).toHaveCount(8);
   await expect(workspaceTabs.getByRole("link", { name: "Projects" })).toHaveAttribute(
     "aria-current",
@@ -292,7 +289,7 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
   await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
   await workspaceTabs.getByRole("button", { name: "Close Projects tab" }).click();
   await page.locator('[data-ubuntu-launcher-shortcut="work"]').click();
-  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(page).toHaveURL(/\/en\/work#workspace-section$/);
   await expect(workspaceTabs.getByRole("link", { name: "Projects" })).toHaveAttribute(
     "aria-current",
     "page",
@@ -301,18 +298,18 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
   await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
   await workspaceTabs.getByRole("button", { name: "Close Notes tab" }).click();
   await page.locator('[data-ubuntu-launcher-shortcut="notes"]').click();
-  await expect(page).toHaveURL(/\/en\/notes$/);
+  await expect(page).toHaveURL(/\/en\/notes#workspace-section$/);
   await expect(workspaceTabs.getByRole("link", { name: "Notes" })).toHaveAttribute(
     "aria-current",
     "page",
   );
 });
 
-test("does not duplicate browser navigation inside section windows", async ({ page }) => {
+test("renders one page menu inside each section window", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const route of ["/en", "/en/work", "/en/about"] as const) {
     await page.goto(route);
-    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(1);
     await expect(page.locator("[data-finder-window]")).toHaveCount(1);
   }
 });
@@ -324,7 +321,6 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   await page.goto("/en");
 
   const stage = page.locator("[data-safari-window-stage]");
-  const main = page.getByRole("main");
   const dock = page.getByRole("navigation", { name: "Apple Dock" });
   const homeFolder = dock.getByRole("link", { name: "Who am I?" });
   const minimize = page.getByRole("button", { name: "Minimize Safari" });
@@ -363,7 +359,7 @@ test("minimizes Safari into the persistent Apple Dock and restores it by keyboar
   await homeFolder.click();
 
   await expect(stage).toHaveAttribute("data-safari-window-state", "open");
-  await expect(main).toBeFocused();
+  await expect(page.locator("#workspace-section")).toBeFocused();
   await expect(homeFolder).toHaveAttribute("aria-current", "page");
   await expect(dock.getByRole("button", { name: "Focus Safari" })).toBeVisible();
 });
@@ -437,7 +433,7 @@ test("minimizes each page section as its own restorable Dock folder", async ({ p
   const workWindow = page.locator('[data-finder-window-id="homepage-case-studies"]');
   const projectsLauncherFolder = dock.getByRole("link", { name: "Projects" });
   await expect(projectsLauncherFolder).toHaveAttribute("aria-current", "page");
-  await workWindow.getByRole("button", { name: "Minimize Selected Work" }).click();
+  await workWindow.getByRole("button", { name: "Minimize Projects" }).click();
   await expect(workWindow).toHaveAttribute("data-finder-window-state", "minimized");
   await expect(projectsLauncherFolder).not.toHaveAttribute("aria-current");
   await expect(dock.locator('[data-minimized-finder-count="1"]')).toBeVisible();
@@ -458,9 +454,9 @@ test("minimizes each page section as its own restorable Dock folder", async ({ p
     true,
   );
   const minimizedWorkFolder = dock.getByRole("button", {
-    name: "Restore Selected Work from the Dock",
+    name: "Restore Projects from the Dock",
   });
-  await expect(minimizedWorkFolder.getByText("Selected Work", { exact: true })).toBeVisible();
+  await expect(minimizedWorkFolder.getByText("Projects", { exact: true })).toBeVisible();
 
   await projectsLauncherFolder.click();
   await expect(workWindow).toHaveAttribute("data-finder-window-state", "open");
@@ -562,6 +558,7 @@ test("keeps the hero story and facts positions stable across slides", async ({ p
 });
 
 test("renders additional workspace pages inside a Finder window", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   const addedPages = [
     { route: "/en/about", title: "About", tab: "About" },
     { route: "/en/ideas", title: "Ideas", tab: "Ideas" },
@@ -575,7 +572,7 @@ test("renders additional workspace pages inside a Finder window", async ({ page 
     await expect(page).toHaveTitle(new RegExp(`${title} · PARRDUS-SOLUTIONS`));
     await expect(page.getByRole("heading", { level: 1, name: title })).toHaveCount(1);
     await expect(page.locator("[data-finder-window]")).toHaveCount(1);
-    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(1);
     await expect(
       page.getByRole("navigation", { name: "Workspace pages" }).getByRole("link", { name: tab }),
     ).toHaveAttribute("aria-current", "page");
@@ -1084,7 +1081,7 @@ test("renders every supported locale in the Apple workspace", async ({ page }) =
       .getByRole("navigation", { name: workspaceNavigationNames[routeLocale] })
       .getByRole("link", { name: workLabel })
       .click();
-    await expect(page).toHaveURL(new RegExp(`/${routeLocale}/work$`));
+    await expect(page).toHaveURL(new RegExp(`/${routeLocale}/work#workspace-section$`));
     await expect(
       page.getByRole("region", { name: caseStudyCarouselNames[routeLocale] }),
     ).toHaveAttribute("data-visible-case-count", "1");
@@ -1101,7 +1098,7 @@ test("keeps Safari tabs scrollable on mobile without a hamburger", async ({ page
   await expect(page.locator("[data-mobile-workspace-trigger]")).toHaveCount(0);
   expect(await tabs.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
   await tabs.getByRole("link", { name: "Projects" }).click();
-  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(page).toHaveURL(/\/en\/work#workspace-section$/);
 });
 
 test("shows alternate locale flags and preserves the workspace page", async ({ page }) => {

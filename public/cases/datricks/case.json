@@ -1,0 +1,96 @@
+{
+  "id": "datricks",
+  "slug": "datricks",
+  "order": 240,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Control monitoring",
+      "title": "Datricks",
+      "summary": "A product-marketing and resource website for automated business-process and financial-control monitoring, with editorial blocks, careers, animation, lead capture, and analytics.",
+      "imageAlt": "Placeholder image for Datricks",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "WordPress + ACF + GSAP"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Моніторинг контролів",
+      "title": "Datricks",
+      "summary": "Продуктовий і ресурсний сайт для автоматизованого моніторингу бізнес-процесів і фінансових контролів із редакційними блоками, вакансіями, анімацією, lead capture та аналітикою.",
+      "imageAlt": "Зображення-заповнювач для Datricks",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress + ACF + GSAP"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Kontrol izleme",
+      "title": "Datricks",
+      "summary": "Editoryal bloklar, kariyer, animasyon, potansiyel müşteri toplama ve analiz özellikleriyle otomatik iş süreci ve finansal kontrol izleme ürün sitesi.",
+      "imageAlt": "Yer tutucu görsel: Datricks",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "WordPress + ACF + GSAP"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Мониторинг контролей",
+      "title": "Datricks",
+      "summary": "Продуктовый и ресурсный сайт для автоматизированного мониторинга бизнес-процессов и финансовых контролей с редакционными блоками, вакансиями, анимацией, lead capture и аналитикой.",
+      "imageAlt": "Изображение-заполнитель для Datricks",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress + ACF + GSAP"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

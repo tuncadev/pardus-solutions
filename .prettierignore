@@ -4,6 +4,7 @@ coverage
 node_modules
 playwright-report
 test-results
+/tmp/
 .agents/logs/*.jsonl
 .agents/skills/agent-browser
 .agents/skills/composition-patterns

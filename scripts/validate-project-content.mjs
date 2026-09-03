@@ -49,7 +49,7 @@ for (const [index, project] of projects.entries()) {
     fail(`projects[${index}].cover is required`);
   for (const field of ["src", "alt"]) requiredString(project.cover, field, `${index}].cover`);
 
-  const mediaPrefix = `/projects/${project.slug}/`;
+  const mediaPrefix = `/cases/${project.slug}/`;
   if (!project.cover.src.startsWith(mediaPrefix) || project.cover.src.includes("..")) {
     fail(`projects[${index}].cover.src must be local under ${mediaPrefix}`);
   }

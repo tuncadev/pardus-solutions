@@ -1,0 +1,96 @@
+{
+  "id": "nice-actimize",
+  "slug": "nice-actimize",
+  "order": 220,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Financial compliance",
+      "title": "NICE Actimize",
+      "summary": "An enterprise website for financial-crime, compliance, and risk-management solutions, built within the WordPress VIP application model with custom themes and plugins.",
+      "imageAlt": "Placeholder image for NICE Actimize",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "WordPress VIP + Custom Plugins"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Фінансовий комплаєнс",
+      "title": "NICE Actimize",
+      "summary": "Корпоративний сайт рішень для протидії фінансовим злочинам, комплаєнсу й керування ризиками, створений у моделі WordPress VIP із власними темами та плагінами.",
+      "imageAlt": "Зображення-заповнювач для NICE Actimize",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress VIP + Custom Plugins"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Finansal uyumluluk",
+      "title": "NICE Actimize",
+      "summary": "Özel tema ve eklentilerle WordPress VIP uygulama modeli üzerinde geliştirilen finansal suç, uyumluluk ve risk yönetimi çözümleri kurumsal sitesi.",
+      "imageAlt": "Yer tutucu görsel: NICE Actimize",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "WordPress VIP + Custom Plugins"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Финансовый комплаенс",
+      "title": "NICE Actimize",
+      "summary": "Корпоративный сайт решений для противодействия финансовым преступлениям, комплаенса и управления рисками, созданный в модели WordPress VIP с собственными темами и плагинами.",
+      "imageAlt": "Изображение-заполнитель для NICE Actimize",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress VIP + Custom Plugins"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

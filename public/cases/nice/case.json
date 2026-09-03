@@ -1,0 +1,96 @@
+{
+  "id": "nice",
+  "slug": "nice",
+  "order": 210,
+  "published": true,
+  "categoryIds": ["web"],
+  "image": {
+    "file": "placeholder.png",
+    "width": 1440,
+    "height": 900
+  },
+  "factOrder": ["primary", "system", "proof"],
+  "nonTranslatableFacts": ["system"],
+  "locales": {
+    "en": {
+      "tag": "Enterprise platform",
+      "title": "NICE",
+      "summary": "A large multilingual enterprise website with reusable marketing blocks, localized content, experimentation, analytics, and rich media across WordPress and headless delivery layers.",
+      "imageAlt": "Placeholder image for NICE",
+      "facts": {
+        "primary": {
+          "label": "Role",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Stack",
+          "value": "WordPress VIP + Next.js + i18n"
+        },
+        "proof": {
+          "label": "Evidence",
+          "value": "Local implementation and source files"
+        }
+      }
+    },
+    "uk": {
+      "tag": "Enterprise-платформа",
+      "title": "NICE",
+      "summary": "Великий багатомовний корпоративний сайт із повторно використовуваними маркетинговими блоками, локалізованим контентом, експериментами, аналітикою та rich media у WordPress і headless-шарах.",
+      "imageAlt": "Зображення-заповнювач для NICE",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress VIP + Next.js + i18n"
+        },
+        "proof": {
+          "label": "Підтвердження",
+          "value": "Локальна реалізація та вихідні файли"
+        }
+      }
+    },
+    "tr": {
+      "tag": "Kurumsal platform",
+      "title": "NICE",
+      "summary": "WordPress ve headless sunum katmanlarında yeniden kullanılabilir pazarlama blokları, yerelleştirilmiş içerik, deneyler, analiz ve zengin medya sunan büyük çok dilli kurumsal site.",
+      "imageAlt": "Yer tutucu görsel: NICE",
+      "facts": {
+        "primary": {
+          "label": "Rol",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Teknoloji",
+          "value": "WordPress VIP + Next.js + i18n"
+        },
+        "proof": {
+          "label": "Kanıt",
+          "value": "Yerel uygulama ve kaynak dosyaları"
+        }
+      }
+    },
+    "uk-ru": {
+      "tag": "Enterprise-платформа",
+      "title": "NICE",
+      "summary": "Крупный многоязычный корпоративный сайт с переиспользуемыми маркетинговыми блоками, локализованным контентом, экспериментами, аналитикой и rich media в WordPress и headless-слоях.",
+      "imageAlt": "Изображение-заполнитель для NICE",
+      "facts": {
+        "primary": {
+          "label": "Роль",
+          "value": "Full-stack Developer"
+        },
+        "system": {
+          "label": "Стек",
+          "value": "WordPress VIP + Next.js + i18n"
+        },
+        "proof": {
+          "label": "Подтверждение",
+          "value": "Локальная реализация и исходные файлы"
+        }
+      }
+    }
+  }
+}

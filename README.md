@@ -24,8 +24,8 @@ Open [https://pardus.comp/studio/content](https://pardus.comp/studio/content) an
 - `src/content/pages/` — one four-locale JSON source per page for metadata and page-global copy
 - `src/content/components/` — one four-locale JSON source per text-bearing component and its editable data
 - `src/content/projects/` — typed full project records
+- `public/cases/` — dynamic Selected Work folders containing `case.json` and screenshots
 - `src/lib/` — reusable non-visual utilities
-- `public/projects/` — locally owned project media
 - `tests/` — browser, accessibility, and future visual-regression coverage
 - `docs/` — tracked architecture, design-system, content, and quality contracts
 - `illustrations/` — local, Git-ignored briefs, mockups, approval records, and exports
@@ -41,6 +41,24 @@ npm run workspace:validate
 ```
 
 `quality` validates tracked application content, media, lint, types, formatting, unit tests, a production build, browser smoke tests, and automated accessibility. `quality:full` adds the automated browser performance budget. `workspace:validate` separately checks local illustration and agent-support files, which intentionally remain outside Git.
+
+## Production deployment
+
+Production deploys automatically from the private GitHub repository when a commit is pushed to `master`.
+
+1. Make and validate changes locally.
+2. Commit the intended files to `master`.
+3. Push `master` to `origin`.
+4. GitHub Actions runs the static quality gate and production build.
+5. A standalone release is uploaded to a commit-addressed directory on `citymody` hosting.
+6. The `/home/citymody/tunca.site/www/current` symlink is switched atomically and Ukraine.com.ua restarts the managed Node.js process.
+7. The workflow verifies the public English routes on `https://www.tunca.site`; a failed health check restores the prior release before reporting failure.
+
+The production runtime environment remains server-side at `/home/citymody/tunca.site/shared/.env.production` and is not stored in Git or GitHub Actions. Deployment credentials and the provider API token are encrypted GitHub Actions secrets.
+
+## Adding a Selected Work case
+
+Create `public/cases/<slug>/`, add a screenshot and a localized `case.json`, then refresh the Projects page. The server discovers valid published folders automatically. See [docs/cases.md](docs/cases.md) for the schema and editing workflow.
 
 ## Optional illustration workspace
 
