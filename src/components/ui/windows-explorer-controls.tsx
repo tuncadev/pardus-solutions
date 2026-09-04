@@ -2,17 +2,23 @@
 
 type WindowsExplorerControlsProps = {
   minimizeLabel: string;
+  maximizeLabel: string;
   closeLabel: string;
   onMinimize: () => void;
+  onToggleMaximize: () => void;
   onClose: () => void;
+  maximized: boolean;
   target: string;
 };
 
 export function WindowsExplorerControls({
   minimizeLabel,
+  maximizeLabel,
   closeLabel,
   onMinimize,
+  onToggleMaximize,
   onClose,
+  maximized,
   target,
 }: WindowsExplorerControlsProps) {
   return (
@@ -27,9 +33,22 @@ export function WindowsExplorerControls({
       >
         <span aria-hidden="true" className="h-px w-3 bg-current" />
       </button>
-      <span aria-hidden="true" className="grid size-11 place-items-center">
-        <span className="size-3 border border-current" />
-      </span>
+      <button
+        type="button"
+        onClick={onToggleMaximize}
+        aria-label={maximizeLabel}
+        title={maximizeLabel}
+        data-window-maximize={target}
+        data-window-maximized={maximized ? "true" : "false"}
+        className="focus-visible:outline-focus grid size-11 shrink-0 place-items-center transition-colors hover:bg-[var(--windows-control-hover)] focus-visible:outline-3 focus-visible:outline-offset-[-3px] active:bg-[var(--windows-control-active)] motion-reduce:transition-none"
+      >
+        <span aria-hidden="true" className="relative size-3">
+          <span className="absolute inset-0 border border-current" />
+          {maximized ? (
+            <span className="absolute -top-1 -right-1 size-2 border border-current bg-[var(--system-chrome)]" />
+          ) : null}
+        </span>
+      </button>
       <button
         type="button"
         onClick={onClose}

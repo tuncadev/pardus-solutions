@@ -148,6 +148,8 @@ export type SiteShellContent = {
     folderClosed: string;
     folderOpened: string;
     minimizeFinder: string;
+    maximizeFolder: string;
+    restoreFolderSize: string;
     restoreFinder: string;
     restoreFiles: string;
     restoreExplorer: string;

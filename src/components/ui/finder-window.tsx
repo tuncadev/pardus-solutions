@@ -5,6 +5,7 @@ import { useFinderWindow } from "@/components/ui/apple-desktop";
 import { UbuntuFilesControls } from "@/components/ui/ubuntu-files-controls";
 import { UbuntuFolderIcon } from "@/components/ui/ubuntu-folder-icon";
 import { WindowCloseButton } from "@/components/ui/window-close-button";
+import { WindowMaximizeButton } from "@/components/ui/window-maximize-button";
 import { WindowMinimizeButton } from "@/components/ui/window-minimize-button";
 import { WindowControls } from "@/components/ui/window-controls";
 import { WindowsExplorerControls } from "@/components/ui/windows-explorer-controls";
@@ -48,7 +49,16 @@ export function FinderWindow({
 }: FinderWindowProps) {
   const windowRef = useRef<HTMLDivElement>(null);
   const { openFolderIds } = useWorkspaceFolders();
-  const { close, closeLabel, minimize, minimizeLabel, phase } = useFinderWindow(windowId, title);
+  const {
+    close,
+    closeLabel,
+    maximizeLabel,
+    maximized,
+    minimize,
+    minimizeLabel,
+    phase,
+    toggleMaximize,
+  } = useFinderWindow(windowId, title);
   const handleMinimize = useCallback(() => {
     if (windowRef.current) {
       minimize(windowRef.current);
@@ -65,6 +75,7 @@ export function FinderWindow({
       data-finder-window
       data-finder-window-id={windowId}
       data-finder-window-state={phase}
+      data-finder-window-maximized={maximized ? "true" : "false"}
       hidden={isClosed || phase === "minimized"}
       aria-hidden={isUnavailable ? true : undefined}
       inert={isUnavailable}
@@ -86,6 +97,14 @@ export function FinderWindow({
               <WindowMinimizeButton
                 label={minimizeLabel}
                 onMinimize={handleMinimize}
+                target={windowId}
+              />
+            }
+            maximizeControl={
+              <WindowMaximizeButton
+                label={maximizeLabel}
+                maximized={maximized}
+                onToggleMaximize={toggleMaximize}
                 target={windowId}
               />
             }
@@ -159,22 +178,29 @@ export function FinderWindow({
           </span>
           <UbuntuFilesControls
             minimizeLabel={minimizeLabel}
+            maximizeLabel={maximizeLabel}
             closeLabel={closeLabel}
             onMinimize={handleMinimize}
+            onToggleMaximize={toggleMaximize}
             onClose={handleClose}
+            maximized={maximized}
             target={windowId}
           />
           <WindowsExplorerControls
             minimizeLabel={minimizeLabel}
+            maximizeLabel={maximizeLabel}
             closeLabel={closeLabel}
             onMinimize={handleMinimize}
+            onToggleMaximize={toggleMaximize}
             onClose={handleClose}
+            maximized={maximized}
             target={windowId}
           />
         </div>
       </div>
 
       <div
+        data-finder-window-body
         className={cn(
           "min-w-0",
           sidebar && !inspector && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]",

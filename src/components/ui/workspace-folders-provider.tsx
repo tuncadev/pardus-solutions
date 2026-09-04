@@ -5,8 +5,11 @@ import type { WorkspacePageId } from "@/content/pages";
 
 type WorkspaceFoldersContextValue = {
   openFolderIds: ReadonlySet<WorkspacePageId>;
+  isWorkspaceWindowMaximized: boolean;
   closeFolder: (pageId: WorkspacePageId) => void;
   openFolder: (pageId: WorkspacePageId) => void;
+  restoreWorkspaceWindowSize: () => void;
+  toggleWorkspaceWindowMaximized: () => void;
 };
 
 const WorkspaceFoldersContext = createContext<WorkspaceFoldersContextValue | null>(null);
@@ -21,6 +24,7 @@ export function WorkspaceFoldersProvider({
   const [openFolderIds, setOpenFolderIds] = useState<ReadonlySet<WorkspacePageId>>(
     () => new Set(initialPageIds),
   );
+  const [isWorkspaceWindowMaximized, setIsWorkspaceWindowMaximized] = useState(false);
   const closeFolder = useCallback((pageId: WorkspacePageId) => {
     setOpenFolderIds((current) => {
       if (!current.has(pageId)) return current;
@@ -37,9 +41,29 @@ export function WorkspaceFoldersProvider({
       return new Set([...current, pageId]);
     });
   }, []);
+  const restoreWorkspaceWindowSize = useCallback(() => {
+    setIsWorkspaceWindowMaximized(false);
+  }, []);
+  const toggleWorkspaceWindowMaximized = useCallback(() => {
+    setIsWorkspaceWindowMaximized((current) => !current);
+  }, []);
   const value = useMemo(
-    () => ({ openFolderIds, closeFolder, openFolder }),
-    [closeFolder, openFolder, openFolderIds],
+    () => ({
+      openFolderIds,
+      isWorkspaceWindowMaximized,
+      closeFolder,
+      openFolder,
+      restoreWorkspaceWindowSize,
+      toggleWorkspaceWindowMaximized,
+    }),
+    [
+      closeFolder,
+      isWorkspaceWindowMaximized,
+      openFolder,
+      openFolderIds,
+      restoreWorkspaceWindowSize,
+      toggleWorkspaceWindowMaximized,
+    ],
   );
 
   return <WorkspaceFoldersContext value={value}>{children}</WorkspaceFoldersContext>;

@@ -344,6 +344,80 @@
   transform-origin: center;
 }
 
+[data-system-desktop][data-window-maximized="true"] {
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-ubuntu-top-panel],
+[data-system-desktop][data-window-maximized="true"] [data-system-launcher] {
+  display: none !important;
+}
+
+[data-system-desktop][data-window-maximized="true"] .desktop-workspace-stage,
+[data-system-desktop][data-window-maximized="true"] .desktop-workspace {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0;
+}
+
+[data-system-desktop][data-window-maximized="true"] .desktop-workspace {
+  gap: 0;
+  overflow: hidden;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-workspace-toolbar] {
+  flex: 0 0 auto;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+
+[data-system-desktop][data-window-maximized="true"] .workspace-content {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-page-sections],
+[data-system-desktop][data-window-maximized="true"] [data-page-sections] > section {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-finder-window] {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-finder-titlebar] {
+  flex: 0 0 auto;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-finder-window-body] {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+[data-system-desktop][data-window-maximized="true"] [data-finder-window] > :last-child {
+  flex: 0 0 auto;
+}
+
 [data-page-sections] > section:has(> [data-finder-window][data-finder-window-state="minimized"]) {
   display: none;
 }

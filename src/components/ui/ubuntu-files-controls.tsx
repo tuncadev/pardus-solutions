@@ -2,17 +2,23 @@
 
 type UbuntuFilesControlsProps = {
   minimizeLabel: string;
+  maximizeLabel: string;
   closeLabel: string;
   onMinimize: () => void;
+  onToggleMaximize: () => void;
   onClose: () => void;
+  maximized: boolean;
   target: string;
 };
 
 export function UbuntuFilesControls({
   minimizeLabel,
+  maximizeLabel,
   closeLabel,
   onMinimize,
+  onToggleMaximize,
   onClose,
+  maximized,
   target,
 }: UbuntuFilesControlsProps) {
   return (
@@ -27,9 +33,22 @@ export function UbuntuFilesControls({
       >
         <span aria-hidden="true" className="h-px w-3 bg-current" />
       </button>
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg text-[#241f31]">
-        <span className="size-3 border border-current" />
-      </span>
+      <button
+        type="button"
+        onClick={onToggleMaximize}
+        aria-label={maximizeLabel}
+        title={maximizeLabel}
+        data-window-maximize={target}
+        data-window-maximized={maximized ? "true" : "false"}
+        className="focus-visible:outline-focus grid size-11 shrink-0 place-items-center rounded-lg text-[#241f31] transition-colors duration-150 hover:bg-black/7 focus-visible:outline-3 focus-visible:outline-offset-1 active:bg-black/12 motion-reduce:transition-none"
+      >
+        <span aria-hidden="true" className="relative size-3">
+          <span className="absolute inset-0 border border-current" />
+          {maximized ? (
+            <span className="absolute -top-1 -right-1 size-2 border border-current bg-[#f7f5f4]" />
+          ) : null}
+        </span>
+      </button>
       <button
         type="button"
         onClick={onClose}

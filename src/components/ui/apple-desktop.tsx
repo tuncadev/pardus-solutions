@@ -37,6 +37,8 @@ export type AppleDesktopMessages = {
   folderClosed: string;
   folderOpened: string;
   minimizeFinder: string;
+  maximizeFolder: string;
+  restoreFolderSize: string;
   restoreFinder: string;
   restoreFiles: string;
   restoreExplorer: string;
@@ -74,10 +76,14 @@ type FinderWindowRequest = {
 
 type AppleDesktopContextValue = {
   finderWindows: FinderWindowRecord[];
+  isFinderMaximized: boolean;
   closeFinder: (pageId: WorkspacePageId, windowId: string, title: string) => void;
   closeFinderLabel: string;
   minimizeFinder: (request: FinderWindowRequest) => void;
   minimizeFinderLabel: string;
+  toggleMaximizeFinder: () => void;
+  maximizeFinderLabel: string;
+  restoreFinderSizeLabel: string;
 };
 
 const AppleDesktopContext = createContext<AppleDesktopContextValue | null>(null);
@@ -126,8 +132,17 @@ function positionFolderMenu(
 }
 
 export function useFinderWindow(windowId: string, title: string) {
-  const { finderWindows, closeFinder, closeFinderLabel, minimizeFinder, minimizeFinderLabel } =
-    useAppleDesktopContext();
+  const {
+    finderWindows,
+    isFinderMaximized,
+    closeFinder,
+    closeFinderLabel,
+    minimizeFinder,
+    minimizeFinderLabel,
+    toggleMaximizeFinder,
+    maximizeFinderLabel,
+    restoreFinderSizeLabel,
+  } = useAppleDesktopContext();
   const finderWindow = finderWindows.find((item) => item.windowId === windowId);
   const minimize = useCallback(
     (element: HTMLElement) => minimizeFinder({ windowId, title, element }),
@@ -140,6 +155,12 @@ export function useFinderWindow(windowId: string, title: string) {
     close: (pageId: WorkspacePageId) => closeFinder(pageId, windowId, title),
     closeLabel: formatFinderMessage(closeFinderLabel, title),
     phase: finderWindow?.phase ?? "open",
+    maximized: isFinderMaximized,
+    toggleMaximize: toggleMaximizeFinder,
+    maximizeLabel: formatFinderMessage(
+      isFinderMaximized ? restoreFinderSizeLabel : maximizeFinderLabel,
+      title,
+    ),
   };
 }
 
@@ -193,7 +214,14 @@ export function AppleDesktop({
   ubuntuTopPanelMessages,
   launcherItems,
 }: AppleDesktopProps) {
-  const { openFolderIds, closeFolder, openFolder } = useWorkspaceFolders();
+  const {
+    openFolderIds,
+    isWorkspaceWindowMaximized,
+    closeFolder,
+    openFolder,
+    restoreWorkspaceWindowSize,
+    toggleWorkspaceWindowMaximized,
+  } = useWorkspaceFolders();
   const systemTheme = useSystemTheme();
   const isUbuntu = systemTheme === "ubuntu";
   const isWindows = systemTheme === "windows";
@@ -276,6 +304,7 @@ export function AppleDesktop({
 
   const minimizeFinder = useCallback(
     ({ windowId, title, element }: FinderWindowRequest) => {
+      restoreWorkspaceWindowSize();
       finderElementsRef.current.set(windowId, element);
       setFinderWindows((current) => {
         const existing = current.find((item) => item.windowId === windowId);
@@ -330,6 +359,7 @@ export function AppleDesktop({
       messages.explorerMinimized,
       messages.filesMinimized,
       messages.finderMinimized,
+      restoreWorkspaceWindowSize,
       watchFinderMinimize,
     ],
   );
@@ -396,6 +426,7 @@ export function AppleDesktop({
 
   const closeFinder = useCallback(
     (pageId: WorkspacePageId, windowId: string, title: string) => {
+      restoreWorkspaceWindowSize();
       finderAnimationsRef.current.get(windowId)?.cancel();
       finderAnimationsRef.current.delete(windowId);
       finderElementsRef.current.delete(windowId);
@@ -404,8 +435,12 @@ export function AppleDesktop({
       setAnnouncement(formatFinderMessage(messages.folderClosed, title));
       afterNextPaint(() => folderMenuButtonRef.current?.focus());
     },
-    [closeFolder, messages.folderClosed],
+    [closeFolder, messages.folderClosed, restoreWorkspaceWindowSize],
   );
+  const toggleMaximizeFinder = useCallback(() => {
+    setIsFolderMenuOpen(false);
+    toggleWorkspaceWindowMaximized();
+  }, [toggleWorkspaceWindowMaximized]);
 
   const activeFinderWindow = finderWindows[0];
   const activateLauncherItem = useCallback(
@@ -463,15 +498,20 @@ export function AppleDesktop({
     <AppleDesktopContext.Provider
       value={{
         finderWindows,
+        isFinderMaximized: isWorkspaceWindowMaximized,
         closeFinder,
         closeFinderLabel: messages.closeFolder,
         minimizeFinder,
         minimizeFinderLabel: messages.minimizeFinder,
+        toggleMaximizeFinder,
+        maximizeFinderLabel: messages.maximizeFolder,
+        restoreFinderSizeLabel: messages.restoreFolderSize,
       }}
     >
       <div
         data-apple-desktop
         data-system-desktop
+        data-window-maximized={isWorkspaceWindowMaximized ? "true" : "false"}
         className="system-desktop page-shell text-foreground relative min-h-dvh overflow-x-hidden p-2 transition-colors duration-150 motion-reduce:transition-none"
       >
         <UbuntuTopPanel messages={ubuntuTopPanelMessages} />

@@ -177,13 +177,17 @@ test("reopens closed folders from Ubuntu Applications and Windows Start", async 
   const windowsStart = page.getByRole("button", { name: "Open Start" });
   await windowsStart.click();
   const windowsFolderMenu = page.locator("#workspace-folder-menu");
-  const windowsTriggerBox = await windowsStart.boundingBox();
-  const windowsMenuBox = await windowsFolderMenu.boundingBox();
-
-  expect(windowsTriggerBox).not.toBeNull();
-  expect(windowsMenuBox).not.toBeNull();
   await expect(windowsFolderMenu).toHaveAttribute("data-folder-menu-placement", "above");
-  expect(windowsMenuBox!.y + windowsMenuBox!.height).toBeLessThan(windowsTriggerBox!.y);
+  await expect
+    .poll(async () => {
+      const windowsTriggerBox = await windowsStart.boundingBox();
+      const windowsMenuBox = await windowsFolderMenu.boundingBox();
+
+      if (!windowsTriggerBox || !windowsMenuBox) return false;
+
+      return windowsMenuBox.y + windowsMenuBox.height < windowsTriggerBox.y;
+    })
+    .toBe(true);
   await page.getByRole("link", { name: "Open Who am I?" }).click();
   await expect(page.locator("[data-finder-window]")).toBeVisible();
 });
@@ -208,6 +212,77 @@ test("switches among Apple, Ubuntu, and Windows folder styles", async ({ page })
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-system-theme", "windows");
+});
+
+test("maximizes the active folder below a flush toolbar and restores it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+
+  const desktop = page.locator("[data-system-desktop]");
+  const toolbar = page.locator("[data-workspace-toolbar]");
+  const finder = page.locator("[data-finder-window]");
+  const dock = page.getByRole("navigation", { name: "Apple Dock" });
+  const maximize = page.getByRole("button", { name: "Maximize Who am I?" });
+
+  await maximize.click();
+
+  await expect(desktop).toHaveAttribute("data-window-maximized", "true");
+  await expect(finder).toHaveAttribute("data-finder-window-maximized", "true");
+  await expect(dock).toBeHidden();
+  const restore = page.getByRole("button", { name: "Restore Who am I? window size" });
+  await expect(restore).toBeFocused();
+
+  const toolbarBox = await toolbar.boundingBox();
+  const finderBox = await finder.boundingBox();
+  const viewport = page.viewportSize()!;
+
+  expect(toolbarBox).not.toBeNull();
+  expect(finderBox).not.toBeNull();
+  expect(Math.abs(toolbarBox!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toolbarBox!.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toolbarBox!.width - viewport.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(finderBox!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(finderBox!.y - (toolbarBox!.y + toolbarBox!.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(finderBox!.width - viewport.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(finderBox!.y + finderBox!.height - viewport.height)).toBeLessThanOrEqual(1);
+  await expect(toolbar).toHaveCSS("border-radius", "0px");
+  await expect(finder).toHaveCSS("border-radius", "0px");
+
+  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
+  await expect(page.locator("[data-ubuntu-top-panel]")).toBeHidden();
+  expect(Math.abs((await toolbar.boundingBox())!.y)).toBeLessThanOrEqual(1);
+  await page.getByRole("button", { name: "Use Apple interface style" }).click();
+
+  await restore.click();
+
+  await expect(desktop).toHaveAttribute("data-window-maximized", "false");
+  await expect(finder).toHaveAttribute("data-finder-window-maximized", "false");
+  await expect(dock).toBeVisible();
+  await expect(page.getByRole("button", { name: "Maximize Who am I?" })).toBeFocused();
+});
+
+test("keeps the workspace maximized when navigating from the folder sidebar", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+
+  await page.getByRole("button", { name: "Maximize Who am I?" }).click();
+  await page
+    .getByRole("navigation", { name: "Page menu" })
+    .getByRole("link", { name: "Projects" })
+    .click();
+
+  await expect(page).toHaveURL(/\/en\/work$/);
+  await expect(page.locator("[data-system-desktop]")).toHaveAttribute(
+    "data-window-maximized",
+    "true",
+  );
+  await expect(page.locator("[data-finder-window]")).toHaveAttribute(
+    "data-finder-window-maximized",
+    "true",
+  );
+  await expect(page.getByRole("button", { name: "Restore Projects window size" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Apple Dock" })).toBeHidden();
 });
 
 test("minimizes and restores the active folder from the launcher", async ({ page }) => {
