@@ -93,7 +93,7 @@ jobs:
         id: healthcheck
         continue-on-error: true
         run: |
-          health_paths=("/en" "/en/work" "/en/notes")
+          health_paths=("/en" "/en/work" "/en/insights")
           response_body="$(mktemp)"
           trap 'rm -f "$response_body"' EXIT
           for attempt in $(seq 1 36); do
