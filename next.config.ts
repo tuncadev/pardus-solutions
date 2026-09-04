@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   typedRoutes: true,
+  devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   allowedDevOrigins: ["pardus.comp"],
   images: {

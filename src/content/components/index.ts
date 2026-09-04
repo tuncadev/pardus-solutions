@@ -9,12 +9,16 @@ import insightsPageJson from "@/content/components/insights-page.json";
 import localeSwitcherJson from "@/content/components/locale-switcher.json";
 import paletteSwitcherJson from "@/content/components/palette-switcher.json";
 import siteShellJson from "@/content/components/site-shell.json";
+import systemThemeSwitcherJson from "@/content/components/system-theme-switcher.json";
+import systemWelcomeJson from "@/content/components/system-welcome.json";
+import workspaceBlogRailJson from "@/content/components/workspace-blog-rail.json";
 import workspaceNavigationJson from "@/content/components/workspace-navigation.json";
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
 import { getPageDefinition, type WorkspacePageId } from "@/content/pages";
 import type { AppLocale } from "@/i18n/routing";
 import type { CaseStudyCategoryId } from "@/lib/cases/types";
 import type { PaletteId } from "@/lib/palettes";
+import type { SystemThemeId } from "@/lib/system-themes";
 
 type LocalizedDefinition<T> = {
   id: string;
@@ -127,7 +131,36 @@ type InsightsPageDefinition = LocalizedDefinition<InsightsPageContent> & {
 
 export type SiteShellContent = {
   skipLink: string;
-  workspaceNavigation: string;
+  pageMenu: string;
+  ubuntuTopPanel: {
+    activities: string;
+    fileManagerName: string;
+  };
+  appleDesktop: {
+    dockLabel: string;
+    ubuntuLauncherLabel: string;
+    windowsTaskbarLabel: string;
+    launcherShortcuts: string;
+    windowsStart: string;
+    openFolderMenu: string;
+    closeFolder: string;
+    openFolder: string;
+    folderClosed: string;
+    folderOpened: string;
+    minimizeFinder: string;
+    restoreFinder: string;
+    restoreFiles: string;
+    restoreExplorer: string;
+    finderMinimized: string;
+    filesMinimized: string;
+    explorerMinimized: string;
+    finderRestored: string;
+    filesRestored: string;
+    explorerRestored: string;
+    minimizedFinderWindows: string;
+    minimizedFilesWindows: string;
+    minimizedExplorerWindows: string;
+  };
 };
 
 export type LocaleSwitcherContent = {
@@ -143,6 +176,29 @@ export type PaletteSwitcherContent = {
   palettes: Record<PaletteId, string>;
 };
 
+export type SystemThemeSwitcherContent = {
+  legend: string;
+  prompt: string;
+  activeLabel: string;
+  useLabel: string;
+  unavailableLabel: string;
+  systems: Record<SystemThemeId, string>;
+};
+
+export type SystemWelcomeContent = {
+  eyebrow: string;
+  dialogTitle: string;
+  titleBefore: string;
+  titleAfter: string;
+  description: string;
+  settingsLabel: string;
+  rememberNote: string;
+  chooseLabel: string;
+  unavailableLabel: string;
+  comingSoon: string;
+  systems: Record<SystemThemeId, string>;
+};
+
 export type HomepageHeroFactId =
   | "locatedAt"
   | "latestPositions"
@@ -156,13 +212,23 @@ export type WorkspaceNavigationContent = {
   labels: Record<WorkspacePageId, string>;
 };
 
+export type WorkspaceBlogRailContent = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  posts: Array<{
+    label: string;
+    title: string;
+    excerpt: string;
+    status: string;
+  }>;
+};
+
 export type WorkspaceNavigationItem = {
   id: WorkspacePageId;
   icon: string;
   label: string;
-  href: {
-    pathname: ReturnType<typeof getPageDefinition>["route"];
-  };
+  href: ReturnType<typeof getPageDefinition>["route"];
 };
 
 type WorkspaceNavigationDefinition = LocalizedDefinition<WorkspaceNavigationContent> & {
@@ -238,6 +304,11 @@ const insightsPageDefinition = insightsPageJson as InsightsPageDefinition;
 const localeSwitcherDefinition = localeSwitcherJson as LocalizedDefinition<LocaleSwitcherContent>;
 const paletteSwitcherDefinition =
   paletteSwitcherJson as LocalizedDefinition<PaletteSwitcherContent>;
+const systemThemeSwitcherDefinition =
+  systemThemeSwitcherJson as LocalizedDefinition<SystemThemeSwitcherContent>;
+const systemWelcomeDefinition = systemWelcomeJson as LocalizedDefinition<SystemWelcomeContent>;
+const workspaceBlogRailDefinition =
+  workspaceBlogRailJson as LocalizedDefinition<WorkspaceBlogRailContent>;
 const workspaceNavigationDefinition = workspaceNavigationJson as WorkspaceNavigationDefinition;
 const homepageHeroDefinition = homepageHeroJson as HomepageHeroDefinition;
 const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStudiesDefinition;
@@ -287,6 +358,18 @@ export function getPaletteSwitcherContent(locale: AppLocale) {
   return getLocalizedContent(paletteSwitcherDefinition.locales, locale);
 }
 
+export function getSystemThemeSwitcherContent(locale: AppLocale) {
+  return getLocalizedContent(systemThemeSwitcherDefinition.locales, locale);
+}
+
+export function getSystemWelcomeContent(locale: AppLocale) {
+  return getLocalizedContent(systemWelcomeDefinition.locales, locale);
+}
+
+export function getWorkspaceBlogRailContent(locale: AppLocale) {
+  return getLocalizedContent(workspaceBlogRailDefinition.locales, locale);
+}
+
 export function getWorkspaceNavigationContent(locale: AppLocale) {
   const content = getLocalizedContent(workspaceNavigationDefinition.locales, locale);
 
@@ -294,9 +377,7 @@ export function getWorkspaceNavigationContent(locale: AppLocale) {
     id: pageId,
     icon,
     label: content.labels[pageId],
-    href: {
-      pathname: getPageDefinition(pageId).route,
-    },
+    href: getPageDefinition(pageId).route,
   }));
 }
 

@@ -104,10 +104,26 @@ export const studioContentResources: StudioContentResource[] = [
   })),
   {
     id: "interface-site-shell",
-    label: "Portfolio shell messages",
-    description: "Skip-link and primary portfolio navigation labels.",
+    label: "Desktop & folder messages",
+    description: "Desktop launcher, folder navigation, and window status messages.",
     group: "interface",
     relativePath: "components/site-shell.json",
+    previewPath: "/en",
+  },
+  {
+    id: "interface-system-welcome",
+    label: "Welcome screen",
+    description: "First-visit system-choice dialog and supporting guidance.",
+    group: "interface",
+    relativePath: "components/system-welcome.json",
+    previewPath: "/en",
+  },
+  {
+    id: "interface-system-theme",
+    label: "System style switcher",
+    description: "Apple, Ubuntu, and Windows selector labels and states.",
+    group: "interface",
+    relativePath: "components/system-theme-switcher.json",
     previewPath: "/en",
   },
   {

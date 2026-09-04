@@ -1,4 +1,5 @@
 import { getIndependentWorkPageContent } from "@/content/components";
+import { WorkspaceWindowBreadcrumb } from "@/components/ui/workspace-window-breadcrumb";
 import type { AppLocale } from "@/i18n/routing";
 
 export function IndependentWorkPage({ locale }: { locale: AppLocale }) {
@@ -6,6 +7,8 @@ export function IndependentWorkPage({ locale }: { locale: AppLocale }) {
 
   return (
     <>
+      <WorkspaceWindowBreadcrumb windowTitle={content.windowTitle} />
+
       <header className="border-line border-b px-5 py-7 sm:px-8 sm:py-8">
         <p className="text-accent font-mono text-xs leading-5 font-medium tracking-[0.1em] uppercase">
           {content.eyebrow}

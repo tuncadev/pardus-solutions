@@ -4,9 +4,10 @@
 
 - Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID and locale-neutral route, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
 - The eight public workspace destinations are Who am I?, Projects, Capabilities, Approach, Independent Work, Insights, About, and Contact. Detailed page-body copy for the six editorial pages lives in matching component records so the shared route remains composition-only.
-- `src/content/components/workspace-navigation.json` is the single navigation registry. Its locale-neutral `data.items` array controls navigation order, visibility, and stable identifiers; its four locale records own every item label. The shared numbered route index consumes this registry, so adding or removing an item updates the public navigation.
+- `src/content/components/workspace-navigation.json` is the single navigation registry. Its locale-neutral `data.items` array controls navigation order, visibility, and icons; its four locale records own every item label. The in-window folder menu and system launchers consume this registry, so adding or removing an item updates every active navigation surface together.
 - Every text-bearing component has one file at `src/content/components/<component-id>.json`. Its `locales` object owns all user-facing text; an optional `data` object owns editable locale-neutral structures such as links, ordering, category membership, media paths, and dimensions.
-- Pure presentation primitives that receive content through props or own only decorative marks do not receive empty JSON files. Examples include the fieldbook grid and brand watermark.
+- `workspace-blog-rail.json` owns the localized placeholder article previews shown in the right rail of every folder page. These records remain explicitly labeled placeholders until real editorial content and routes replace them.
+- Pure presentation primitives that receive content through props or own only decorative marks do not receive empty JSON files. Examples include `FinderWindow` and `WindowControls`.
 - `src/content/pages/index.ts` and `src/content/components/index.ts` are the typed read boundary. React and route files consume those loaders instead of importing raw JSON or embedding reusable copy.
 - Interpolated strings use named `{variable}` placeholders. `interpolateContent()` resolves them at the component boundary.
 - `homepage-hero.json` owns the personal narrative as three ordered `story.slides` in every locale. Each slide preserves several related paragraphs with line breaks; localized story controls and `{current}`/`{total}` position patterns live beside them so Studio can edit the complete experience without JSX copy.
@@ -15,7 +16,7 @@
 
 ## Extension workflow
 
-To add a page, create its JSON record, register the import and ID in `src/content/pages/index.ts`, add the route pathname when needed, and compose the route from existing sections. Add its ID, stable icon field, and four labels to `workspace-navigation.json` only when it should appear in the shared numbered index.
+To add a page, create its JSON record, register the import and ID in `src/content/pages/index.ts`, add the route pathname when needed, and compose the route from existing sections. Add its ID, icon, and four labels to `workspace-navigation.json` only when it should appear in the shared menu surfaces.
 
 To add a text-bearing component, create its JSON record, define the typed localized/data contract in `src/content/components/index.ts`, expose one loader, and pass the resulting serializable values into the component. Keep visual-only implementation details in React rather than JSON.
 
