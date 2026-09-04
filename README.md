@@ -62,7 +62,7 @@ Create `public/cases/<slug>/`, add a screenshot and a localized `case.json`, the
 
 ## Optional illustration workspace
 
-P-001 Concept 07 — System Atelier remains the foundation, with P-003 R2 approved as its Apple Safari/Finder system-theme extension. Create new work under `illustrations/` only when an illustration, mockup, concept board, or visual review artifact is explicitly requested. Ordinary frontend implementation proceeds directly; requested illustration work follows the review and approval lifecycle documented in `illustrations/README.md`.
+The public portfolio uses the approved technical fieldbook direction: direct editorial pages, a numbered route index, and the existing functional palettes without browser or operating-system simulation. Create new work under `illustrations/` only when an illustration, mockup, concept board, or visual review artifact is explicitly requested. Ordinary frontend implementation proceeds directly; requested illustration work follows the review and approval lifecycle documented in `illustrations/README.md`.
 
 ## Framework references
 

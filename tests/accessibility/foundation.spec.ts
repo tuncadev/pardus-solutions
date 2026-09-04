@@ -1,8 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const paletteLabels = ["Night", "Atelier", "Paper", "Amber", "Slate"] as const;
-const workspaceRoutes = [
+const routes = [
   "/en",
   "/en/work",
   "/en/capabilities",
@@ -13,26 +12,7 @@ const workspaceRoutes = [
   "/en/contact",
 ] as const;
 
-test.beforeEach(async ({ page }, testInfo) => {
-  if (!testInfo.title.toLowerCase().includes("welcome")) {
-    await page.addInitScript(() => {
-      window.localStorage.setItem("pardus.system-welcome-v1", "complete");
-    });
-  }
-});
-
-test("has no automatically detectable first-visit welcome violations", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  await expect(page.getByRole("dialog")).toBeVisible();
-
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-
-  expect(results.violations).toEqual([]);
-});
+const paletteLabels = ["Night", "Atelier", "Paper", "Amber", "Slate"] as const;
 
 test("has no automatically detectable accessibility violations in any palette", async ({
   page,
@@ -50,16 +30,23 @@ test("has no automatically detectable accessibility violations in any palette", 
   }
 });
 
-test("hides decorative brand imagery in forced colors", async ({ page }) => {
-  await page.emulateMedia({ forcedColors: "active" });
-  await page.goto("/en");
+test("has one accessible main landmark and no violations on every route", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
 
-  await expect(page.getByRole("link", { name: "PARRDUS-SOLUTIONS" })).toBeVisible();
-  await expect(page.locator(".brand-header-mark")).toBeHidden();
-  await expect(page.locator(".brand-watermark")).toBeHidden();
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+
+    expect(results.violations, `${route} violations`).toEqual([]);
+  }
 });
 
-test("has no automatically detectable mobile Apple-workspace violations", async ({ page }) => {
+test("has no automatically detectable violations at the minimum mobile width", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
@@ -71,54 +58,12 @@ test("has no automatically detectable mobile Apple-workspace violations", async 
   expect(results.violations).toEqual([]);
 });
 
-test("has no automatically detectable mobile Ubuntu-workspace violations", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("hides decorative brand imagery and the fieldbook grid in forced colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/en");
-  await page.getByRole("button", { name: "Use Ubuntu interface style" }).click();
 
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-
-  expect(results.violations).toEqual([]);
-});
-
-test("has no automatically detectable mobile Windows-workspace violations", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
-
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-
-  expect(results.violations).toEqual([]);
-});
-
-test("exposes one main landmark on every workspace route", async ({ page }) => {
-  for (const route of workspaceRoutes) {
-    await page.goto(route);
-    await expect(page.getByRole("main")).toHaveCount(1);
-
-    const results = await new AxeBuilder({ page })
-      .withRules(["landmark-one-main", "landmark-unique"])
-      .analyze();
-
-    expect(results.violations, `${route} landmark violations`).toEqual([]);
-  }
-});
-
-test("has no automatically detectable violations on secondary workspace routes", async ({
-  page,
-}) => {
-  for (const route of workspaceRoutes.slice(1)) {
-    await page.goto(route);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-
-    expect(results.violations, `${route} violations`).toEqual([]);
-  }
+  await expect(page.getByRole("link", { name: "PARRDUS-SOLUTIONS" })).toBeVisible();
+  await expect(page.locator(".brand-header-mark")).toBeHidden();
+  await expect(page.locator(".brand-watermark")).toBeHidden();
+  await expect(page.locator(".portfolio-canvas")).toHaveCSS("background-image", "none");
 });

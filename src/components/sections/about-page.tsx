@@ -1,5 +1,4 @@
 import { getAboutPageContent } from "@/content/components";
-import { WorkspaceWindowBreadcrumb } from "@/components/ui/workspace-window-breadcrumb";
 import type { AppLocale } from "@/i18n/routing";
 
 export function AboutPage({ locale }: { locale: AppLocale }) {
@@ -7,8 +6,6 @@ export function AboutPage({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <WorkspaceWindowBreadcrumb windowTitle={content.windowTitle} />
-
       <div className="grid grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] lg:gap-12 lg:px-10 lg:py-16 xl:px-12">
         <div className="min-w-0">
           <p className="text-accent font-mono text-xs leading-5 font-medium tracking-[0.1em] uppercase">

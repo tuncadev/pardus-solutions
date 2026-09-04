@@ -88,7 +88,7 @@ export function LocaleSwitcher({ currentLocale, href, messages }: LocaleSwitcher
               hrefLang={localeLanguageTags[locale]}
               aria-label={messages.switchLabels[locale]}
               title={messages.switchLabels[locale]}
-              className="focus-visible:outline-focus grid size-11 place-items-center rounded-xl border border-transparent transition-colors duration-150 hover:border-black/10 hover:bg-white/60 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none"
+              className="focus-visible:outline-focus hover:border-line hover:bg-surface-raised grid size-10 place-items-center rounded-full border border-transparent transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-1 motion-reduce:transition-none sm:size-11"
             >
               <LocaleFlag locale={locale} />
             </a>

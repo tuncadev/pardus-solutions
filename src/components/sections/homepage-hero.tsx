@@ -1,5 +1,4 @@
 import { HomepageHeroStory } from "@/components/sections/homepage-hero-story";
-import { WorkspaceWindowBreadcrumb } from "@/components/ui/workspace-window-breadcrumb";
 import { getHomepageHeroContent } from "@/content/components";
 import { getPageDefinition } from "@/content/pages";
 import { Link } from "@/i18n/navigation";
@@ -18,8 +17,6 @@ export function HomepageHero({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <WorkspaceWindowBreadcrumb windowTitle={content.windowTitle} />
-
       <div className="grid grid-cols-1 content-center gap-10 px-5 py-12 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(16rem,0.75fr)] lg:gap-12 lg:px-10 lg:py-16 xl:px-12">
         <div className="min-w-0">
           <p className="mb-3 font-mono text-xs leading-5 font-medium tracking-[0.1em] uppercase">

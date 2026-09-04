@@ -11,7 +11,6 @@ import {
   getLocaleSwitcherContent,
   getWorkspaceNavigationContent,
   getWorkspaceNavigationPageIds,
-  getWorkspaceBlogRailContent,
 } from "@/content/components";
 import { interpolateContent } from "@/content/localization";
 import {
@@ -63,7 +62,6 @@ describe("JSON content foundation", () => {
   it("keeps text and configurable data together for text-bearing components", () => {
     const hero = getHomepageHeroContent("uk");
     const caseStudies = getHomepageCaseStudiesContent("tr");
-    const writingRail = getWorkspaceBlogRailContent("en");
 
     expect(hero.content.titleAccent).toBe("системний мислитель.");
     expect(hero.content.story.slides).toHaveLength(3);
@@ -83,8 +81,6 @@ describe("JSON content foundation", () => {
       "commerce",
       "ai",
     ]);
-    expect(writingRail.posts.every(({ status }) => status === "Draft")).toBe(true);
-    expect(JSON.stringify(writingRail)).not.toContain("Placeholder");
   });
 
   it("provides substantive localized content for every added workspace page", () => {

@@ -1,5 +1,4 @@
 import { getContactPageContent } from "@/content/components";
-import { WorkspaceWindowBreadcrumb } from "@/components/ui/workspace-window-breadcrumb";
 import type { AppLocale } from "@/i18n/routing";
 
 export function ContactPage({ locale }: { locale: AppLocale }) {
@@ -7,8 +6,6 @@ export function ContactPage({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <WorkspaceWindowBreadcrumb windowTitle={content.windowTitle} />
-
       <header className="border-line grid gap-7 border-b px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(16rem,0.75fr)] lg:items-end lg:gap-12">
         <div>
           <p className="text-accent font-mono text-xs leading-5 font-medium tracking-[0.1em] uppercase">

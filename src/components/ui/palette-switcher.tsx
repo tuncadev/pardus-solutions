@@ -9,7 +9,6 @@ import {
   paletteStorageKey,
   type PaletteId,
 } from "@/lib/palettes";
-import { isAvailableSystemThemeId, systemThemes } from "@/lib/system-themes";
 
 export type PaletteSwitcherMessages = {
   legend: string;
@@ -50,17 +49,11 @@ function subscribeToPalette(onStoreChange: () => void) {
 
 function applyPalette(palette: PaletteId, persist: boolean) {
   document.documentElement.dataset.palette = palette;
-  const currentSystemTheme = document.documentElement.dataset.systemTheme;
-  const systemThemeColor = isAvailableSystemThemeId(currentSystemTheme)
-    ? systemThemes.find(({ id }) => id === currentSystemTheme)?.themeColor
-    : null;
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       "content",
-      systemThemeColor ??
-        palettes.find(({ id }) => id === palette)?.themeColor ??
-        palettes[1].themeColor,
+      palettes.find(({ id }) => id === palette)?.themeColor ?? palettes[1].themeColor,
     );
 
   if (persist) {
@@ -107,7 +100,7 @@ export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessage
           <button
             key={palette.id}
             type="button"
-            className="group focus-visible:outline-focus grid size-11 shrink-0 place-items-center rounded-xl border border-transparent bg-white/25 transition-colors duration-150 hover:bg-white/60 focus-visible:outline-3 focus-visible:outline-offset-1 aria-pressed:border-[#0a84ff] aria-pressed:bg-white/80"
+            className="group focus-visible:outline-focus hover:bg-surface-raised aria-pressed:border-line-strong aria-pressed:bg-surface grid size-10 shrink-0 place-items-center rounded-full border border-transparent transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-1 sm:size-11"
             aria-label={paletteMessages.useLabel}
             aria-pressed={isActive}
             title={paletteMessages.label}
@@ -116,7 +109,7 @@ export function PaletteSwitcher({ messages }: { messages: PaletteSwitcherMessage
             <span
               aria-hidden="true"
               data-palette-swatch={palette.id}
-              className="size-5 rounded-full border border-black/25 bg-[var(--palette-swatch)] transition-transform duration-150 group-aria-pressed:scale-75 group-aria-pressed:ring-2 group-aria-pressed:ring-[#0a84ff] group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-white/80"
+              className="border-line-strong group-aria-pressed:ring-accent group-aria-pressed:ring-offset-canvas size-4 rounded-full border bg-[var(--palette-swatch)] transition-transform duration-150 group-aria-pressed:scale-75 group-aria-pressed:ring-2 group-aria-pressed:ring-offset-2 sm:size-5"
             />
           </button>
         );

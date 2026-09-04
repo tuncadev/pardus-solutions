@@ -48,11 +48,11 @@ export function HomepageHeroStory({ story }: HomepageHeroStoryProps) {
       className="border-line mt-6 max-w-[39rem] overflow-hidden rounded-lg border"
       data-hero-story
     >
-      <div className="border-line bg-surface flex min-h-11 items-center justify-between gap-3 border-b pl-4 sm:pl-5">
-        <p className="text-quiet shrink-0 font-mono text-[0.625rem] tracking-[0.08em] uppercase">
+      <div className="border-line bg-surface flex min-h-11 flex-wrap items-center justify-between border-b sm:flex-nowrap sm:gap-3 sm:pl-5">
+        <p className="border-line text-quiet w-full shrink-0 border-b px-4 py-3 font-mono text-[0.625rem] tracking-[0.08em] uppercase sm:w-auto sm:border-b-0 sm:px-0 sm:py-0">
           {formatPosition(story.position, activeIndex + 1, total)}
         </p>
-        <div className="flex self-stretch">
+        <div className="ml-auto flex min-w-0 self-stretch">
           <button
             type="button"
             disabled={isFirst}
