@@ -1,10 +1,10 @@
 import aboutJson from "@/content/pages/about.json";
-import blogJson from "@/content/pages/blog.json";
+import approachJson from "@/content/pages/approach.json";
+import capabilitiesJson from "@/content/pages/capabilities.json";
 import contactJson from "@/content/pages/contact.json";
 import homeJson from "@/content/pages/home.json";
-import ideasJson from "@/content/pages/ideas.json";
-import notesJson from "@/content/pages/notes.json";
-import playgroundJson from "@/content/pages/playground.json";
+import independentWorkJson from "@/content/pages/independent-work.json";
+import insightsJson from "@/content/pages/insights.json";
 import workJson from "@/content/pages/work.json";
 import { getLocalizedContent, type LocalizedContent } from "@/content/localization";
 import type { AppPathname } from "@/i18n/metadata";
@@ -13,20 +13,21 @@ import type { AppLocale } from "@/i18n/routing";
 export const workspacePageIds = [
   "home",
   "work",
-  "notes",
+  "capabilities",
+  "approach",
+  "independent-work",
+  "insights",
   "about",
-  "ideas",
-  "blog",
   "contact",
-  "playground",
 ] as const;
 
 export const additionalWorkspacePageIds = [
+  "capabilities",
+  "approach",
+  "independent-work",
+  "insights",
   "about",
-  "ideas",
-  "blog",
   "contact",
-  "playground",
 ] as const;
 
 export type WorkspacePageId = (typeof workspacePageIds)[number];
@@ -57,12 +58,12 @@ export type PageDefinition = {
 const pageDefinitions = {
   home: homeJson,
   work: workJson,
-  notes: notesJson,
+  capabilities: capabilitiesJson,
+  approach: approachJson,
+  "independent-work": independentWorkJson,
+  insights: insightsJson,
   about: aboutJson,
-  ideas: ideasJson,
-  blog: blogJson,
   contact: contactJson,
-  playground: playgroundJson,
 } as unknown as Record<WorkspacePageId, PageDefinition>;
 
 export const workspacePages = workspacePageIds.map((id) => pageDefinitions[id]);

@@ -5,7 +5,7 @@
   "published": true,
   "categoryIds": ["web"],
   "image": {
-    "file": "placeholder.png",
+    "file": "hzl-global.png",
     "width": 1440,
     "height": 900
   },
@@ -16,7 +16,7 @@
       "tag": "Corporate landing",
       "title": "HZL Global",
       "summary": "A focused corporate landing page delivered as a lightweight modern web application.",
-      "imageAlt": "Placeholder image for HZL Global",
+      "imageAlt": "HZL Global cosmetics distribution homepage",
       "facts": {
         "primary": {
           "label": "Role",
@@ -27,8 +27,8 @@
           "value": "Next.js + React"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Lightweight corporate web experience"
         }
       }
     },
@@ -36,7 +36,7 @@
       "tag": "Корпоративний лендінг",
       "title": "HZL Global",
       "summary": "Сфокусований корпоративний лендінг, реалізований як легкий сучасний вебзастосунок.",
-      "imageAlt": "Зображення-заповнювач для HZL Global",
+      "imageAlt": "Головна сторінка дистриб’ютора косметики HZL Global",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -47,8 +47,8 @@
           "value": "Next.js + React"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Легкий корпоративний вебдосвід"
         }
       }
     },
@@ -56,7 +56,7 @@
       "tag": "Kurumsal landing",
       "title": "HZL Global",
       "summary": "Hafif ve modern bir web uygulaması olarak geliştirilen odaklı kurumsal landing sayfası.",
-      "imageAlt": "Yer tutucu görsel: HZL Global",
+      "imageAlt": "HZL Global kozmetik distribütörü ana sayfası",
       "facts": {
         "primary": {
           "label": "Rol",
@@ -67,8 +67,8 @@
           "value": "Next.js + React"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Hafif kurumsal web deneyimi"
         }
       }
     },
@@ -76,7 +76,7 @@
       "tag": "Корпоративный лендинг",
       "title": "HZL Global",
       "summary": "Сфокусированный корпоративный лендинг, реализованный как легкое современное веб-приложение.",
-      "imageAlt": "Изображение-заполнитель для HZL Global",
+      "imageAlt": "Главная страница дистрибьютора косметики HZL Global",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -87,8 +87,8 @@
           "value": "Next.js + React"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Легкий корпоративный веб-опыт"
         }
       }
     }

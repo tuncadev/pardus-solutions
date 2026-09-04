@@ -27,8 +27,8 @@
           "value": "Electron + Node.js + Linux"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Native Linux desktop integration"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Electron + Node.js + Linux"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Нативна інтеграція з Linux"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Electron + Node.js + Linux"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Yerel Linux masaüstü entegrasyonu"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Electron + Node.js + Linux"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Нативная интеграция с Linux"
         }
       }
     }

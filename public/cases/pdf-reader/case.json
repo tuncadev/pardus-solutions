@@ -27,8 +27,8 @@
           "value": "Python + PDF parsing + OCR"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Resilient text extraction with OCR"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Python + PDF parsing + OCR"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Надійне вилучення тексту з OCR"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Python + PDF parsing + OCR"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "OCR destekli güvenilir metin çıkarma"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Python + PDF parsing + OCR"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Надежное извлечение текста с OCR"
         }
       }
     }

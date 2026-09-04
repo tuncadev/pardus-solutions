@@ -3,101 +3,101 @@
   "locales": {
     "en": {
       "eyebrow": "From the notebook",
-      "title": "Latest writing",
-      "description": "Placeholder article previews for the upcoming editorial section.",
+      "title": "Selected writing",
+      "description": "Selected draft topics from the Insights section.",
       "posts": [
         {
           "label": "Architecture",
           "title": "Designing connected web systems",
           "excerpt": "Notes on keeping content, interfaces, integrations, and operations aligned.",
-          "status": "Placeholder"
+          "status": "Draft"
         },
         {
           "label": "AI workflows",
           "title": "Agents as practical collaborators",
           "excerpt": "A working draft about repeatable agent workflows, context, and verification.",
-          "status": "Placeholder"
+          "status": "Draft"
         },
         {
           "label": "Delivery",
           "title": "What reliable handoff looks like",
           "excerpt": "A future article about evidence, constraints, and maintainable implementation.",
-          "status": "Placeholder"
+          "status": "Draft"
         }
       ]
     },
     "uk": {
       "eyebrow": "Із записника",
-      "title": "Останні матеріали",
-      "description": "Тимчасові анонси статей для майбутнього редакційного розділу.",
+      "title": "Вибрані матеріали",
+      "description": "Вибрані теми-чернетки з розділу «Нотатки».",
       "posts": [
         {
           "label": "Архітектура",
           "title": "Проєктування пов’язаних вебсистем",
           "excerpt": "Нотатки про узгодження контенту, інтерфейсів, інтеграцій та операцій.",
-          "status": "Тимчасовий текст"
+          "status": "Чернетка"
         },
         {
           "label": "AI-процеси",
           "title": "Агенти як практичні партнери",
           "excerpt": "Робоча чернетка про повторювані агентні процеси, контекст і перевірку.",
-          "status": "Тимчасовий текст"
+          "status": "Чернетка"
         },
         {
           "label": "Розробка",
           "title": "Як виглядає надійна передача роботи",
           "excerpt": "Майбутня стаття про докази, обмеження та підтримувану реалізацію.",
-          "status": "Тимчасовий текст"
+          "status": "Чернетка"
         }
       ]
     },
     "tr": {
       "eyebrow": "Not defterinden",
-      "title": "Son yazılar",
-      "description": "Yaklaşan editoryal bölüm için geçici makale ön izlemeleri.",
+      "title": "Seçili yazılar",
+      "description": "Insights bölümünden seçilmiş taslak konular.",
       "posts": [
         {
           "label": "Mimari",
           "title": "Bağlantılı web sistemleri tasarlamak",
           "excerpt": "İçerik, arayüz, entegrasyon ve operasyonları uyumlu tutmaya dair notlar.",
-          "status": "Geçici metin"
+          "status": "Taslak"
         },
         {
           "label": "AI iş akışları",
           "title": "Pratik iş ortakları olarak ajanlar",
           "excerpt": "Tekrarlanabilir ajan iş akışları, bağlam ve doğrulama üzerine çalışma taslağı.",
-          "status": "Geçici metin"
+          "status": "Taslak"
         },
         {
           "label": "Teslimat",
           "title": "Güvenilir teslim nasıl görünür",
           "excerpt": "Kanıt, kısıtlar ve sürdürülebilir uygulama üzerine gelecekteki bir makale.",
-          "status": "Geçici metin"
+          "status": "Taslak"
         }
       ]
     },
     "uk-ru": {
       "eyebrow": "Из записной книжки",
-      "title": "Последние материалы",
-      "description": "Временные анонсы статей для будущего редакционного раздела.",
+      "title": "Избранные материалы",
+      "description": "Избранные черновые темы из раздела «Заметки».",
       "posts": [
         {
           "label": "Архитектура",
           "title": "Проектирование связанных веб-систем",
           "excerpt": "Заметки о согласованной работе контента, интерфейсов, интеграций и операций.",
-          "status": "Временный текст"
+          "status": "Черновик"
         },
         {
           "label": "AI-процессы",
           "title": "Агенты как практические партнёры",
           "excerpt": "Рабочий черновик о повторяемых агентных процессах, контексте и проверке.",
-          "status": "Временный текст"
+          "status": "Черновик"
         },
         {
           "label": "Разработка",
           "title": "Как выглядит надёжная передача работы",
           "excerpt": "Будущая статья о доказательствах, ограничениях и поддерживаемой реализации.",
-          "status": "Временный текст"
+          "status": "Черновик"
         }
       ]
     }

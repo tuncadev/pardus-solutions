@@ -5,12 +5,12 @@ const paletteLabels = ["Night", "Atelier", "Paper", "Amber", "Slate"] as const;
 const workspaceRoutes = [
   "/en",
   "/en/work",
-  "/en/notes",
+  "/en/capabilities",
+  "/en/approach",
+  "/en/independent-work",
+  "/en/insights",
   "/en/about",
-  "/en/ideas",
-  "/en/blog",
   "/en/contact",
-  "/en/playground",
 ] as const;
 
 test.beforeEach(async ({ page }, testInfo) => {

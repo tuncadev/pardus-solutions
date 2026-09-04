@@ -27,8 +27,8 @@
           "value": "WordPress + Gutenberg + Tailwind"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Reusable editorial platform"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "WordPress + Gutenberg + Tailwind"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Повторно використовувана редакційна платформа"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "WordPress + Gutenberg + Tailwind"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Yeniden kullanılabilir editoryal platform"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "WordPress + Gutenberg + Tailwind"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Переиспользуемая редакционная платформа"
         }
       }
     }

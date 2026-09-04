@@ -27,8 +27,8 @@
           "value": "React + Fastify + Prisma + Gemini"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "End-to-end learning operations"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "React + Fastify + Prisma + Gemini"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Наскрізне керування навчанням"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "React + Fastify + Prisma + Gemini"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Uçtan uca öğrenim operasyonları"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "React + Fastify + Prisma + Gemini"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Сквозное управление обучением"
         }
       }
     }

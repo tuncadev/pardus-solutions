@@ -27,8 +27,8 @@
           "value": "Next.js + WordPress + WPGraphQL"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Headless editorial delivery"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Next.js + WordPress + WPGraphQL"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Headless-доставка редакційного контенту"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Next.js + WordPress + WPGraphQL"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Headless editoryal içerik sunumu"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Next.js + WordPress + WPGraphQL"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Headless-доставка редакционного контента"
         }
       }
     }

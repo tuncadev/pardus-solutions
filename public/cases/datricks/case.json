@@ -5,7 +5,7 @@
   "published": true,
   "categoryIds": ["web"],
   "image": {
-    "file": "placeholder.png",
+    "file": "datricks.png",
     "width": 1440,
     "height": 900
   },
@@ -16,7 +16,7 @@
       "tag": "Control monitoring",
       "title": "Datricks",
       "summary": "A product-marketing and resource website for automated business-process and financial-control monitoring, with editorial blocks, careers, animation, lead capture, and analytics.",
-      "imageAlt": "Placeholder image for Datricks",
+      "imageAlt": "Datricks financial integrity platform homepage",
       "facts": {
         "primary": {
           "label": "Role",
@@ -27,8 +27,8 @@
           "value": "WordPress + ACF + GSAP"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Editorial systems and lead capture"
         }
       }
     },
@@ -36,7 +36,7 @@
       "tag": "Моніторинг контролів",
       "title": "Datricks",
       "summary": "Продуктовий і ресурсний сайт для автоматизованого моніторингу бізнес-процесів і фінансових контролів із редакційними блоками, вакансіями, анімацією, lead capture та аналітикою.",
-      "imageAlt": "Зображення-заповнювач для Datricks",
+      "imageAlt": "Головна сторінка платформи фінансової доброчесності Datricks",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -47,8 +47,8 @@
           "value": "WordPress + ACF + GSAP"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Редакційні системи та залучення лідів"
         }
       }
     },
@@ -56,7 +56,7 @@
       "tag": "Kontrol izleme",
       "title": "Datricks",
       "summary": "Editoryal bloklar, kariyer, animasyon, potansiyel müşteri toplama ve analiz özellikleriyle otomatik iş süreci ve finansal kontrol izleme ürün sitesi.",
-      "imageAlt": "Yer tutucu görsel: Datricks",
+      "imageAlt": "Datricks finansal bütünlük platformunun ana sayfası",
       "facts": {
         "primary": {
           "label": "Rol",
@@ -67,8 +67,8 @@
           "value": "WordPress + ACF + GSAP"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Editoryal sistemler ve müşteri adayı toplama"
         }
       }
     },
@@ -76,7 +76,7 @@
       "tag": "Мониторинг контролей",
       "title": "Datricks",
       "summary": "Продуктовый и ресурсный сайт для автоматизированного мониторинга бизнес-процессов и финансовых контролей с редакционными блоками, вакансиями, анимацией, lead capture и аналитикой.",
-      "imageAlt": "Изображение-заполнитель для Datricks",
+      "imageAlt": "Главная страница платформы финансовой целостности Datricks",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -87,8 +87,8 @@
           "value": "WordPress + ACF + GSAP"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Редакционные системы и привлечение лидов"
         }
       }
     }

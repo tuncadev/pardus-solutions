@@ -27,8 +27,8 @@
           "value": "React + Vite + Movie API"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Media discovery experience"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "React + Vite + Movie API"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Досвід пошуку медіаконтенту"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "React + Vite + Movie API"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Medya keşif deneyimi"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "React + Vite + Movie API"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Опыт поиска медиаконтента"
         }
       }
     }

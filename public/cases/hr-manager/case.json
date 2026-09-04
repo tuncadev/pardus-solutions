@@ -27,8 +27,8 @@
           "value": "Python + Streamlit + CrewAI"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "AI-assisted candidate evaluation"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Python + Streamlit + CrewAI"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Оцінювання кандидатів за допомогою ШІ"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Python + Streamlit + CrewAI"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Yapay zekâ destekli aday değerlendirme"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Python + Streamlit + CrewAI"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Оценка кандидатов с помощью ИИ"
         }
       }
     }

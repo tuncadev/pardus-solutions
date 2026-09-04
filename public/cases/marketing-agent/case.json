@@ -27,8 +27,8 @@
           "value": "FastAPI + React + Gemini"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Persona-aware sales intelligence"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "FastAPI + React + Gemini"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Аналітика продажів з урахуванням персон"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "FastAPI + React + Gemini"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Persona odaklı satış zekâsı"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "FastAPI + React + Gemini"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Аналитика продаж с учетом персон"
         }
       }
     }

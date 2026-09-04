@@ -14,7 +14,7 @@
   "locales": {
     "en": {
       "tag": "Headless ecommerce",
-      "title": "Baby Kangaroo",
+      "title": "Baby Kangaroo Ecommerce",
       "summary": "A working headless ecommerce site connecting a Next.js storefront to WooCommerce product data, with search, customer accounts, carts, favorites, and product variations.",
       "imageAlt": "Placeholder image for Baby Kangaroo Ecommerce",
       "facts": {
@@ -27,8 +27,8 @@
           "value": "Next.js + WooCommerce + PostgreSQL"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Working local implementation and source files"
+          "label": "Focus",
+          "value": "Headless commerce architecture"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Next.js + WooCommerce + PostgreSQL"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Робоча локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Архітектура headless-комерції"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Next.js + WooCommerce + PostgreSQL"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Çalışan yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Headless ticaret mimarisi"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Next.js + WooCommerce + PostgreSQL"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Рабочая локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Архитектура headless-коммерции"
         }
       }
     }

@@ -1,4 +1,5 @@
 import { CaseStudySlider, type CaseStudySliderCase } from "@/components/sections/case-study-slider";
+import { WorkspaceWindowBreadcrumb } from "@/components/ui/workspace-window-breadcrumb";
 import { getHomepageCaseStudiesContent } from "@/content/components";
 import type { AppLocale } from "@/i18n/routing";
 import { getCases } from "@/lib/cases/repository";
@@ -23,11 +24,7 @@ export async function HomepageCaseStudies({ locale }: { locale: AppLocale }) {
 
   return (
     <div id="case-studies">
-      <div className="border-line text-quiet flex min-h-10 items-center gap-2 border-b px-5 font-mono text-[0.625rem] tracking-[0.04em] sm:px-8">
-        <span translate="no">PARRDUS-SOLUTIONS</span>
-        <span aria-hidden="true">›</span>
-        <span>{content.windowTitle}</span>
-      </div>
+      <WorkspaceWindowBreadcrumb windowTitle={content.windowTitle} />
 
       <header className="border-line grid gap-4 border-b px-5 py-7 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:items-end lg:gap-10">
         <div>

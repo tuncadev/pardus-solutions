@@ -5,7 +5,7 @@
   "published": true,
   "categoryIds": ["web"],
   "image": {
-    "file": "placeholder.png",
+    "file": "nice.webp",
     "width": 1440,
     "height": 900
   },
@@ -16,7 +16,7 @@
       "tag": "Enterprise platform",
       "title": "NICE",
       "summary": "A large multilingual enterprise website with reusable marketing blocks, localized content, experimentation, analytics, and rich media across WordPress and headless delivery layers.",
-      "imageAlt": "Placeholder image for NICE",
+      "imageAlt": "NICE customer experience AI platform homepage",
       "facts": {
         "primary": {
           "label": "Role",
@@ -27,8 +27,8 @@
           "value": "WordPress VIP + Next.js + i18n"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Multilingual headless content delivery"
         }
       }
     },
@@ -36,7 +36,7 @@
       "tag": "Enterprise-платформа",
       "title": "NICE",
       "summary": "Великий багатомовний корпоративний сайт із повторно використовуваними маркетинговими блоками, локалізованим контентом, експериментами, аналітикою та rich media у WordPress і headless-шарах.",
-      "imageAlt": "Зображення-заповнювач для NICE",
+      "imageAlt": "Головна сторінка платформи ШІ для клієнтського досвіду NICE",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -47,8 +47,8 @@
           "value": "WordPress VIP + Next.js + i18n"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Багатомовна headless-доставка контенту"
         }
       }
     },
@@ -56,7 +56,7 @@
       "tag": "Kurumsal platform",
       "title": "NICE",
       "summary": "WordPress ve headless sunum katmanlarında yeniden kullanılabilir pazarlama blokları, yerelleştirilmiş içerik, deneyler, analiz ve zengin medya sunan büyük çok dilli kurumsal site.",
-      "imageAlt": "Yer tutucu görsel: NICE",
+      "imageAlt": "NICE müşteri deneyimi yapay zekâ platformunun ana sayfası",
       "facts": {
         "primary": {
           "label": "Rol",
@@ -67,8 +67,8 @@
           "value": "WordPress VIP + Next.js + i18n"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Çok dilli headless içerik sunumu"
         }
       }
     },
@@ -76,7 +76,7 @@
       "tag": "Enterprise-платформа",
       "title": "NICE",
       "summary": "Крупный многоязычный корпоративный сайт с переиспользуемыми маркетинговыми блоками, локализованным контентом, экспериментами, аналитикой и rich media в WordPress и headless-слоях.",
-      "imageAlt": "Изображение-заполнитель для NICE",
+      "imageAlt": "Главная страница платформы ИИ для клиентского опыта NICE",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -87,8 +87,8 @@
           "value": "WordPress VIP + Next.js + i18n"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Многоязычная headless-доставка контента"
         }
       }
     }

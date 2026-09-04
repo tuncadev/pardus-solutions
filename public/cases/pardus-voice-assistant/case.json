@@ -27,8 +27,8 @@
           "value": "Python + PySide6 + Whisper"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Privacy-aware desktop automation"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Python + PySide6 + Whisper"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Автоматизація робочого столу з урахуванням приватності"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Python + PySide6 + Whisper"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Gizlilik odaklı masaüstü otomasyonu"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Python + PySide6 + Whisper"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Автоматизация рабочего стола с учетом приватности"
         }
       }
     }

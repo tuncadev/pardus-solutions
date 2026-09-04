@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { SiteShell } from "@/components/layout/site-shell";
+import { WorkspacePageContent } from "@/components/sections/workspace-page-content";
 import {
   additionalWorkspacePageIds,
   getPageDefinition,
@@ -43,5 +44,9 @@ export default async function AdditionalWorkspacePage({ params }: AdditionalWork
   if (!hasLocale(routing.locales, locale)) notFound();
   if (!isAdditionalWorkspacePageId(workspacePage)) notFound();
 
-  return <SiteShell activeTab={workspacePage} locale={locale} />;
+  return (
+    <SiteShell activeTab={workspacePage} locale={locale}>
+      <WorkspacePageContent locale={locale} pageId={workspacePage} />
+    </SiteShell>
+  );
 }

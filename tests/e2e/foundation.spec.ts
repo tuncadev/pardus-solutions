@@ -18,12 +18,12 @@ test.beforeEach(async ({ page }, testInfo) => {
 const workspaceRoutes = [
   "/en",
   "/en/work",
-  "/en/notes",
+  "/en/capabilities",
+  "/en/approach",
+  "/en/independent-work",
+  "/en/insights",
   "/en/about",
-  "/en/ideas",
-  "/en/blog",
   "/en/contact",
-  "/en/playground",
 ] as const;
 
 const workspaceNavigationNames = {
@@ -101,9 +101,9 @@ test("renders the approved Apple Safari and Finder workspace", async ({ page }) 
   );
   await expect(page.getByRole("link", { name: hero.secondaryAction })).toHaveAttribute(
     "href",
-    "/en/notes",
+    "/en/capabilities",
   );
-  await expect(page.getByText(hero.facts.born.value)).toBeVisible();
+  await expect(page.getByText(hero.facts.locatedAt.value)).toBeVisible();
   await expect(page.getByText(hero.facts.aiOfChoice.value)).toBeVisible();
   await expect(page.getByText(hero.facts.passion.value)).toBeVisible();
   const heroStory = page.getByRole("region", { name: hero.story.carouselLabel });
@@ -214,7 +214,7 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   const workspacePages = page.getByRole("navigation", { name: "Workspace pages" });
   const homeTab = workspacePages.getByRole("link", { name: "Who am I?" });
   const workTab = workspacePages.getByRole("link", { name: "Projects" });
-  const notesTab = workspacePages.getByRole("link", { name: "Notes" });
+  const capabilitiesTab = workspacePages.getByRole("link", { name: "Capabilities" });
 
   await expect(workspacePages.locator('[aria-current="page"]')).toHaveCount(1);
   await workTab.click();
@@ -228,9 +228,9 @@ test("navigates Safari tabs and marks one active file", async ({ page }) => {
   await expect(workTab).toHaveAttribute("aria-current", "page");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
-  await notesTab.click();
-  await expect(page).toHaveURL(/\/en\/notes#workspace-section$/);
-  await expect(notesTab).toHaveAttribute("aria-current", "page");
+  await capabilitiesTab.click();
+  await expect(page).toHaveURL(/\/en\/capabilities#workspace-section$/);
+  await expect(capabilitiesTab).toHaveAttribute("aria-current", "page");
   await homeTab.click();
   await expect(page).toHaveURL(/\/en#workspace-section$/);
   await expect(homeTab).toHaveAttribute("aria-current", "page");
@@ -242,14 +242,14 @@ test("closes workspace tabs and restores them from the Apple Dock", async ({ pag
 
   const workspaceTabs = page.getByRole("navigation", { name: "Workspace pages" });
   const workTab = workspaceTabs.getByRole("link", { name: "Projects" });
-  const notesTab = workspaceTabs.getByRole("link", { name: "Notes" });
+  const capabilitiesTab = workspaceTabs.getByRole("link", { name: "Capabilities" });
   const closeWorkTab = workspaceTabs.getByRole("button", { name: "Close Projects tab" });
 
   await closeWorkTab.focus();
   await closeWorkTab.press("Enter");
   await expect(workspaceTabs.getByRole("link")).toHaveCount(7);
   await expect(workTab).toHaveCount(0);
-  await expect(notesTab).toBeFocused();
+  await expect(capabilitiesTab).toBeFocused();
 
   await page
     .getByRole("navigation", { name: "Apple Dock" })
@@ -264,9 +264,9 @@ test("closes workspace tabs and restores them from the Apple Dock", async ({ pag
   );
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await workspaceTabs.getByRole("button", { name: "Close Notes tab" }).click();
+  await workspaceTabs.getByRole("button", { name: "Close Capabilities tab" }).click();
   await expect(workspaceTabs.getByRole("link")).toHaveCount(7);
-  await expect(workspaceTabs.getByRole("link", { name: "Notes" })).toHaveCount(0);
+  await expect(workspaceTabs.getByRole("link", { name: "Capabilities" })).toHaveCount(0);
 });
 
 test("restores closed tabs from each system launcher", async ({ page }) => {
@@ -296,10 +296,10 @@ test("restores closed tabs from each system launcher", async ({ page }) => {
   );
 
   await page.getByRole("button", { name: "Use Windows 11 interface style" }).click();
-  await workspaceTabs.getByRole("button", { name: "Close Notes tab" }).click();
-  await page.locator('[data-ubuntu-launcher-shortcut="notes"]').click();
-  await expect(page).toHaveURL(/\/en\/notes#workspace-section$/);
-  await expect(workspaceTabs.getByRole("link", { name: "Notes" })).toHaveAttribute(
+  await workspaceTabs.getByRole("button", { name: "Close Capabilities tab" }).click();
+  await page.locator('[data-ubuntu-launcher-shortcut="capabilities"]').click();
+  await expect(page).toHaveURL(/\/en\/capabilities#workspace-section$/);
+  await expect(workspaceTabs.getByRole("link", { name: "Capabilities" })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -560,17 +560,49 @@ test("keeps the hero story and facts positions stable across slides", async ({ p
 test("renders additional workspace pages inside a Finder window", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const addedPages = [
-    { route: "/en/about", title: "About", tab: "About" },
-    { route: "/en/ideas", title: "Ideas", tab: "Ideas" },
-    { route: "/en/blog", title: "Blog", tab: "Blog" },
-    { route: "/en/contact", title: "Contact", tab: "Contact" },
-    { route: "/en/playground", title: "Playground", tab: "Playground" },
+    {
+      route: "/en/capabilities",
+      title: "Capabilities",
+      tab: "Capabilities",
+      bodyHeading: "What I build and lead",
+    },
+    {
+      route: "/en/approach",
+      title: "Approach",
+      tab: "Approach",
+      bodyHeading: "How the work happens",
+    },
+    {
+      route: "/en/independent-work",
+      title: "Independent Work",
+      tab: "Independent Work",
+      bodyHeading: "Independent Work",
+    },
+    {
+      route: "/en/insights",
+      title: "Insights",
+      tab: "Insights",
+      bodyHeading: "Insights",
+    },
+    {
+      route: "/en/about",
+      title: "About",
+      tab: "About",
+      bodyHeading: "About Ozzy",
+    },
+    {
+      route: "/en/contact",
+      title: "Contact",
+      tab: "Contact",
+      bodyHeading: "Start with the system, not the sales pitch.",
+    },
   ] as const;
 
-  for (const { route, title, tab } of addedPages) {
+  for (const { route, title, tab, bodyHeading } of addedPages) {
     await page.goto(route);
     await expect(page).toHaveTitle(new RegExp(`${title} · PARRDUS-SOLUTIONS`));
     await expect(page.getByRole("heading", { level: 1, name: title })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 2, name: bodyHeading })).toBeVisible();
     await expect(page.locator("[data-finder-window]")).toHaveCount(1);
     await expect(page.getByRole("navigation", { name: "Page menu" })).toHaveCount(1);
     await expect(
@@ -1062,9 +1094,6 @@ test("renders every supported locale in the Apple workspace", async ({ page }) =
 
   for (const [routeLocale, language] of locales) {
     const hero = getHomepageHeroContent(routeLocale).content;
-    const workLabel = getWorkspaceNavigationContent(routeLocale).find(
-      ({ id }) => id === "work",
-    )!.label;
     await page.goto(`/${routeLocale}`);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
     await expect(page.getByRole("heading", { level: 1, name: hero.windowTitle })).toHaveCount(1);
@@ -1079,7 +1108,7 @@ test("renders every supported locale in the Apple workspace", async ({ page }) =
     ).toHaveCount(0);
     await page
       .getByRole("navigation", { name: workspaceNavigationNames[routeLocale] })
-      .getByRole("link", { name: workLabel })
+      .locator(`[data-workspace-tab-link][href="/${routeLocale}/work#workspace-section"]`)
       .click();
     await expect(page).toHaveURL(new RegExp(`/${routeLocale}/work#workspace-section$`));
     await expect(

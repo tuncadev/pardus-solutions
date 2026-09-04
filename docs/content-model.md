@@ -3,6 +3,7 @@
 ## JSON ownership
 
 - Every route has one file at `src/content/pages/<page-id>.json`. It owns the stable page ID and locale-neutral route, plus `metadata` and page-global `content` for `en`, `uk`, `tr`, and `uk-ru`.
+- The eight public workspace destinations are Who am I?, Projects, Capabilities, Approach, Independent Work, Insights, About, and Contact. Detailed page-body copy for the six editorial pages lives in matching component records so the shared route remains composition-only.
 - `src/content/components/workspace-navigation.json` is the single navigation registry. Its locale-neutral `data.items` array controls navigation order, visibility, and icons; its four locale records own every item label. Browser tabs, system launchers, and initial open-tab state all consume this registry, so adding or removing an item updates every active navigation surface together.
 - Every text-bearing component has one file at `src/content/components/<component-id>.json`. Its `locales` object owns all user-facing text; an optional `data` object owns editable locale-neutral structures such as links, ordering, category membership, media paths, and dimensions.
 - `workspace-blog-rail.json` owns the localized placeholder article previews shown in the right rail of every folder page. These records remain explicitly labeled placeholders until real editorial content and routes replace them.

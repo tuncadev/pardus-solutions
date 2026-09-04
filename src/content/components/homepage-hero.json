@@ -1,9 +1,11 @@
 {
   "id": "homepage-hero",
   "data": {
-    "actions": { "primary": { "pageId": "work" }, "secondary": { "pageId": "notes" } },
+    "actions": {
+      "primary": { "pageId": "work" },
+      "secondary": { "pageId": "capabilities" }
+    },
     "factOrder": [
-      "born",
       "locatedAt",
       "latestPositions",
       "overallExperience",
@@ -33,11 +35,10 @@
           "I don't particularly care about being \"a PHP developer\", \"a Python developer\", or \"a JavaScript developer\". Those are tools. What interests me is the problem: understanding it properly, choosing the right tools, designing a sensible structure, and building something that actually works.\n\nOver the years I've worked with web applications, WordPress, APIs, databases, automation, Python applications, AI integrations, e-commerce systems, and plenty of strange problems that didn't fit neatly into any particular category.\n\nAnd that's probably the part of development I enjoy most."
         ]
       },
-      "primaryAction": "Review the case studies",
-      "secondaryAction": "Read the technical notes",
+      "primaryAction": "Browse the projects",
+      "secondaryAction": "Explore the capabilities",
       "taxonomy": ["WordPress & Next.js", "Commerce systems", "AI & automation"],
       "facts": {
-        "born": { "label": "Born", "value": "25/09/1900 · Turkey" },
         "locatedAt": { "label": "Located at", "value": "Odesa, Ukraine" },
         "latestPositions": {
           "label": "Latest long-term positions",
@@ -74,11 +75,10 @@
           "Мені не надто важливо називатися «PHP-розробником», «Python-розробником» чи «JavaScript-розробником». Це лише інструменти. Мене цікавить сама задача: правильно її зрозуміти, обрати доречні інструменти, спроєктувати розумну структуру й створити те, що справді працює.\n\nЗа ці роки я працював із вебзастосунками, WordPress, API, базами даних, автоматизацією, Python-застосунками, інтеграціями ШІ, e-commerce системами та безліччю дивних задач, які не вкладалися в жодну чітку категорію.\n\nІ, мабуть, саме ця частина розробки подобається мені найбільше."
         ]
       },
-      "primaryAction": "Переглянути кейси",
-      "secondaryAction": "Читати технічні нотатки",
+      "primaryAction": "Переглянути проєкти",
+      "secondaryAction": "Переглянути компетенції",
       "taxonomy": ["WordPress і Next.js", "E-commerce системи", "ШІ й автоматизація"],
       "facts": {
-        "born": { "label": "Народився", "value": "25/09/1900 · Туреччина" },
         "locatedAt": { "label": "Живу", "value": "Одеса, Україна" },
         "latestPositions": {
           "label": "Останні довгострокові посади",
@@ -115,11 +115,10 @@
           "Kendimi “PHP geliştiricisi”, “Python geliştiricisi” ya da “JavaScript geliştiricisi” olarak tanımlamak pek umurumda değil. Bunlar araçtır. Beni ilgilendiren problemdir: onu doğru anlamak, doğru araçları seçmek, mantıklı bir yapı tasarlamak ve gerçekten çalışan bir şey ortaya çıkarmak.\n\nYıllar içinde web uygulamaları, WordPress, API'ler, veritabanları, otomasyon, Python uygulamaları, yapay zekâ entegrasyonları, e-ticaret sistemleri ve hiçbir kategoriye tam olarak sığmayan pek çok tuhaf problem üzerinde çalıştım.\n\nMuhtemelen geliştirme sürecinde en çok keyif aldığım kısım da bu."
         ]
       },
-      "primaryAction": "Vaka çalışmalarını incele",
-      "secondaryAction": "Teknik notları oku",
+      "primaryAction": "Projeleri incele",
+      "secondaryAction": "Yetkinlikleri incele",
       "taxonomy": ["WordPress ve Next.js", "E-ticaret sistemleri", "Yapay zekâ ve otomasyon"],
       "facts": {
-        "born": { "label": "Doğum", "value": "25/09/1900 · Türkiye" },
         "locatedAt": { "label": "Konum", "value": "Odesa, Ukrayna" },
         "latestPositions": {
           "label": "Son uzun dönem görevler",
@@ -153,11 +152,10 @@
           "Мне не особенно важно называться «PHP-разработчиком», «Python-разработчиком» или «JavaScript-разработчиком». Это инструменты. Меня интересует сама задача: правильно её понять, выбрать подходящие инструменты, спроектировать разумную структуру и создать то, что действительно работает.\n\nЗа эти годы я работал с веб-приложениями, WordPress, API, базами данных, автоматизацией, Python-приложениями, интеграциями ИИ, e-commerce системами и множеством странных задач, которые не вписывались ни в одну чёткую категорию.\n\nИ, пожалуй, именно эта часть разработки нравится мне больше всего."
         ]
       },
-      "primaryAction": "Посмотреть кейсы",
-      "secondaryAction": "Читать технические заметки",
+      "primaryAction": "Посмотреть проекты",
+      "secondaryAction": "Изучить компетенции",
       "taxonomy": ["WordPress и Next.js", "E-commerce системы", "ИИ и автоматизация"],
       "facts": {
-        "born": { "label": "Родился", "value": "25/09/1900 · Турция" },
         "locatedAt": { "label": "Живу", "value": "Одесса, Украина" },
         "latestPositions": {
           "label": "Последние долгосрочные должности",

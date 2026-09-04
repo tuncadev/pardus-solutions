@@ -5,45 +5,45 @@
     "en": {
       "metadata": {
         "title": "Projects",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
+        "description": "A concise index of public-facing client work and independent systems, organized by role, stack, and delivery focus."
       },
       "content": {
         "kicker": "Selected work",
         "title": "Projects",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow, and Buildots—organized by responsibility, stack, connected systems, and evidence."
+        "description": "A concise index of public-facing client work and independent systems, organized by role, stack, and delivery focus."
       }
     },
     "uk": {
       "metadata": {
         "title": "Проєкти",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
+        "description": "Стислий каталог публічних клієнтських робіт і незалежних систем, упорядкований за роллю, стеком і фокусом реалізації."
       },
       "content": {
         "kicker": "Вибрані роботи",
         "title": "Проєкти",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow і Buildots — упорядковані за відповідальністю, стеком, пов’язаними системами та підтвердженнями."
+        "description": "Стислий каталог публічних клієнтських робіт і незалежних систем, упорядкований за роллю, стеком і фокусом реалізації."
       }
     },
     "tr": {
       "metadata": {
         "title": "Projeler",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
+        "description": "Kamuya açık müşteri çalışmaları ve bağımsız sistemlerden oluşan; rol, teknoloji yığını ve teslimat odağına göre düzenlenmiş kısa bir dizin."
       },
       "content": {
         "kicker": "Seçilmiş çalışmalar",
         "title": "Projeler",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow ve Buildots; sorumluluk, teknoloji yığını, bağlantılı sistemler ve kanıtlara göre düzenlenmiştir."
+        "description": "Kamuya açık müşteri çalışmaları ve bağımsız sistemlerden oluşan; rol, teknoloji yığını ve teslimat odağına göre düzenlenmiş kısa bir dizin."
       }
     },
     "uk-ru": {
       "metadata": {
         "title": "Проекты",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
+        "description": "Краткий каталог публичных клиентских работ и независимых систем, организованный по роли, стеку и фокусу реализации."
       },
       "content": {
         "kicker": "Избранные работы",
         "title": "Проекты",
-        "description": "Maruderm, PayEm, Pardus Desktop, Checkmarx, Epicflow и Buildots — с описанием ответственности, стека, связанных систем и подтверждений."
+        "description": "Краткий каталог публичных клиентских работ и независимых систем, организованный по роли, стеку и фокусу реализации."
       }
     }
   }

@@ -15,12 +15,12 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/work": "/work",
-    "/notes": "/notes",
+    "/capabilities": "/capabilities",
+    "/approach": "/approach",
+    "/independent-work": "/independent-work",
+    "/insights": "/insights",
     "/about": "/about",
-    "/ideas": "/ideas",
-    "/blog": "/blog",
     "/contact": "/contact",
-    "/playground": "/playground",
   },
 });
 

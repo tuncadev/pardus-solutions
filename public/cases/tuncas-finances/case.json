@@ -27,8 +27,8 @@
           "value": "Next.js + PostgreSQL + PWA"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Private household finance planning"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "Next.js + PostgreSQL + PWA"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Приватне планування сімейних фінансів"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "Next.js + PostgreSQL + PWA"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Özel aile finansmanı planlaması"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "Next.js + PostgreSQL + PWA"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Планирование личных семейных финансов"
         }
       }
     }

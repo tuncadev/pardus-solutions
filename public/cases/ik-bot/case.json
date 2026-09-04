@@ -27,8 +27,8 @@
           "value": "FastAPI + PostgreSQL + Next.js"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Conversational employee workflows"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "FastAPI + PostgreSQL + Next.js"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Діалогові HR-процеси"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "FastAPI + PostgreSQL + Next.js"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Diyaloğa dayalı çalışan iş akışları"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "FastAPI + PostgreSQL + Next.js"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Диалоговые HR-процессы"
         }
       }
     }

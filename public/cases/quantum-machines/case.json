@@ -5,7 +5,7 @@
   "published": true,
   "categoryIds": ["web"],
   "image": {
-    "file": "placeholder.png",
+    "file": "quantum-machines.png",
     "width": 1440,
     "height": 900
   },
@@ -16,7 +16,7 @@
       "tag": "Quantum technology",
       "title": "Quantum Machines",
       "summary": "A corporate and product-marketing website for quantum-computer control hardware and software, with technical resources, code, mathematics, media, gated content, and attribution.",
-      "imageAlt": "Placeholder image for Quantum Machines",
+      "imageAlt": "Quantum Machines hybrid quantum-control platform homepage",
       "facts": {
         "primary": {
           "label": "Role",
@@ -27,8 +27,8 @@
           "value": "WordPress + Gutenberg + MathJax"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Technical content and rich media"
         }
       }
     },
@@ -36,7 +36,7 @@
       "tag": "Квантові технології",
       "title": "Quantum Machines",
       "summary": "Корпоративний і продуктовий сайт для обладнання та ПЗ керування квантовими комп’ютерами з технічними ресурсами, кодом, математикою, медіа, gated-контентом і атрибуцією.",
-      "imageAlt": "Зображення-заповнювач для Quantum Machines",
+      "imageAlt": "Головна сторінка платформи гібридного керування Quantum Machines",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -47,8 +47,8 @@
           "value": "WordPress + Gutenberg + MathJax"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Технічний контент і мультимедіа"
         }
       }
     },
@@ -56,7 +56,7 @@
       "tag": "Kuantum teknolojisi",
       "title": "Quantum Machines",
       "summary": "Teknik kaynaklar, kod, matematik, medya, erişim kontrollü içerik ve ilişkilendirme sunan kuantum bilgisayar kontrol donanımı ve yazılımı kurumsal ürün sitesi.",
-      "imageAlt": "Yer tutucu görsel: Quantum Machines",
+      "imageAlt": "Quantum Machines hibrit kuantum kontrol platformunun ana sayfası",
       "facts": {
         "primary": {
           "label": "Rol",
@@ -67,8 +67,8 @@
           "value": "WordPress + Gutenberg + MathJax"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Teknik içerik ve zengin medya"
         }
       }
     },
@@ -76,7 +76,7 @@
       "tag": "Квантовые технологии",
       "title": "Quantum Machines",
       "summary": "Корпоративный и продуктовый сайт для оборудования и ПО управления квантовыми компьютерами с техническими ресурсами, кодом, математикой, медиа, gated-контентом и атрибуцией.",
-      "imageAlt": "Изображение-заполнитель для Quantum Machines",
+      "imageAlt": "Главная страница платформы гибридного управления Quantum Machines",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -87,8 +87,8 @@
           "value": "WordPress + Gutenberg + MathJax"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Технический контент и мультимедиа"
         }
       }
     }

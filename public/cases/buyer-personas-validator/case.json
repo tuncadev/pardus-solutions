@@ -27,8 +27,8 @@
           "value": "React + Express + Gemini"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Persona-aligned content analysis"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "React + Express + Gemini"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Аналіз контенту за персонами"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "React + Express + Gemini"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Persona odaklı içerik analizi"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "React + Express + Gemini"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Анализ контента по персонам"
         }
       }
     }

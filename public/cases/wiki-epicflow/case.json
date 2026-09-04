@@ -27,8 +27,8 @@
           "value": "WordPress + Knowledge Base"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Searchable self-service knowledge base"
         }
       }
     },
@@ -47,8 +47,8 @@
           "value": "WordPress + Knowledge Base"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Пошукова база знань самообслуговування"
         }
       }
     },
@@ -67,8 +67,8 @@
           "value": "WordPress + Knowledge Base"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Aranabilir self servis bilgi tabanı"
         }
       }
     },
@@ -87,8 +87,8 @@
           "value": "WordPress + Knowledge Base"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Поисковая база знаний самообслуживания"
         }
       }
     }

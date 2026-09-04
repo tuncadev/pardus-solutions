@@ -5,7 +5,7 @@
   "published": true,
   "categoryIds": ["web"],
   "image": {
-    "file": "placeholder.png",
+    "file": "checkmarx.png",
     "width": 1440,
     "height": 900
   },
@@ -16,7 +16,7 @@
       "tag": "Cybersecurity web",
       "title": "Checkmarx",
       "summary": "A family of enterprise cybersecurity websites and theme generations, including migration from static references to reusable editor-managed Gutenberg and ACF blocks.",
-      "imageAlt": "Placeholder image for Checkmarx",
+      "imageAlt": "Checkmarx application security platform homepage",
       "facts": {
         "primary": {
           "label": "Role",
@@ -27,8 +27,8 @@
           "value": "WordPress + Gutenberg + ACF"
         },
         "proof": {
-          "label": "Evidence",
-          "value": "Local implementation and source files"
+          "label": "Focus",
+          "value": "Reusable Gutenberg block migration"
         }
       }
     },
@@ -36,7 +36,7 @@
       "tag": "Cybersecurity web",
       "title": "Checkmarx",
       "summary": "Сімейство корпоративних сайтів із кібербезпеки та поколінь тем, включно з перенесенням статичних референсів у повторно використовувані Gutenberg- й ACF-блоки для редакторів.",
-      "imageAlt": "Зображення-заповнювач для Checkmarx",
+      "imageAlt": "Головна сторінка платформи безпеки застосунків Checkmarx",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -47,8 +47,8 @@
           "value": "WordPress + Gutenberg + ACF"
         },
         "proof": {
-          "label": "Підтвердження",
-          "value": "Локальна реалізація та вихідні файли"
+          "label": "Фокус",
+          "value": "Міграція повторно використовуваних Gutenberg-блоків"
         }
       }
     },
@@ -56,7 +56,7 @@
       "tag": "Siber güvenlik web",
       "title": "Checkmarx",
       "summary": "Statik referansların editör tarafından yönetilen yeniden kullanılabilir Gutenberg ve ACF bloklarına taşınmasını da kapsayan kurumsal siber güvenlik siteleri ve tema nesilleri ailesi.",
-      "imageAlt": "Yer tutucu görsel: Checkmarx",
+      "imageAlt": "Checkmarx uygulama güvenliği platformunun ana sayfası",
       "facts": {
         "primary": {
           "label": "Rol",
@@ -67,8 +67,8 @@
           "value": "WordPress + Gutenberg + ACF"
         },
         "proof": {
-          "label": "Kanıt",
-          "value": "Yerel uygulama ve kaynak dosyaları"
+          "label": "Odak",
+          "value": "Yeniden kullanılabilir Gutenberg blok geçişi"
         }
       }
     },
@@ -76,7 +76,7 @@
       "tag": "Cybersecurity web",
       "title": "Checkmarx",
       "summary": "Семейство корпоративных сайтов по кибербезопасности и поколений тем, включая перенос статических референсов в переиспользуемые Gutenberg- и ACF-блоки для редакторов.",
-      "imageAlt": "Изображение-заполнитель для Checkmarx",
+      "imageAlt": "Главная страница платформы безопасности приложений Checkmarx",
       "facts": {
         "primary": {
           "label": "Роль",
@@ -87,8 +87,8 @@
           "value": "WordPress + Gutenberg + ACF"
         },
         "proof": {
-          "label": "Подтверждение",
-          "value": "Локальная реализация и исходные файлы"
+          "label": "Фокус",
+          "value": "Миграция переиспользуемых Gutenberg-блоков"
         }
       }
     }

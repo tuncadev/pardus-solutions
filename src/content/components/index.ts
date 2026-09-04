@@ -1,5 +1,11 @@
+import aboutPageJson from "@/content/components/about-page.json";
+import approachPageJson from "@/content/components/approach-page.json";
+import capabilitiesPageJson from "@/content/components/capabilities-page.json";
+import contactPageJson from "@/content/components/contact-page.json";
 import homepageCaseStudiesJson from "@/content/components/homepage-case-studies.json";
 import homepageHeroJson from "@/content/components/homepage-hero.json";
+import independentWorkPageJson from "@/content/components/independent-work-page.json";
+import insightsPageJson from "@/content/components/insights-page.json";
 import localeSwitcherJson from "@/content/components/locale-switcher.json";
 import paletteSwitcherJson from "@/content/components/palette-switcher.json";
 import siteShellJson from "@/content/components/site-shell.json";
@@ -17,6 +23,110 @@ import type { SystemThemeId } from "@/lib/system-themes";
 type LocalizedDefinition<T> = {
   id: string;
   locales: LocalizedContent<T>;
+};
+
+type LabeledValue = {
+  label: string;
+  value: string;
+};
+
+export type AboutPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  intro: string[];
+  facts: Record<string, LabeledValue>;
+  languagesTitle: string;
+  languages: Record<string, LabeledValue>;
+  scopeTitle: string;
+  scope: Record<string, string>;
+  interestsTitle: string;
+  interests: Record<string, string>;
+};
+
+type AboutPageDefinition = LocalizedDefinition<AboutPageContent> & {
+  data: {
+    factOrder: string[];
+    languageOrder: string[];
+    scopeOrder: string[];
+    interestOrder: string[];
+  };
+};
+
+export type CapabilitiesPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  areas: Array<{
+    id: string;
+    title: string;
+    description: string;
+    highlights: string[];
+  }>;
+};
+
+export type ApproachPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  phases: Array<{
+    id: string;
+    title: string;
+    description: string;
+    outputs: string[];
+  }>;
+  principlesTitle: string;
+  principles: string[];
+};
+
+export type ContactPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  channelLabel: string;
+  channelTitle: string;
+  channelDescription: string;
+  location: string;
+  fitTitle: string;
+  engagements: Array<{ title: string; description: string }>;
+  briefTitle: string;
+  briefDescription: string;
+  briefItems: string[];
+  closingNote: string;
+};
+
+export type IndependentWorkPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  note: string;
+  stackLabel: string;
+  groups: Record<string, { label: string }>;
+  items: Record<string, { title: string; summary: string; stack: string }>;
+};
+
+type IndependentWorkPageDefinition = LocalizedDefinition<IndependentWorkPageContent> & {
+  data: {
+    groupOrder: string[];
+    groups: Record<string, { itemIds: string[] }>;
+  };
+};
+
+export type InsightsPageContent = {
+  windowTitle: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  note: string;
+  posts: Record<string, { topic: string; title: string; excerpt: string; status: string }>;
+};
+
+type InsightsPageDefinition = LocalizedDefinition<InsightsPageContent> & {
+  data: { postOrder: string[] };
 };
 
 export type SiteShellContent = {
@@ -105,7 +215,6 @@ export type SystemWelcomeContent = {
 };
 
 export type HomepageHeroFactId =
-  | "born"
   | "locatedAt"
   | "latestPositions"
   | "overallExperience"
@@ -203,6 +312,13 @@ type HomepageCaseStudiesDefinition = LocalizedDefinition<HomepageCaseStudiesCont
 };
 
 const siteShellDefinition = siteShellJson as LocalizedDefinition<SiteShellContent>;
+const aboutPageDefinition = aboutPageJson as AboutPageDefinition;
+const capabilitiesPageDefinition =
+  capabilitiesPageJson as LocalizedDefinition<CapabilitiesPageContent>;
+const approachPageDefinition = approachPageJson as LocalizedDefinition<ApproachPageContent>;
+const contactPageDefinition = contactPageJson as LocalizedDefinition<ContactPageContent>;
+const independentWorkPageDefinition = independentWorkPageJson as IndependentWorkPageDefinition;
+const insightsPageDefinition = insightsPageJson as InsightsPageDefinition;
 const localeSwitcherDefinition = localeSwitcherJson as LocalizedDefinition<LocaleSwitcherContent>;
 const paletteSwitcherDefinition =
   paletteSwitcherJson as LocalizedDefinition<PaletteSwitcherContent>;
@@ -217,6 +333,39 @@ const homepageCaseStudiesDefinition = homepageCaseStudiesJson as HomepageCaseStu
 
 export function getSiteShellContent(locale: AppLocale) {
   return getLocalizedContent(siteShellDefinition.locales, locale);
+}
+
+export function getAboutPageContent(locale: AppLocale) {
+  return {
+    content: getLocalizedContent(aboutPageDefinition.locales, locale),
+    data: aboutPageDefinition.data,
+  };
+}
+
+export function getCapabilitiesPageContent(locale: AppLocale) {
+  return getLocalizedContent(capabilitiesPageDefinition.locales, locale);
+}
+
+export function getApproachPageContent(locale: AppLocale) {
+  return getLocalizedContent(approachPageDefinition.locales, locale);
+}
+
+export function getContactPageContent(locale: AppLocale) {
+  return getLocalizedContent(contactPageDefinition.locales, locale);
+}
+
+export function getIndependentWorkPageContent(locale: AppLocale) {
+  return {
+    content: getLocalizedContent(independentWorkPageDefinition.locales, locale),
+    data: independentWorkPageDefinition.data,
+  };
+}
+
+export function getInsightsPageContent(locale: AppLocale) {
+  return {
+    content: getLocalizedContent(insightsPageDefinition.locales, locale),
+    data: insightsPageDefinition.data,
+  };
 }
 
 export function getLocaleSwitcherContent(locale: AppLocale) {

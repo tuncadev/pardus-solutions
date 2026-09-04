@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
+  getAboutPageContent,
+  getApproachPageContent,
+  getCapabilitiesPageContent,
+  getContactPageContent,
   getHomepageCaseStudiesContent,
   getHomepageHeroContent,
+  getIndependentWorkPageContent,
+  getInsightsPageContent,
   getLocaleSwitcherContent,
   getWorkspaceNavigationContent,
   getWorkspaceNavigationPageIds,
+  getWorkspaceBlogRailContent,
 } from "@/content/components";
 import { interpolateContent } from "@/content/localization";
 import {
@@ -27,12 +34,12 @@ describe("JSON content foundation", () => {
     expect(getWorkspaceNavigationContent("en").map(({ label }) => label)).toEqual([
       "Who am I?",
       "Projects",
-      "Notes",
+      "Capabilities",
+      "Approach",
+      "Independent Work",
+      "Insights",
       "About",
-      "Ideas",
-      "Blog",
       "Contact",
-      "Playground",
     ]);
     expect(getWorkspaceNavigationContent("tr")[0]?.label).toBe("Ben Kimim?");
     expect(getWorkspaceNavigationContent("uk")[0]?.label).toBe("Про мене");
@@ -56,6 +63,7 @@ describe("JSON content foundation", () => {
   it("keeps text and configurable data together for text-bearing components", () => {
     const hero = getHomepageHeroContent("uk");
     const caseStudies = getHomepageCaseStudiesContent("tr");
+    const writingRail = getWorkspaceBlogRailContent("en");
 
     expect(hero.content.titleAccent).toBe("системний мислитель.");
     expect(hero.content.story.slides).toHaveLength(3);
@@ -67,6 +75,7 @@ describe("JSON content foundation", () => {
     expect(hero.data.factOrder).toContain("overallExperience");
     expect(hero.content.facts.overallExperience.value).toBe("20+ років");
     expect(hero.data.actions.primary.pageId).toBe("work");
+    expect(hero.data.actions.secondary.pageId).toBe("capabilities");
     expect(caseStudies.content.categories.commerce).toBe("E-ticaret");
     expect(caseStudies.data.categories.map(({ id }) => id)).toEqual([
       "all",
@@ -74,6 +83,37 @@ describe("JSON content foundation", () => {
       "commerce",
       "ai",
     ]);
+    expect(writingRail.posts.every(({ status }) => status === "Draft")).toBe(true);
+    expect(JSON.stringify(writingRail)).not.toContain("Placeholder");
+  });
+
+  it("provides substantive localized content for every added workspace page", () => {
+    for (const locale of routing.locales) {
+      const about = getAboutPageContent(locale);
+      const approach = getApproachPageContent(locale);
+      const capabilities = getCapabilitiesPageContent(locale);
+      const contact = getContactPageContent(locale);
+      const independentWork = getIndependentWorkPageContent(locale);
+      const insights = getInsightsPageContent(locale);
+
+      expect(about.content.intro.length).toBeGreaterThanOrEqual(2);
+      expect(about.data.factOrder.every((id) => Boolean(about.content.facts[id]))).toBe(true);
+      expect(approach.phases).toHaveLength(5);
+      expect(capabilities.areas).toHaveLength(6);
+      expect(contact.engagements).toHaveLength(4);
+      expect(
+        independentWork.data.groupOrder.every((groupId) => {
+          const group = independentWork.data.groups[groupId];
+          if (!group || !independentWork.content.groups[groupId]) return false;
+
+          return group.itemIds.every((itemId) => Boolean(independentWork.content.items[itemId]));
+        }),
+      ).toBe(true);
+      expect(insights.data.postOrder).toHaveLength(5);
+      expect(
+        insights.data.postOrder.every((postId) => Boolean(insights.content.posts[postId]?.status)),
+      ).toBe(true);
+    }
   });
 
   it("interpolates component patterns without losing unknown placeholders", () => {
